@@ -1,6 +1,6 @@
 # factory-iiot
 
-Machine data for a plastics packaging plant: about 100 injection and tube machines, each with an ESP32 board counting cycles, and the software that turns those counts into work-order progress, shift output and a morning report.
+Machine data for a plastics packaging plant: about 100 injection and tube machines, each with an ESP32 board counting cycles, the software that turns those counts into work-order progress, shift output and a morning report, and Metabase for analysis on top of the production data.
 
 ![ESP32](https://img.shields.io/badge/ESP32--C3%20%2F%20S3-Arduino-E7352C?logo=espressif&logoColor=white)
 ![ThingsBoard](https://img.shields.io/badge/ThingsBoard%20CE-4.3-305680)
@@ -13,7 +13,7 @@ Machine data for a plastics packaging plant: about 100 injection and tube machin
 
 ![ThingsBoard floor map: every machine on the floor, colored by status](docs/floor-map.png)
 
-Two systems run on one Windows server. **ThingsBoard** handles what the boards say. **Carbon** (an open-source ERP/MES, heavily customized here) handles what that means for production. They keep separate databases and talk through a read-only pull every couple of minutes.
+Two systems run on one Windows server. **ThingsBoard** handles what the boards say. **Carbon** (an open-source ERP/MES, heavily customized here) handles what that means for production. They keep separate databases and talk through a read-only pull every couple of minutes. **Metabase** sits on Carbon's database for dashboards and AI-assisted analysis (being wired up now).
 
 ## Contents
 
