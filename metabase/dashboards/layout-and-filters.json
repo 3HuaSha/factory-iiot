@@ -1,0 +1,2997 @@
+[
+  {
+    "id": 1,
+    "name": "管理总览 · 生产、交期与质量",
+    "folder": "我们的分析",
+    "url": "http://127.0.0.1:3000/dashboard/1",
+    "description": "按最新生产日及前 7 个自然日统计。暂扣按检验时的处置记录，交期按完工日和客户要求日比较。下方合并同一工单的跟进事项。",
+    "questions": [
+      {
+        "id": 1,
+        "name": "软管良品（最近 8 天）"
+      },
+      {
+        "id": 2,
+        "name": "盖子良品（最近 8 天）"
+      },
+      {
+        "id": 92,
+        "name": "未见完工且需跟进"
+      },
+      {
+        "id": 114,
+        "name": "质检暂扣涉及工单"
+      },
+      {
+        "id": 4,
+        "name": "每天的软管和盖子良品"
+      },
+      {
+        "id": 94,
+        "name": "工单交期分布"
+      },
+      {
+        "id": 116,
+        "name": "优先跟进 · 点击工单号查看全过程"
+      }
+    ],
+    "parameters": [],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 140,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "virtual_card": {
+              "name": null,
+              "display": "text",
+              "visualization_settings": {},
+              "archived": false
+            },
+            "text": "查看明细　[交期与进度](/dashboard/7)　 · 　[质量追溯](/dashboard/9)　 · 　[管盖生产](/dashboard/5)　 · 　[查工单](/dashboard/4)　 · 　[查托盘](/dashboard/8)"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 141,
+          "parameter_mappings": [],
+          "card_id": 1,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 6,
+          "id": 142,
+          "parameter_mappings": [],
+          "card_id": 2,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 143,
+          "parameter_mappings": [],
+          "card_id": 92,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 18,
+          "id": 144,
+          "parameter_mappings": [],
+          "card_id": 114,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 14,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 145,
+          "parameter_mappings": [],
+          "card_id": 4,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 5
+        },
+        {
+          "size_x": 10,
+          "inline_parameters": [],
+          "col": 14,
+          "id": 146,
+          "parameter_mappings": [],
+          "card_id": 94,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 5
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 147,
+          "parameter_mappings": [],
+          "card_id": 116,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "历史 · 工单与盖仓快照",
+    "folder": "我们的分析 / 图表明细与历史 / 历史看板与盖仓快照",
+    "url": "http://127.0.0.1:3000/dashboard/2",
+    "description": "按完整工单号或销售订单号筛选。对照同日在产、排产和盖子仓快照，分开显示后续生产与质检。",
+    "questions": [
+      {
+        "id": 8,
+        "name": "配套判断与盖子余缺（最近记录）"
+      },
+      {
+        "id": 9,
+        "name": "盖子账存与待完成管数"
+      },
+      {
+        "id": 10,
+        "name": "盖子余缺变化（正数为余量）"
+      },
+      {
+        "id": 11,
+        "name": "工单规格与排产信息"
+      },
+      {
+        "id": 12,
+        "name": "在产与盖仓两边的记录时间"
+      },
+      {
+        "id": 13,
+        "name": "按日产出与盖子包装"
+      },
+      {
+        "id": 14,
+        "name": "盖子包装条码追溯"
+      },
+      {
+        "id": 15,
+        "name": "机台、产量、转仓与质检逐日明细"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "order",
+        "dashcard_ids": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17
+        ],
+        "values_query_type": "none",
+        "default": [
+          "40681"
+        ],
+        "name": "工单号或销售订单号",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "2ec6e19a",
+        "required": true
+      }
+    ],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 8,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text": "**[跨工单分析](/dashboard/3)**　输入完整工单号或销售单号。每支管按 1 个盖估算，不计损耗。先核对日期，历史账存不代表今天可用量。盖子仓从 2026-11-03 开始记账，期初可能不完整。",
+            "dashcard.background": true,
+            "virtual_card": {
+              "archived": false,
+              "dataset_query": {},
+              "name": null,
+              "display": "text",
+              "visualization_settings": {}
+            },
+            "text.align_vertical": "middle",
+            "text.vertical-align": "middle"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 9,
+          "parameter_mappings": [
+            {
+              "card_id": 8,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 8,
+          "visualization_settings": {},
+          "size_y": 4,
+          "row": 2
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 10,
+          "parameter_mappings": [
+            {
+              "card_id": 9,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 9,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 6
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 11,
+          "parameter_mappings": [
+            {
+              "card_id": 10,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 10,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 6
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 12,
+          "parameter_mappings": [
+            {
+              "card_id": 11,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 11,
+          "visualization_settings": {},
+          "size_y": 4,
+          "row": 13
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 13,
+          "parameter_mappings": [
+            {
+              "card_id": 12,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 12,
+          "visualization_settings": {},
+          "size_y": 5,
+          "row": 17
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 14,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text": "**生产和流转明细**　下方覆盖全部已导入日期，可能晚于库存快照。良品、包装、扫码和质检属于不同环节，不能相加，也不能直接替代库存。多工单按日图展示所选范围合计。",
+            "dashcard.background": true,
+            "virtual_card": {
+              "archived": false,
+              "dataset_query": {},
+              "name": null,
+              "display": "text",
+              "visualization_settings": {}
+            },
+            "text.align_vertical": "middle",
+            "text.vertical-align": "middle"
+          },
+          "size_y": 2,
+          "row": 22
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 15,
+          "parameter_mappings": [
+            {
+              "card_id": 13,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 13,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 24
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 16,
+          "parameter_mappings": [
+            {
+              "card_id": 14,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 14,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 24
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 17,
+          "parameter_mappings": [
+            {
+              "card_id": 15,
+              "parameter_id": "2ec6e19a",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "lookup"
+                ]
+              ]
+            }
+          ],
+          "card_id": 15,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "历史 · 生产库存联查",
+    "folder": "我们的分析 / 图表明细与历史 / 历史看板与盖仓快照",
+    "url": "http://127.0.0.1:3000/dashboard/3",
+    "description": "查看盖子配套、机台产量、质检、托盘扫码、库存与月度需求。不同图表采用不同业务日期。",
+    "questions": [
+      {
+        "id": 16,
+        "name": "盖子还差多少（最近同日快照）"
+      },
+      {
+        "id": 17,
+        "name": "哪些软管工单可以判断配套"
+      },
+      {
+        "id": 18,
+        "name": "配套核对清单（按缺口优先）"
+      },
+      {
+        "id": 19,
+        "name": "盖子生产与包装的每日数量"
+      },
+      {
+        "id": 20,
+        "name": "软管日报良品最多的机台"
+      },
+      {
+        "id": 21,
+        "name": "质检不合格与管理处置"
+      },
+      {
+        "id": 22,
+        "name": "每日扫码件数（按业务班次）"
+      },
+      {
+        "id": 23,
+        "name": "工单各环节并排核对（先汇总再关联）"
+      },
+      {
+        "id": 24,
+        "name": "各类成品的库存库龄"
+      },
+      {
+        "id": 25,
+        "name": "从需求快照当月起的待产量"
+      },
+      {
+        "id": 26,
+        "name": "各类产品欠交和超产工单数"
+      },
+      {
+        "id": 27,
+        "name": "超六个月库存最多的工单"
+      }
+    ],
+    "parameters": [],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 18,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "dashcard.background": true,
+            "text.vertical-align": "middle",
+            "text.align_vertical": "middle",
+            "virtual_card": {
+              "archived": false,
+              "display": "text",
+              "visualization_settings": {},
+              "dataset_query": {},
+              "name": null
+            },
+            "text": "**[按工单号或销售单号查询](/dashboard/2)**　配套图仅取同日库存与在产记录。每支按 1 盖估算，缺数据不算缺盖。请核对表中日期，历史库存不代表今天可用量。"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 19,
+          "parameter_mappings": [],
+          "card_id": 16,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 2
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 20,
+          "parameter_mappings": [],
+          "card_id": 17,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 2
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 21,
+          "parameter_mappings": [],
+          "card_id": 18,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "type": "link",
+                  "openInNewTab": false,
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/2?order={{工单号}}",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 7,
+          "row": 9
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 22,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "dashcard.background": true,
+            "text.vertical-align": "middle",
+            "text.align_vertical": "middle",
+            "virtual_card": {
+              "archived": false,
+              "display": "text",
+              "visualization_settings": {},
+              "dataset_query": {},
+              "name": null
+            },
+            "text": "**生产和扫码**　以下取盖子计数器日报最新生产日及前 7 个自然日。包装量和良品按不同环节统计，差值不能当作废品。扫码图按扫码时间，质检图按检验日期。"
+          },
+          "size_y": 2,
+          "row": 16
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 23,
+          "parameter_mappings": [],
+          "card_id": 19,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 18
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 24,
+          "parameter_mappings": [],
+          "card_id": 20,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 18
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 25,
+          "parameter_mappings": [],
+          "card_id": 21,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 25
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 26,
+          "parameter_mappings": [],
+          "card_id": 22,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 25
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 27,
+          "parameter_mappings": [],
+          "card_id": 23,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "type": "link",
+                  "openInNewTab": false,
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/2?order={{工单号}}",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 8,
+          "row": 32
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 28,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "dashcard.background": true,
+            "text.vertical-align": "middle",
+            "text.align_vertical": "middle",
+            "virtual_card": {
+              "archived": false,
+              "display": "text",
+              "visualization_settings": {},
+              "dataset_query": {},
+              "name": null
+            },
+            "text": "**库存、订单与需求**　成品库存按各产品最新快照，月度需求按最新需求文件。欠交和超产按锁单月统计，不能与当月组装量相加。"
+          },
+          "size_y": 2,
+          "row": 40
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 29,
+          "parameter_mappings": [],
+          "card_id": 24,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 42
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 30,
+          "parameter_mappings": [],
+          "card_id": 25,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 42
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 31,
+          "parameter_mappings": [],
+          "card_id": 26,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 49
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 32,
+          "parameter_mappings": [],
+          "card_id": 27,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "type": "link",
+                  "openInNewTab": false,
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/2?order={{工单号}}",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 7,
+          "row": 49
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "name": "工单全生命周期",
+    "folder": "我们的分析 / 业务追溯",
+    "url": "http://127.0.0.1:3000/dashboard/4",
+    "description": "输入工单或销售单，逐单查看实际日期、各环节数量和来源。",
+    "questions": [
+      {
+        "id": 33,
+        "name": "工单档案与关键日期"
+      },
+      {
+        "id": 46,
+        "name": "各期完工与发货明细"
+      },
+      {
+        "id": 119,
+        "name": "工单生产进度 · 点单号查管盖对比"
+      },
+      {
+        "id": 40,
+        "name": "检验次数与管理处置"
+      },
+      {
+        "id": 41,
+        "name": "每次检验的结果"
+      },
+      {
+        "id": 34,
+        "name": "各环节数量（按上表统计期）"
+      },
+      {
+        "id": 35,
+        "name": "每日生产与转仓（按上表统计期）"
+      },
+      {
+        "id": 47,
+        "name": "扫码托盘按原表状态分布"
+      },
+      {
+        "id": 48,
+        "name": "扫码与生产日期对照"
+      },
+      {
+        "id": 42,
+        "name": "各机台报表良品量"
+      },
+      {
+        "id": 43,
+        "name": "盖子生产与包装记录"
+      },
+      {
+        "id": 36,
+        "name": "完工、发货与成品库存"
+      },
+      {
+        "id": 49,
+        "name": "最新成品库存及库龄"
+      },
+      {
+        "id": 44,
+        "name": "生产明细与原表行号"
+      },
+      {
+        "id": 50,
+        "name": "托盘逐条记录（含取消）"
+      },
+      {
+        "id": 37,
+        "name": "产品、盖型与排产"
+      },
+      {
+        "id": 38,
+        "name": "工单时间线（全部已导入日期）"
+      },
+      {
+        "id": 45,
+        "name": "包装批次及盖子条码"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "order",
+        "dashcard_ids": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          149
+        ],
+        "values_query_type": "none",
+        "default": [
+          "40903"
+        ],
+        "name": "工单号或销售单号",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "8356e07b",
+        "required": true
+      }
+    ],
+    "layout": {
+      "tabs": [
+        {
+          "id": 1,
+          "name": "工单概览",
+          "position": 0
+        },
+        {
+          "id": 2,
+          "name": "生产与质检",
+          "position": 1
+        },
+        {
+          "id": 3,
+          "name": "托盘与发货",
+          "position": 2
+        }
+      ],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 34,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text.vertical-align": "middle",
+            "text": "输入完整工单号或销售单号，点工单号查看单张工单。可试 [40903](/dashboard/4?order=40903)、[同一销售单的三张工单](/dashboard/4?order=VHC26-44479) 或 [40681](/dashboard/4?order=40681)。空白表示缺记录，各阶段数量不能相加。",
+            "virtual_card": {
+              "archived": false,
+              "visualization_settings": {},
+              "dataset_query": {},
+              "name": null,
+              "display": "text"
+            },
+            "dashcard.background": true
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 35,
+          "parameter_mappings": [
+            {
+              "card_id": 33,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 33,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "type": "link",
+                  "linkTextTemplate": "{{工单号}}",
+                  "openInNewTab": false,
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/4?order={{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 5,
+          "row": 2
+        },
+        {
+          "size_x": 11,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 36,
+          "parameter_mappings": [
+            {
+              "card_id": 34,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 34,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 7
+        },
+        {
+          "size_x": 13,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 11,
+          "id": 37,
+          "parameter_mappings": [
+            {
+              "card_id": 35,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 35,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 7
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 38,
+          "parameter_mappings": [
+            {
+              "card_id": 36,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 36,
+          "visualization_settings": {},
+          "size_y": 5,
+          "row": 15
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 39,
+          "parameter_mappings": [
+            {
+              "card_id": 37,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 37,
+          "visualization_settings": {},
+          "size_y": 5,
+          "row": 20
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 1,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 40,
+          "parameter_mappings": [
+            {
+              "card_id": 38,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 38,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 25
+        },
+        {
+          "size_x": 13,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 43,
+          "parameter_mappings": [
+            {
+              "card_id": 40,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 40,
+          "visualization_settings": {},
+          "size_y": 5,
+          "row": 6
+        },
+        {
+          "size_x": 11,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 13,
+          "id": 44,
+          "parameter_mappings": [
+            {
+              "card_id": 41,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 41,
+          "visualization_settings": {},
+          "size_y": 5,
+          "row": 6
+        },
+        {
+          "size_x": 11,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 45,
+          "parameter_mappings": [
+            {
+              "card_id": 42,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 42,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 11
+        },
+        {
+          "size_x": 13,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 11,
+          "id": 46,
+          "parameter_mappings": [
+            {
+              "card_id": 43,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 43,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 11
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 47,
+          "parameter_mappings": [
+            {
+              "card_id": 44,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 44,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 18
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 48,
+          "parameter_mappings": [
+            {
+              "card_id": 45,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 45,
+          "visualization_settings": {},
+          "size_y": 6,
+          "row": 26
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 49,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text.vertical-align": "middle",
+            "text": "扫码按扫码日期统计，完工表、发货表按文件期间逐份列出。相同工单可能跨期，同一张表有重叠期间时请勿相加。Empty 保留原始状态，不推断为已发货。",
+            "virtual_card": {
+              "archived": false,
+              "visualization_settings": {},
+              "dataset_query": {},
+              "name": null,
+              "display": "text"
+            },
+            "dashcard.background": true
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 50,
+          "parameter_mappings": [
+            {
+              "card_id": 46,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 46,
+          "visualization_settings": {},
+          "size_y": 6,
+          "row": 2
+        },
+        {
+          "size_x": 9,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 51,
+          "parameter_mappings": [
+            {
+              "card_id": 47,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 47,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 8
+        },
+        {
+          "size_x": 15,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 9,
+          "id": 52,
+          "parameter_mappings": [
+            {
+              "card_id": 48,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 48,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 8
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 53,
+          "parameter_mappings": [
+            {
+              "card_id": 49,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 49,
+          "visualization_settings": {},
+          "size_y": 4,
+          "row": 15
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 3,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 54,
+          "parameter_mappings": [
+            {
+              "card_id": 50,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "8356e07b"
+            }
+          ],
+          "card_id": 50,
+          "visualization_settings": {},
+          "size_y": 9,
+          "row": 19
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 148,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "virtual_card": {
+              "name": null,
+              "display": "text",
+              "visualization_settings": {},
+              "archived": false
+            },
+            "text": "点工单号查管盖生产对比。日报累计不完整时留空。每次检验单独记录，管理批准保留原检验等级。　[质量追溯](/dashboard/9)"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 2,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 149,
+          "parameter_mappings": [
+            {
+              "parameter_id": "8356e07b",
+              "card_id": 119,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 119,
+          "visualization_settings": {},
+          "size_y": 4,
+          "row": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "name": "盖子与软管生产对比",
+    "folder": "我们的分析 / 业务追溯",
+    "url": "http://127.0.0.1:3000/dashboard/5",
+    "description": "按完整工单号跨日期核对，累计为最后一班班前数加当班良品。只使用 MIS 生产与包装日报。",
+    "questions": [
+      {
+        "id": 86,
+        "name": "生产概况"
+      },
+      {
+        "id": 80,
+        "name": "工单进度 · 点击工单号查生产明细"
+      },
+      {
+        "id": 88,
+        "name": "盖子产量对照 · 计数器、良品和包装"
+      },
+      {
+        "id": 81,
+        "name": "盖子与软管还要生产多少 · 最多八单"
+      },
+      {
+        "id": 87,
+        "name": "每日良品产量"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "job",
+        "dashcard_ids": [
+          98,
+          100,
+          106,
+          107,
+          108
+        ],
+        "values_query_type": "none",
+        "name": "工单号",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "ac6dce19",
+        "required": false
+      }
+    ],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 98,
+          "parameter_mappings": [
+            {
+              "card_id": 80,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 80,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "openInNewTab": false,
+                  "type": "link",
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/6?job={{工单号}}",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 9,
+          "row": 4
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 99,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text.vertical-align": "middle",
+            "virtual_card": {
+              "display": "text",
+              "visualization_settings": {},
+              "dataset_query": {},
+              "archived": false,
+              "name": null
+            },
+            "dashcard.background": true,
+            "text": "累计和剩余量按各自最后一班日报估算。下表按两份盖子报表共同覆盖的生产日汇总。计数、良品、包装不能相加，差额不代表库存。"
+          },
+          "size_y": 2,
+          "row": 13
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 100,
+          "parameter_mappings": [
+            {
+              "card_id": 81,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 81,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 22
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 106,
+          "parameter_mappings": [
+            {
+              "card_id": 86,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 86,
+          "visualization_settings": {},
+          "size_y": 4,
+          "row": 0
+        },
+        {
+          "size_x": 12,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 107,
+          "parameter_mappings": [
+            {
+              "card_id": 87,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 87,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 22
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 108,
+          "parameter_mappings": [
+            {
+              "card_id": 88,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 88,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkType": "url",
+                  "openInNewTab": false,
+                  "type": "link",
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/6?job={{工单号}}",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 7,
+          "row": 15
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "name": "生产日报核对明细",
+    "folder": "我们的分析 / 图表明细与历史 / 盖子与软管生产对比",
+    "url": "http://127.0.0.1:3000/dashboard/6",
+    "description": "按工单核对计数器、生产良品、包装与原始班次。",
+    "questions": [
+      {
+        "id": 83,
+        "name": "盖子数量来源与差额"
+      },
+      {
+        "id": 84,
+        "name": "原始班次与计数器读数折算"
+      },
+      {
+        "id": 85,
+        "name": "包装记录与条码"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "job",
+        "dashcard_ids": [
+          102,
+          104,
+          105
+        ],
+        "values_query_type": "none",
+        "name": "工单号",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "ac6dce19",
+        "required": false
+      }
+    ],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 102,
+          "parameter_mappings": [
+            {
+              "card_id": 83,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 83,
+          "visualization_settings": {},
+          "size_y": 6,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 103,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text.vertical-align": "middle",
+            "virtual_card": {
+              "display": "text",
+              "visualization_settings": {},
+              "dataset_query": {},
+              "archived": false,
+              "name": null
+            },
+            "dashcard.background": true,
+            "text": "计数器按各班读数差乘以穴数折算，包装可能跨班。三项不要相加，差额也不能直接当作废品或库存。下方按生产日列出原始班次。"
+          },
+          "size_y": 2,
+          "row": 6
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 104,
+          "parameter_mappings": [
+            {
+              "card_id": 84,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 84,
+          "visualization_settings": {},
+          "size_y": 11,
+          "row": 8
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 105,
+          "parameter_mappings": [
+            {
+              "card_id": 85,
+              "parameter_id": "ac6dce19",
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            }
+          ],
+          "card_id": 85,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 19
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "生产进度与交期",
+    "folder": "我们的分析 / 业务追溯",
+    "url": "http://127.0.0.1:3000/dashboard/7",
+    "description": "最近八天有生产记录的软管工单。输入完整工单号可查全部已导入日期。交期比较以客户要求日和实际完工日为准。",
+    "questions": [
+      {
+        "id": 89,
+        "name": "有生产记录的工单"
+      },
+      {
+        "id": 90,
+        "name": "按期完工"
+      },
+      {
+        "id": 91,
+        "name": "晚于要求日完工"
+      },
+      {
+        "id": 92,
+        "name": "未见完工且需跟进"
+      },
+      {
+        "id": 93,
+        "name": "优先跟进 · 点工单看全过程"
+      },
+      {
+        "id": 94,
+        "name": "工单交期分布"
+      },
+      {
+        "id": 95,
+        "name": "已完工工单 · 晚完工天数前八"
+      },
+      {
+        "id": 96,
+        "name": "全部工单进度与交期"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "job",
+        "dashcard_ids": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ],
+        "values_query_type": "none",
+        "name": "工单号",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "ac6dce19",
+        "required": false
+      }
+    ],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 109,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "text.vertical-align": "middle",
+            "text": "默认看最近 8 天有软管生产记录的工单，输入工单号可查历史。按客户要求日比较完工时间。未见完工的工单按最新软管日报日判断，无法据此确认发货是否准时。",
+            "dashcard.background": true,
+            "virtual_card": {
+              "visualization_settings": {},
+              "archived": false,
+              "name": null,
+              "display": "text",
+              "dataset_query": {}
+            }
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 110,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 89,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 89,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 6,
+          "id": 111,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 90,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 90,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 112,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 91,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 91,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 18,
+          "id": 113,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 92,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 92,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 114,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 93,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 93,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/4?order={{工单号}}",
+                  "linkType": "url",
+                  "openInNewTab": false,
+                  "type": "link",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 8,
+          "row": 5
+        },
+        {
+          "size_x": 11,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 115,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 94,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 94,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 13
+        },
+        {
+          "size_x": 13,
+          "inline_parameters": [],
+          "col": 11,
+          "id": 116,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 95,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 95,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 13
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 117,
+          "parameter_mappings": [
+            {
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "card_id": 96,
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 96,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"工单号\"]": {
+                "click_behavior": {
+                  "linkTemplate": "http://127.0.0.1:3000/dashboard/4?order={{工单号}}",
+                  "linkType": "url",
+                  "openInNewTab": false,
+                  "type": "link",
+                  "linkTextTemplate": "{{工单号}}"
+                }
+              }
+            }
+          },
+          "size_y": 11,
+          "row": 20
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "托盘全程追溯",
+    "folder": "我们的分析 / 业务追溯",
+    "url": "http://127.0.0.1:3000/dashboard/8",
+    "description": "按完整工单号或托盘条码追溯生产、转仓、交易、取消和客户库存记录。",
+    "questions": [
+      {
+        "id": 98,
+        "name": "转仓扫码托盘"
+      },
+      {
+        "id": 99,
+        "name": "有取消记录的托盘"
+      },
+      {
+        "id": 100,
+        "name": "扫码状态为 Hold"
+      },
+      {
+        "id": 101,
+        "name": "扫码与客户库存表匹配"
+      },
+      {
+        "id": 102,
+        "name": "托盘明细 · 点击条码查看时间线"
+      },
+      {
+        "id": 103,
+        "name": "每日转仓与取消记录"
+      },
+      {
+        "id": 104,
+        "name": "从生产到首次扫码相隔几天"
+      },
+      {
+        "id": 105,
+        "name": "取消记录 · 未找到扫码时保留原记录"
+      }
+    ],
+    "parameters": [
+      {
+        "slug": "job",
+        "dashcard_ids": [
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126
+        ],
+        "values_query_type": "none",
+        "name": "工单号或托盘条码",
+        "isMultiSelect": false,
+        "type": "string/=",
+        "sectionId": "string",
+        "id": "ac6dce19",
+        "required": false
+      }
+    ],
+    "layout": {
+      "tabs": [],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 118,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "dashcard.background": true,
+            "virtual_card": {
+              "visualization_settings": {},
+              "archived": false,
+              "name": null,
+              "display": "text",
+              "dataset_query": {}
+            },
+            "text": "输入工单号或完整条码，点蓝色条码查看每次事件。默认包括有扫码或取消记录的托盘。Empty 是扫码表原状态，无法据此确定已发货。",
+            "text.vertical-align": "middle"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 119,
+          "parameter_mappings": [
+            {
+              "card_id": 98,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 98,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 6,
+          "id": 120,
+          "parameter_mappings": [
+            {
+              "card_id": 99,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 99,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 121,
+          "parameter_mappings": [
+            {
+              "card_id": 100,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 100,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "inline_parameters": [],
+          "col": 18,
+          "id": 122,
+          "parameter_mappings": [
+            {
+              "card_id": 101,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 101,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 123,
+          "parameter_mappings": [
+            {
+              "card_id": 102,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 102,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"托盘条码\"]": {
+                "click_behavior": {
+                  "openInNewTab": false,
+                  "linkTextTemplate": "{{托盘条码}}",
+                  "linkType": "url",
+                  "linkTemplate": "http://127.0.0.1:3000/question/97?job={{托盘条码}}",
+                  "type": "link"
+                }
+              }
+            }
+          },
+          "size_y": 9,
+          "row": 5
+        },
+        {
+          "size_x": 13,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 124,
+          "parameter_mappings": [
+            {
+              "card_id": 103,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 103,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 14
+        },
+        {
+          "size_x": 11,
+          "inline_parameters": [],
+          "col": 13,
+          "id": 125,
+          "parameter_mappings": [
+            {
+              "card_id": 104,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 104,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 14
+        },
+        {
+          "size_x": 24,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 126,
+          "parameter_mappings": [
+            {
+              "card_id": 105,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ],
+              "parameter_id": "ac6dce19"
+            }
+          ],
+          "card_id": 105,
+          "visualization_settings": {
+            "column_settings": {
+              "[\"name\",\"托盘条码\"]": {
+                "click_behavior": {
+                  "openInNewTab": false,
+                  "linkTextTemplate": "{{托盘条码}}",
+                  "linkType": "url",
+                  "linkTemplate": "http://127.0.0.1:3000/question/97?job={{托盘条码}}",
+                  "type": "link"
+                }
+              }
+            }
+          },
+          "size_y": 8,
+          "row": 21
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "质量追溯",
+    "folder": "我们的分析 / 业务追溯",
+    "url": "http://127.0.0.1:3000/dashboard/9",
+    "description": "逐次查看检验结果及处置。工单关联到检验日及此前的软管生产记录，不能据此认定缺陷由某台机器造成。",
+    "questions": [
+      {
+        "id": 106,
+        "name": "检验次数"
+      },
+      {
+        "id": 117,
+        "name": "机台关联覆盖"
+      },
+      {
+        "id": 107,
+        "name": "不合格次数"
+      },
+      {
+        "id": 113,
+        "name": "关联软管机 · 仅统计可对应单台的检验"
+      },
+      {
+        "id": 108,
+        "name": "不合格后获管理批准"
+      },
+      {
+        "id": 109,
+        "name": "暂扣记录"
+      },
+      {
+        "id": 110,
+        "name": "每日检验结果"
+      },
+      {
+        "id": 111,
+        "name": "不合格等级分布"
+      },
+      {
+        "id": 115,
+        "name": "产品 · 有不合格记录的产品"
+      },
+      {
+        "id": 112,
+        "name": "逐次检验 · 暂扣优先，点击工单查全过程"
+      },
+      {
+        "id": 118,
+        "name": "手头有哪些生产线索"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "工单号或销售单号",
+        "type": "string/=",
+        "sectionId": "string",
+        "isMultiSelect": false,
+        "values_query_type": "none",
+        "id": "job",
+        "slug": "%E5%B7%A5%E5%8D%95%E5%8F%B7%E6%88%96%E9%94%80%E5%94%AE%E5%8D%95%E5%8F%B7",
+        "dashcard_ids": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139
+        ]
+      },
+      {
+        "name": "检验起日",
+        "type": "date/single",
+        "sectionId": "date",
+        "id": "datefrom",
+        "slug": "%E6%A3%80%E9%AA%8C%E8%B5%B7%E6%97%A5",
+        "dashcard_ids": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139
+        ]
+      },
+      {
+        "name": "检验止日",
+        "type": "date/single",
+        "sectionId": "date",
+        "id": "dateto",
+        "slug": "%E6%A3%80%E9%AA%8C%E6%AD%A2%E6%97%A5",
+        "dashcard_ids": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139
+        ]
+      }
+    ],
+    "layout": {
+      "tabs": [
+        {
+          "id": 10,
+          "name": "检验与处置",
+          "position": 0
+        },
+        {
+          "id": 11,
+          "name": "机台与产品",
+          "position": 1
+        }
+      ],
+      "dashcards": [
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 127,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "virtual_card": {
+              "name": null,
+              "display": "text",
+              "visualization_settings": {},
+              "archived": false
+            },
+            "text": "按检验记录计数，管理批准仍保留原不合格等级。暂扣为当次处置，后续解除情况需另查。　[回到管理总览](/dashboard/1)"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 11,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 128,
+          "parameter_mappings": [],
+          "visualization_settings": {
+            "virtual_card": {
+              "name": null,
+              "display": "text",
+              "visualization_settings": {},
+              "archived": false
+            },
+            "text": "按完整工单号关联检验日及之前的软管生产。多台或未匹配的记录不参加单台统计。检验次数受抽检安排影响，不能据此判定机台责任或产品不良率。"
+          },
+          "size_y": 2,
+          "row": 0
+        },
+        {
+          "size_x": 6,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 129,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 106,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 106,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 106,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 106,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 6,
+          "id": 130,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 107,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 107,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 107,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 107,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 12,
+          "id": 131,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 108,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 108,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 108,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 108,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 6,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 18,
+          "id": 132,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 109,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 109,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 109,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 109,
+          "visualization_settings": {},
+          "size_y": 3,
+          "row": 2
+        },
+        {
+          "size_x": 15,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 133,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 110,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 110,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 110,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 110,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 5
+        },
+        {
+          "size_x": 9,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 15,
+          "id": 134,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 111,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 111,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 111,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 111,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 5
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 10,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 135,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 112,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 112,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 112,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 112,
+          "visualization_settings": {},
+          "size_y": 10,
+          "row": 12
+        },
+        {
+          "size_x": 8,
+          "dashboard_tab_id": 11,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 136,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 117,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 117,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 117,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 117,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 2
+        },
+        {
+          "size_x": 16,
+          "dashboard_tab_id": 11,
+          "inline_parameters": [],
+          "col": 8,
+          "id": 137,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 113,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 113,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 113,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 113,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 2
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 11,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 138,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 115,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 115,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 115,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 115,
+          "visualization_settings": {},
+          "size_y": 7,
+          "row": 10
+        },
+        {
+          "size_x": 24,
+          "dashboard_tab_id": 11,
+          "inline_parameters": [],
+          "col": 0,
+          "id": 139,
+          "parameter_mappings": [
+            {
+              "parameter_id": "job",
+              "card_id": 118,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "job"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "datefrom",
+              "card_id": 118,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "datefrom"
+                ]
+              ]
+            },
+            {
+              "parameter_id": "dateto",
+              "card_id": 118,
+              "target": [
+                "variable",
+                [
+                  "template-tag",
+                  "dateto"
+                ]
+              ]
+            }
+          ],
+          "card_id": 118,
+          "visualization_settings": {},
+          "size_y": 8,
+          "row": 17
+        }
+      ]
+    }
+  }
+]

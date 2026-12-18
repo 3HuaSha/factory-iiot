@@ -1,0 +1,715 @@
+[
+  {
+    "kind": "cancel",
+    "sheets": {
+      "Cancel Pallet": [
+        "TubeBarCode",
+        "SOReleaseNum",
+        "Customer",
+        "Pallet",
+        "Product",
+        "Warehouse",
+        "Quantity",
+        "ProdDate",
+        "TransactionTime"
+      ]
+    }
+  },
+  {
+    "kind": "cap_meter",
+    "sheets": {
+      "DailyCapProductionByMeter": [
+        "ReleaseNum",
+        "LabelNum",
+        "ProductName",
+        "Line",
+        "Mold",
+        "Size",
+        "Cavity",
+        "CycleTime",
+        "StartMeter",
+        "EndMeter",
+        "NumOfTray",
+        "QTYPerTray",
+        "GoodProduct",
+        "LastTimeWIP",
+        "ThisTimeWIP",
+        "Target",
+        "Finished",
+        "Balance",
+        "Remarks",
+        "ProductionDate",
+        "Shift",
+        "FinalScheduledDate",
+        "SlowMovingQTY",
+        "ProductionQTY"
+      ]
+    }
+  },
+  {
+    "kind": "ink",
+    "sheets": {
+      "DailyMatteInkProduction": [
+        "ReleaseNum",
+        "LabelNum",
+        "ProductName",
+        "Line",
+        "Mold",
+        "Size",
+        "Cavity",
+        "CycleTime",
+        "StartMeter",
+        "EndMeter",
+        "QTYPerTray",
+        "NumOfTray",
+        "GoodProduct",
+        "LastTimeWIP",
+        "ThisTimeWIP",
+        "Target",
+        "Finished",
+        "Balance",
+        "Remarks",
+        "ProductionDate",
+        "Shift",
+        "SlowMovingIndex",
+        "SlowMovingQTY"
+      ]
+    }
+  },
+  {
+    "kind": "scan_check",
+    "sheets": {
+      "DailyPalletsScanIn - Neilson": [
+        "ProductionShift",
+        "TubeDiameter",
+        "SumOfQTY",
+        "NumOfPallets"
+      ]
+    }
+  },
+  {
+    "kind": "tube",
+    "sheets": {
+      "DailyTubeProduction": [
+        "ReleaseNum",
+        "LabelNum",
+        "ProductName",
+        "Line",
+        "Mold",
+        "Size",
+        "Cavity",
+        "CycleTime",
+        "StartMeter",
+        "EndMeter",
+        "NumOfTray",
+        "QTYPerTray",
+        "GoodProduct",
+        "LastTimeWIP",
+        "ThisTimeWIP",
+        "Target",
+        "Finished",
+        "Balance",
+        "Remarks",
+        "ProductionDate",
+        "Shift",
+        "FinalScheduledDate",
+        "FinalScheduledDate1",
+        "SlowMovingQTY",
+        "ProductionQTY"
+      ]
+    }
+  },
+  {
+    "kind": "variance",
+    "sheets": {
+      "Short Ship": [
+        "IndexNum",
+        "ProductType",
+        "Customer",
+        "TotalReleaseQTY",
+        "NumOfPallet",
+        "TotalQTY",
+        "LineNum",
+        "Index Locked Date",
+        "Percentage"
+      ],
+      "Over Produced": [
+        "IndexNum",
+        "ProductType",
+        "Customer",
+        "TotalReleaseQTY",
+        "NumOfPallet",
+        "TotalQTY",
+        "LineNum",
+        "Index Locked Date",
+        "Percentage"
+      ]
+    }
+  },
+  {
+    "kind": "finished",
+    "sheets": {
+      "Finished Dropper Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Product",
+        "PalletProduced",
+        "SumOfQuantity",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "fg",
+    "sheets": {
+      "Jar Finished Goods Inventory": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Jar FG Inventory > 3Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Jar FG Inventory > 6Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ]
+    }
+  },
+  {
+    "kind": "fg",
+    "sheets": {
+      "Stick Finished Goods Inventory": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Stick FG Inventory > 3Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Stick FG Inventory > 6Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ]
+    }
+  },
+  {
+    "kind": "fg",
+    "sheets": {
+      "Tube Finished Goods Inventory": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Tube FG Inventory > 3Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ],
+      "Tube FG Inventory > 6Months": [
+        "Customer",
+        "IndexNum",
+        "PONumber",
+        "Product",
+        "Available QTY",
+        "ReleaseEnteredDate",
+        "RequestedDate2",
+        "CompletionDate",
+        "Days Early/Late",
+        "Days In Stock",
+        "Sales",
+        "CSR",
+        "InvoiceNum",
+        "InvoiceDate",
+        "PaymentDate",
+        "Remarks"
+      ]
+    }
+  },
+  {
+    "kind": "finished",
+    "sheets": {
+      "Finished Ink Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Product",
+        "PalletProduced",
+        "SumOfQuantity",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "finished",
+    "sheets": {
+      "Finished Jar Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Product",
+        "PalletProduced",
+        "SumOfQuantity",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "finished",
+    "sheets": {
+      "Finished Stick Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Product",
+        "PalletProduced",
+        "SumOfQuantity",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "finished",
+    "sheets": {
+      "Finished Tube Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Diameter",
+        "PalletProduced",
+        "SumOfQuantity",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "customer_pallet",
+    "sheets": {
+      "Customer In Summary": [
+        "BarCodeNum",
+        "IndexNum",
+        "Machine",
+        "MoldNum",
+        "TubeDiameter",
+        "Pallet",
+        "Quantity",
+        "ProdDate",
+        "Shift",
+        "PalletNum",
+        "Location",
+        "PalletStatus",
+        "TransactionTime",
+        "Owner",
+        "PONumber",
+        "PartNum",
+        "Product"
+      ],
+      "Customer Out Summary": [
+        "PickTicketNum",
+        "Customer",
+        "PickTicketPONumber",
+        "PickDate",
+        "DeliveryDate",
+        "Status",
+        "Supplier",
+        "SeqNum",
+        "ReleaseNum",
+        "TubeDiameter",
+        "TubeLength",
+        "Pallet",
+        "QTYPerPallet",
+        "NumOfPallet",
+        "TotalQTY",
+        "SalesOrderPONumber",
+        "PartNum",
+        "Product"
+      ],
+      "Customer In Summary Total": [
+        "IndexNum",
+        "Total Available Pallet",
+        "Total Available QTY",
+        "PONumber",
+        "PartNum",
+        "Product",
+        "QCInspectionResult"
+      ]
+    }
+  },
+  {
+    "kind": "cap_check",
+    "sheets": {
+      "NeilsonCapProductionSummary": [
+        "Line",
+        "S1MeterOutput",
+        "S2MeterOutput",
+        "S3MeterOutput",
+        "TotalMeterOutput",
+        "S1GoodProduct",
+        "S2GoodProduct",
+        "S3GoodProduct",
+        "TotalGoodProduct"
+      ]
+    }
+  },
+  {
+    "kind": "tube_check",
+    "sheets": {
+      "NeilsonTubeProductionSummary": [
+        "Line",
+        "S1MeterOutput",
+        "S2MeterOutput",
+        "S3MeterOutput",
+        "TotalMeterOutput",
+        "S1GoodProduct",
+        "S2GoodProduct",
+        "S3GoodProduct",
+        "TotalGoodProduct"
+      ]
+    }
+  },
+  {
+    "kind": "orders_size",
+    "sheets": {
+      "OrdersByTubeSize": [
+        "TubeDiameter",
+        "SumOfQTY"
+      ]
+    }
+  },
+  {
+    "kind": "qc",
+    "sheets": {
+      "Pass": [
+        "SOReleaseNum",
+        "InspectionDate",
+        "InspectionResult",
+        "ImageName"
+      ],
+      "Fail Minor": [
+        "SOReleaseNum",
+        "InspectionDate",
+        "InspectionResult",
+        "ImageName"
+      ],
+      "Fail Major": [
+        "SOReleaseNum",
+        "InspectionDate",
+        "InspectionResult",
+        "ImageName"
+      ],
+      "Fail Critical": [
+        "SOReleaseNum",
+        "InspectionDate",
+        "InspectionResult",
+        "ImageName"
+      ]
+    }
+  },
+  {
+    "kind": "available",
+    "sheets": {
+      "Tube Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "TubeDiameter",
+        "AvailablePallet",
+        "SumOfQuantity"
+      ]
+    }
+  },
+  {
+    "kind": "schedule",
+    "sheets": {
+      "New Order": [
+        "SalesOrderReleaseNum",
+        "ReleaseStatus",
+        "SalesOrderNum",
+        "CustomerName",
+        "Supplier",
+        "PONumber",
+        "PartNum",
+        "LabelSubstrate",
+        "LabelJobNum",
+        "LabelNum",
+        "Product",
+        "LabelStatus",
+        "LabelQTYShipped",
+        "TubeDiamteter",
+        "TubeLength",
+        "TubeColor",
+        "TubeColorantLDR",
+        "TubeLDR",
+        "TubeMaterial",
+        "ShoulderLabel",
+        "FoilSeal",
+        "InductionSeal",
+        "SpurRemoved",
+        "CapStyle",
+        "CapFinish",
+        "CapColor",
+        "CapColorantLDR",
+        "CapLDR",
+        "CapOrifice",
+        "CapMaterial",
+        "Recompound",
+        "AccessoryType",
+        "AccessorySize",
+        "OrificePlugColor",
+        "OrificePlugColorant",
+        "OrificePlugLDR",
+        "CapUpwards",
+        "HotstampRing",
+        "QTY",
+        "SlowMovingIndex",
+        "SlowMovingQTY",
+        "TubeType",
+        "OvalShoulderColor",
+        "OvalShoulderColorant",
+        "OvalShoulderOrificeSize",
+        "OvalShoulderLDR",
+        "UVInhibitor",
+        "UVInhibitorLDR",
+        "Clarifier",
+        "ClarifierLDR",
+        "SafetySticker",
+        "RequestedDate",
+        "ScheduledDate",
+        "FinalScheduledDate",
+        "FinalScheduledDate2",
+        "ReleasePODate",
+        "ReleaseStatusNotes",
+        "SalesOrderItemRequests",
+        "PO_Received_Date"
+      ]
+    }
+  },
+  {
+    "kind": "demand",
+    "sheets": {
+      "TubeMonthlyDemand": [
+        "TubeDiameter",
+        "Demand Date Year",
+        "Demand Date Month",
+        "TotalQTY",
+        "TotalQTYProduced",
+        "TotalQTYShipped",
+        "QTY To Be Produced"
+      ]
+    }
+  },
+  {
+    "kind": "scan",
+    "sheets": {
+      "TubePalletProdToWhse": [
+        "TubeBarCode",
+        "ReleaseNum",
+        "Product",
+        "TubeDiameter",
+        "ProductionDate",
+        "ProductionShift",
+        "Machine",
+        "Mold",
+        "Pallet",
+        "PalletNum",
+        "Quantity",
+        "QTY",
+        "PalletStatus",
+        "Wrapper",
+        "ScanInDateTime",
+        "TransactionTime",
+        "TimeDifference"
+      ]
+    }
+  },
+  {
+    "kind": "shipping_plan",
+    "sheets": {
+      "TubeShippingSchedule": [
+        "TubeDiameter",
+        "SORelease#",
+        "LabelJob#",
+        "LabelIndex",
+        "Status",
+        "ScheduleLabelsReadyDate",
+        "ReleaseStatus",
+        "Customer",
+        "Supplier",
+        "Product",
+        "ReleaseQTY",
+        "ReleaseScheduledDate",
+        "ReleaseFinalScheduledDate",
+        "ReleaseFinalScheduledDate2",
+        "ActualFinishedQTY",
+        "ActualCompletionDate"
+      ]
+    }
+  },
+  {
+    "kind": "shipped",
+    "sheets": {
+      "TubeAll Shipped Inventory": [
+        "Customer",
+        "SOReleaseNum",
+        "Diameter",
+        "PalletShipped",
+        "SumOfQuantity"
+      ]
+    }
+  },
+  {
+    "kind": "cap_pack",
+    "sheets": {
+      "DailyCapProduction": [
+        "CapIndexNum",
+        "CapProductionDate",
+        "CapProductionShift",
+        "CapLineNum",
+        "CapMoldNum",
+        "OrificeSize",
+        "CapColor",
+        "CapColorCodeNum",
+        "CapLDR",
+        "Orientation",
+        "PLC",
+        "CapMaterial",
+        "StartPosition",
+        "PalletQTY",
+        "QTY_PCS",
+        "QTY_Box",
+        "BoxWeight",
+        "BoxSize",
+        "StartNum",
+        "EndNum",
+        "BoxPerPallet",
+        "HotStampRing",
+        "HotStampRingDone",
+        "Printed",
+        "CapBarCode"
+      ]
+    }
+  },
+  {
+    "kind": "jobs",
+    "sheets": {
+      "ActiveJobsSummary": [
+        "Release Number",
+        "Tube Diameter",
+        "Line Number",
+        "Customer",
+        "Total Release QTY",
+        "Min QTY Buffer",
+        "Max QTY Buffer",
+        "Total QTY Produced",
+        "Percentage",
+        "Last Scan-In DateTime",
+        "Comments"
+      ]
+    }
+  }
+]

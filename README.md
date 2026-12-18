@@ -13,7 +13,7 @@ Machine data for a plastics packaging plant: about 100 injection and tube machin
 
 ![ThingsBoard floor map: every machine on the floor, colored by status](docs/floor-map.png)
 
-Two systems run on one Windows server. **ThingsBoard** handles what the boards say. **Carbon** (an open-source ERP/MES, heavily customized here) handles what that means for production. They keep separate databases and talk through a read-only pull every couple of minutes. **Metabase** sits on Carbon's database for dashboards and AI-assisted analysis (being wired up now).
+Two systems run on one Windows server. **ThingsBoard** handles what the boards say. **Carbon** (an open-source ERP/MES, heavily customized here) handles what that means for production. They keep separate databases and talk through a read-only pull every couple of minutes. **Metabase** runs the management dashboards: tube and cap matching, quality, inventory aging and pallet tracing.
 
 ## Contents
 
@@ -60,6 +60,12 @@ Carbon's MES got a PWA for supervisors and repair crews: a machine grid by statu
 
 At 08:45 the plant manager gets yesterday's output per machine and order, orders completed and created, breakdowns and QC issues on Telegram. The numbers are computed in SQL from Carbon's tables; an LLM only writes a short analysis around them, and a plain summary goes out if it doesn't answer in time.
 
+### Management dashboards in Metabase
+
+<img src="docs/metabase.png" alt="Metabase management overview" width="720">
+
+Every morning a script signs in to the ERP, downloads yesterday's 14 reports and imports them into a local Postgres, keeping the source file and row for every number. SQL views turn that into what supervisors ask about: which work orders are short on caps, where rejects cluster by product and machine, how old the finished goods are, and where a given pallet is now. Type a work order or pallet barcode and one page shows its whole history. Details in [metabase/README.md](metabase/README.md).
+
 ## Architecture
 
 ```mermaid
@@ -94,7 +100,8 @@ flowchart LR
   WD -- WebSerial restart --> B
   CADDY[Caddy 443] --> TBN
   CADDY --> MES
-  DB -. next .-> MB[Metabase + AI analysis]
+  MIS[ERP daily reports] --> MB[Metabase<br/>management dashboards]
+  DB -. next .-> MB
 ```
 
 ThingsBoard only knows boards. Carbon only knows machines, orders and people. Each has its own Postgres, and the only link is a read-only account Carbon uses to read ThingsBoard's `viva` schema. Both compose projects share one Docker network, database ports aren't exposed, and Caddy is the single way in from the browser.
@@ -125,6 +132,7 @@ ThingsBoard only knows boards. Carbon only knows machines, orders and people. Ea
 | Production system | Carbon ERP/MES: React Router, TypeScript, Supabase, Inngest scheduled jobs |
 | Messaging | MQTT, Telegram Bot API, Web Push (VAPID) |
 | Report | Qwen through DashScope (OpenAI-compatible), with a no-LLM fallback |
+| Analytics | Metabase (open-source JAR, own Java runtime), PostgreSQL 17, Python + openpyxl import, Playwright report download |
 | Ops | Docker Compose on Windows (WSL2), Caddy, GitLab CI with a runner on the server, pg_dump backups |
 
 ## Getting started
@@ -179,6 +187,7 @@ factory-iiot/
 ├─ carbon-mes/
 │  ├─ src/         files added to Carbon, same paths as upstream
 │  └─ patches/     changes to Carbon's own files, against 9375d45
+├─ metabase/       ERP report import, analytics SQL views, dashboard definitions
 ├─ deploy/         Carbon compose files, Caddy, deploy scripts, Telegram relay
 └─ docs/           screenshots
 ```
@@ -195,7 +204,8 @@ This is a live system, mid-migration.
 - [ ] `production-sync` reading ThingsBoard every 2 minutes. Today it still reads the older MachineMeter source every 5 minutes; both will run side by side for a week before the switch.
 - [ ] `board-watchdog` restarting boards through the ThingsBoard API instead of WebSerial
 - [ ] Turn off the old MQTT broker and meter pipeline
-- [ ] Metabase and AI analysis reading straight from Carbon's database
+- [x] Metabase dashboards on the ERP's daily reports
+- [ ] Metabase and AI analysis reading straight from Carbon's database instead of the reports
 
 ## Notes
 
