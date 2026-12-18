@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ThingsBoard",
+    "filename": "thingsboard-windows-4.3.1.8.zip",
+    "url": "https://github.com/thingsboard/thingsboard/releases/download/v4.3.1.8/thingsboard-windows-4.3.1.8.zip",
+    "sha256": "28671b4069150641ce563a8a91448627a033e89b5c94413ed74b77ea35372333",
+    "target": "application",
+    "local_sha256": "28671b4069150641ce563a8a91448627a033e89b5c94413ed74b77ea35372333"
+  },
+  {
+    "name": "Java",
+    "filename": "OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip",
+    "sha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795",
+    "target": "runtime/java",
+    "local_sha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795"
+  },
+  {
+    "name": "PostgreSQL",
+    "filename": "postgresql-17-windows-x64-binaries.zip",
+    "url": "https://sbp.enterprisedb.com/getfile.jsp?fileid=1260728",
+    "sha256": null,
+    "target": "runtime/postgresql",
+    "local_sha256": "520c8c6f19abb3b31fa83ec5e486e2f769eedd7593d94e60a7cda8a5bfb4df91"
+  }
+]

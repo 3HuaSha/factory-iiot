@@ -1,0 +1,138 @@
+services:
+  gotrue:
+    environment:
+      API_EXTERNAL_URL: "http://172.21.83.28:3001/supabase"
+      GOTRUE_SITE_URL: "http://172.21.83.28:3000"
+      GOTRUE_URI_ALLOW_LIST: "http://172.21.83.28:3000,http://172.21.83.28:3000/callback,http://172.21.83.28:3001,http://172.21.83.28:3001/callback"
+  erp:
+    environment:
+      SUPABASE_URL: "http://172.21.83.28:3001/supabase"
+      SUPABASE_INTERNAL_URL: "http://kong:8000"
+      ERP_URL: "http://172.21.83.28:3000"
+      MES_URL: "http://172.21.83.28:3001"
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      INNGEST_BASE_URL: "http://inngest:8288"
+      INNGEST_SERVE_HOST: "http://erp:3000"
+      # production-sync Inngest cron (packages/jobs) reads MachineMeter from ERP.
+      MACHINE_METER_API_BASE_URL: "http://host.docker.internal:8081"
+      MACHINE_METER_API_TIMEOUT_MS: "8000"
+      # baoshu-sync (daily Inngest cron) reads 报数 from its Cloudflare D1 (read-only token, values in .env).
+      BAOSHU_D1_TOKEN: ${BAOSHU_D1_TOKEN:-}
+      BAOSHU_D1_ACCOUNT_ID: ${BAOSHU_D1_ACCOUNT_ID:-}
+      BAOSHU_D1_DATABASE_ID: ${BAOSHU_D1_DATABASE_ID:-}
+      # Daily production report: Qwen analysis (Gemini fallback), sent by the Telegram bot.
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-}
+      PRODUCTION_REPORT_TELEGRAM_CHAT_IDS: ${PRODUCTION_REPORT_TELEGRAM_CHAT_IDS:-}
+      NODE_EXTRA_CA_CERTS: /etc/carbon-ca/bundle.pem
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      TELEGRAM_COMPANY_ID: ${TELEGRAM_COMPANY_ID:-}
+      MES_INTERNAL_URL: "http://mes:3000"
+      SHOP_INTERNAL_SECRET: ${SHOP_INTERNAL_SECRET:-}
+    volumes:
+      - ./ca:/etc/carbon-ca:ro
+  mes:
+    environment:
+      # Default V8 heap (~256 MB) ran out after ~20 h and then on every busy restart (2026-10-28).
+      NODE_OPTIONS: "--max-old-space-size=1024"
+      SUPABASE_URL: "http://172.21.83.28:3001/supabase"
+      SUPABASE_INTERNAL_URL: "http://kong:8000"
+      ERP_URL: "http://172.21.83.28:3000"
+      MES_URL: "http://172.21.83.28:3001"
+      INNGEST_BASE_URL: "http://inngest:8288"
+      MACHINE_METER_API_BASE_URL: "http://host.docker.internal:8081"
+      MACHINE_METER_API_TIMEOUT_MS: "8000"
+      NODE_EXTRA_CA_CERTS: /etc/carbon-ca/bundle.pem
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      TELEGRAM_COMPANY_ID: ${TELEGRAM_COMPANY_ID:-}
+      WEB_PUSH_VAPID_PUBLIC_KEY: ${WEB_PUSH_VAPID_PUBLIC_KEY:-}
+      WEB_PUSH_VAPID_PRIVATE_KEY: ${WEB_PUSH_VAPID_PRIVATE_KEY:-}
+      WEB_PUSH_VAPID_SUBJECT: ${WEB_PUSH_VAPID_SUBJECT:-}
+      SHOP_INTERNAL_SECRET: ${SHOP_INTERNAL_SECRET:-}
+    volumes:
+      - ./ca:/etc/carbon-ca:ro
+  telegram-relay:
+    image: ${CARBON_IMAGE_ERP:-carbon/erp:latest}
+    restart: unless-stopped
+    networks: [internal]
+    depends_on: [erp]
+    entrypoint: ["node", "/relay/telegram-relay.mjs"]
+    command: []
+    volumes:
+      - ./telegram-relay:/relay:ro
+      - ./ca:/etc/carbon-ca:ro
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/carbon-ca/bundle.pem
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      RELAY_TARGET: http://erp:3000/api/integrations/telegram/webhook
+  kong:
+    environment:
+      KONG_NGINX_WORKER_PROCESSES: "2"
+      # PostgREST echoes the request URL in Content-Location; with the default
+      # 4k proxy buffer a long `in.(...)` filter (~150 ids) made Kong answer 502.
+      # Same values as Supabase's own docker-compose.
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: "160k"
+      KONG_NGINX_PROXY_PROXY_BUFFERS: "64 160k"
+      KONG_NGINX_HTTP_LARGE_CLIENT_HEADER_BUFFERS: "4 64k"
+  caddy:
+    ports: !override
+      - "3000:3000"
+      - "3001:3001"
+      - "54321:54321"
+      - "172.21.83.28:443:443"
+      - "172.21.83.28:8443:8443"
+    volumes: !override
+      - type: bind
+        source: C:/carbon-deploy/Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+      - caddy-data:/data
+      - caddy-config:/config
+      - type: bind
+        source: C:/carbon-deploy/lan-https/public
+        target: /srv/lan-https
+        read_only: true
+  migrate:
+    image: carbon/ops:latest
+    profiles: ["migrate"]
+    networks: [internal]
+    secrets: [postgres_password]
+    environment:
+      PGSSLMODE: disable
+    working_dir: /repo/packages/database
+    restart: "no"
+    entrypoint: ["sh", "-c", "pnpm exec supabase migration up --include-all --db-url \"postgresql://supabase_admin:$$(cat /run/secrets/postgres_password)@postgres:5432/postgres\""]
+networks:
+  internal: !override
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.231.0.0/24
+secrets:
+  postgres_password: !override
+    file: ./secrets/postgres_password
+  postgrest_db_uri: !override
+    file: ./secrets/postgrest_db_uri
+  jwt_secret: !override
+    file: ./secrets/jwt_secret
+  anon_key: !override
+    file: ./secrets/anon_key
+  service_role_key: !override
+    file: ./secrets/service_role_key
+  session_secret: !override
+    file: ./secrets/session_secret
+  inngest_signing_key: !override
+    file: ./secrets/inngest_signing_key
+  inngest_event_key: !override
+    file: ./secrets/inngest_event_key
+  resend_api_key: !override
+    file: ./secrets/resend_api_key
+  smtp_password: !override
+    file: ./secrets/smtp_password
+  saml_private_key: !override
+    file: ./secrets/saml_private_key

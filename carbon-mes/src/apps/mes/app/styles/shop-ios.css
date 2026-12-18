@@ -1,0 +1,280 @@
+/**
+ * MES `/shop` PWA — Awwwards-Caliber Avant-Garde Industrial Cybernetic Design System.
+ * Fusion of Cyber-Brutalism, Futuristic Factory OS, and Kinetic Micro-Interactions.
+ */
+
+.shop-ios {
+  /* Default Cyber Obsidian Dark Space */
+  --shop-bg: #07090e;
+  --shop-card: rgba(15, 20, 30, 0.75);
+  --shop-card-hover: rgba(22, 30, 46, 0.88);
+  --shop-track: rgba(255, 255, 255, 0.06);
+  --shop-ink: #f8fafc;
+  --shop-muted: #94a3b8;
+  --shop-faint: #64748b;
+  --shop-hairline: rgba(255, 255, 255, 0.09);
+  --shop-border-glow: rgba(56, 189, 248, 0.2);
+
+  --shop-link: #38bdf8;
+  --shop-run: #10b981;
+  --shop-run-glow: rgba(16, 185, 129, 0.4);
+  --shop-down: #f43f5e;
+  --shop-down-glow: rgba(244, 63, 94, 0.45);
+  --shop-break: #3b82f6;
+  --shop-break-glow: rgba(59, 130, 246, 0.4);
+  --shop-idle: #64748b;
+  --shop-idle-fill: rgba(30, 41, 59, 0.7);
+  --shop-warn: #f59e0b;
+  --shop-warn-glow: rgba(245, 158, 11, 0.4);
+  --shop-standby: #eab308;
+  --shop-standby-text: #fef08a;
+
+  --shop-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shop-selected-shadow: 0 0 20px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  background: var(--shop-bg);
+  color: var(--shop-ink);
+  -webkit-font-smoothing: antialiased;
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, monospace;
+}
+
+/* Glass & HUD Navigation Bar */
+.shop-ios-bar {
+  background: rgba(7, 9, 14, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--shop-hairline);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Futuristic Card Foundations */
+.shop-ios-card {
+  background: var(--shop-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.125rem;
+  border: 1px solid var(--shop-hairline);
+  box-shadow: var(--shop-shadow);
+  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Machine tiles: Status fills transformed into Cybernetic Reactors */
+.shop-ios-fill-running,
+.shop-ios-fill-idle,
+.shop-ios-fill-break,
+.shop-ios-fill-down,
+.shop-ios-fill-planned,
+.shop-ios-fill-unreported,
+.shop-ios-fill-awaiting,
+.shop-ios-fill-standby,
+.shop-ios-fill-offline {
+  border-radius: 1.125rem;
+  box-shadow: var(--shop-shadow);
+  border: 1px solid var(--shop-hairline);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.shop-ios-fill-running {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.92) 0%, rgba(5, 150, 105, 0.96) 100%);
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.shop-ios-fill-down {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.92) 0%, rgba(225, 29, 72, 0.96) 100%);
+  border-color: rgba(251, 113, 133, 0.6);
+  box-shadow: 0 4px 20px -2px rgba(244, 63, 94, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* 计划停机 / 换模 */
+.shop-ios-fill-planned {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.92) 0%, rgba(109, 40, 217, 0.96) 100%);
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow: 0 4px 20px -2px rgba(139, 92, 246, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* 停机未报: stopped with a work order and nobody has reported why. */
+.shop-ios-fill-unreported {
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.12) 0 10px, transparent 10px 20px),
+    linear-gradient(145deg, rgba(249, 115, 22, 0.94) 0%, rgba(234, 88, 12, 0.97) 100%);
+  border-color: rgba(253, 186, 116, 0.7);
+  box-shadow: 0 4px 20px -2px rgba(249, 115, 22, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.shop-ios-fill-break {
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.9) 0%, rgba(37, 99, 235, 0.95) 100%);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(59, 130, 246, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.shop-ios-fill-awaiting {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.92) 0%, rgba(217, 119, 6, 0.96) 100%);
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 4px 20px -2px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.shop-ios-fill-standby {
+  background: linear-gradient(145deg, rgba(234, 179, 8, 0.9) 0%, rgba(202, 138, 4, 0.95) 100%);
+  border-color: rgba(250, 204, 21, 0.6);
+  box-shadow: 0 4px 20px -2px rgba(234, 179, 8, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  color: #000000;
+}
+
+.shop-ios-fill-idle,
+.shop-ios-fill-offline {
+  background: linear-gradient(145deg, rgba(23, 29, 43, 0.85) 0%, rgba(15, 20, 31, 0.92) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+}
+
+.shop-ios-fill-standby .shop-ios-fill-muted {
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.shop-ios-fill-standby .shop-ios-fill-faint {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.shop-ios-fill-idle .shop-ios-fill-muted,
+.shop-ios-fill-offline .shop-ios-fill-muted {
+  color: #94a3b8;
+}
+
+.shop-ios-fill-idle .shop-ios-fill-faint,
+.shop-ios-fill-offline .shop-ios-fill-faint {
+  color: #64748b;
+}
+
+.shop-ios-fill-muted {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.shop-ios-fill-faint {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Inset HUD Sections */
+.shop-ios-inset {
+  background: var(--shop-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.25rem;
+  border: 1px solid var(--shop-hairline);
+  box-shadow: var(--shop-shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Segmented HUD Filter Strip */
+.shop-ios-segment {
+  display: flex;
+  border-radius: 0.875rem;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.shop-ios-segment-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  padding: 0.4rem 0.625rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--shop-muted);
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.shop-ios-segment-item[aria-current="page"],
+.shop-ios-segment-item[aria-selected="true"] {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
+}
+
+/* Kinetic Physics Press Effect */
+.shop-ios-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease;
+  will-change: transform;
+}
+
+.shop-ios-press:active {
+  transform: scale(0.96) translateY(1px);
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-ios-press,
+  .shop-ios-segment-item,
+  .shop-ios-page-enter {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Avant-Garde Holographic Entrance Animation */
+@keyframes cyber-hologram-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.shop-ios-page-enter {
+  animation: cyber-hologram-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle Kinetic Pulse Animation for Active Stations */
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+.cyber-status-pulse {
+  animation: cyber-pulse 2.4s ease-in-out infinite;
+}
+
+/* Diagonal Hazard Warning Stripes */
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.9),
+    rgba(245, 158, 11, 0.9) 8px,
+    rgba(0, 0, 0, 0.8) 8px,
+    rgba(0, 0, 0, 0.8) 16px
+  );
+}

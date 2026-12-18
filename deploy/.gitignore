@@ -1,0 +1,10 @@
+# Backups, logs and temporary files
+*.bak*
+*.before
+*.log
+*.out
+heap/
+volume-backup-*/
+ui-backups/
+https-backups/
+docker-config/

@@ -1,0 +1,219 @@
+{
+    "metadata": {
+        "nodes": [
+            {
+                "name": "Save Timeseries",
+                "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+                "queueName": null,
+                "configuration": {
+                    "defaultTTL": 0,
+                    "useServerTs": false,
+                    "processingSettings": {
+                        "type": "ON_EVERY_MESSAGE"
+                    }
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 824,
+                    "layoutY": 156
+                },
+                "configurationVersion": 1
+            },
+            {
+                "name": "Save Client Attributes",
+                "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+                "queueName": null,
+                "configuration": {
+                    "scope": "CLIENT_SCOPE",
+                    "notifyDevice": false,
+                    "processingSettings": {
+                        "type": "ON_EVERY_MESSAGE"
+                    },
+                    "sendAttributesUpdatedNotification": false,
+                    "updateAttributesOnlyOnValueChange": true
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 825,
+                    "layoutY": 52
+                },
+                "configurationVersion": 3
+            },
+            {
+                "name": "Message Type Switch",
+                "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+                "queueName": null,
+                "configuration": {
+                    "version": 0
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 347,
+                    "layoutY": 149
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "Log RPC from Device",
+                "type": "org.thingsboard.rule.engine.action.TbLogNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+                    "scriptLang": "TBEL",
+                    "tbelScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 825,
+                    "layoutY": 266
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "Log Other",
+                "type": "org.thingsboard.rule.engine.action.TbLogNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+                    "scriptLang": "TBEL",
+                    "tbelScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 825,
+                    "layoutY": 379
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "RPC Call Request",
+                "type": "org.thingsboard.rule.engine.rpc.TbSendRPCRequestNode",
+                "queueName": null,
+                "configuration": {
+                    "timeoutInSeconds": 60
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 825,
+                    "layoutY": 468
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "VIVA 板子自动认领",
+                "type": "org.thingsboard.rule.engine.flow.TbRuleChainInputNode",
+                "queueName": null,
+                "configuration": {
+                    "ruleChainId": "0cc800e0-ecf6-11f1-95c8-cd86b177d958",
+                    "forwardMsgToDefaultRuleChain": false
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1050,
+                    "layoutY": 500,
+                    "description": ""
+                },
+                "configurationVersion": 1
+            },
+            {
+                "name": "板子在线状态",
+                "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return {msg: msg, metadata: metadata, msgType: msgType};",
+                    "scriptLang": "TBEL",
+                    "tbelScript": "metadata.scope = 'SERVER_SCOPE';\nreturn {msg: {online: msgType == 'ACTIVITY_EVENT'}, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 600,
+                    "layoutY": 620,
+                    "description": "TB 标记板子活跃/不活跃时写服务端属性 online，让「板子离线」报警能及时判断（active 属性的变化不会触发计算字段）"
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "保存 online",
+                "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+                "queueName": null,
+                "configuration": {
+                    "scope": "SERVER_SCOPE",
+                    "notifyDevice": false,
+                    "processingSettings": {
+                        "type": "ON_EVERY_MESSAGE"
+                    },
+                    "sendAttributesUpdatedNotification": false,
+                    "updateAttributesOnlyOnValueChange": false
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 850,
+                    "layoutY": 620
+                },
+                "configurationVersion": 3
+            }
+        ],
+        "connections": [
+            {
+                "type": "Post telemetry",
+                "toIndex": 0,
+                "fromIndex": 2
+            },
+            {
+                "type": "Post attributes",
+                "toIndex": 1,
+                "fromIndex": 2
+            },
+            {
+                "type": "RPC Request from Device",
+                "toIndex": 3,
+                "fromIndex": 2
+            },
+            {
+                "type": "Other",
+                "toIndex": 4,
+                "fromIndex": 2
+            },
+            {
+                "type": "RPC Request to Device",
+                "toIndex": 5,
+                "fromIndex": 2
+            },
+            {
+                "type": "Entity Created",
+                "toIndex": 6,
+                "fromIndex": 2
+            },
+            {
+                "type": "Post telemetry",
+                "toIndex": 6,
+                "fromIndex": 2
+            },
+            {
+                "type": "Activity Event",
+                "toIndex": 7,
+                "fromIndex": 2
+            },
+            {
+                "type": "Inactivity Event",
+                "toIndex": 7,
+                "fromIndex": 2
+            },
+            {
+                "type": "Success",
+                "toIndex": 8,
+                "fromIndex": 7
+            }
+        ],
+        "firstNodeIndex": 2,
+        "ruleChainConnections": null
+    },
+    "ruleChain": {
+        "name": "Root Rule Chain",
+        "root": true,
+        "type": "CORE",
+        "debugMode": false,
+        "configuration": null,
+        "additionalInfo": null
+    }
+}

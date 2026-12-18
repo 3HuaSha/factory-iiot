@@ -1,0 +1,14 @@
+/application/
+/runtime/
+/data/
+/private/
+/logs/
+/downloads/
+/backups/
+*.pid
+/schema-installed.ok
+/restore/*.dump
+.env
+.docker-nocreds/
+*.bak
+*.bak-*

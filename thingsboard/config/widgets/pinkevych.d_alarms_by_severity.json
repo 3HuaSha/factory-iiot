@@ -1,0 +1,172 @@
+{
+    "fqn": "pinkevych.d_alarms_by_severity",
+    "name": "Alarms by severity",
+    "tags": [
+        "alarm",
+        "alert",
+        "critical",
+        "major",
+        "minor",
+        "warning",
+        "unacknowledged",
+        "acknowledge",
+        "count",
+        "summary",
+        "overview",
+        "incident",
+        "status"
+    ],
+    "image": "tb-image;/api/images/tenant/alarms-by-severity-preview.svg",
+    "scada": false,
+    "deprecated": false,
+    "descriptor": {
+        "type": "alarm",
+        "sizeX": 5,
+        "sizeY": 3,
+        "resources": [
+        ],
+        "templateCss": ".tb-abs {\n    display: flex;\n    flex-direction: column;\n    box-sizing: border-box;\n    width: 100%;\n    height: 100%;\n    min-width: 0;\n    min-height: 0;\n    overflow: hidden;\n}\n\n.tb-abs__header {\n    flex: 0 0 auto;\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    min-width: 0;\n}\n\n.tb-abs__title {\n    flex: 1 1 auto;\n    min-width: 0;\n}\n\n/* the platform's title panel brings its own side padding; the card already has one */\n.tb-abs__title > *,\n.tb-abs__title .tb-widget-title,\n.tb-abs__title .tb-widget-title-panel {\n    padding-left: 0 !important;\n    padding-right: 0 !important;\n    margin-left: 0 !important;\n    margin-right: 0 !important;\n}\n\n.tb-abs__link {\n    flex: 0 0 auto;\n    margin-left: auto;\n    cursor: pointer;\n    white-space: nowrap;\n    text-decoration: none;\n}\n\n.tb-abs__link:hover {\n    text-decoration: underline;\n}\n\n.tb-abs__rows {\n    flex: 1 1 auto;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    box-sizing: border-box;\n    min-width: 0;\n    min-height: 0;\n    overflow: hidden;\n}\n\n.tb-abs__row {\n    display: flex;\n    align-items: center;\n    min-width: 0;\n}\n\n.tb-abs__label {\n    flex: 0 0 auto;\n    min-width: 0;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.tb-abs__track {\n    position: relative;\n    flex: 1 1 auto;\n    min-width: 8px;\n    overflow: hidden;\n}\n\n.tb-abs__bar {\n    position: absolute;\n    left: 0;\n    top: 0;\n    bottom: 0;\n    transition: width 0.4s ease;\n}\n\n.tb-abs__count {\n    flex: 0 0 auto;\n    text-align: right;\n    font-variant-numeric: tabular-nums;\n    white-space: nowrap;\n}\n\n.tb-abs__empty {\n    flex: 1 1 auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    text-align: center;\n    min-height: 0;\n}\n\n.tb-abs__summary {\n    flex: 0 0 auto;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n",
+        "hasBasicMode": false,
+        "settingsForm": [
+            {
+                "id": "showEmpty",
+                "hint": "Keeps a row with 0 for every severity, so the list never changes shape.",
+                "name": "Show empty severities",
+                "type": "switch",
+                "group": "Rows",
+                "default": false,
+                "fieldClass": "flex"
+            },
+            {
+                "id": "barThickness",
+                "max": 32,
+                "min": 2,
+                "hint": "Height of each bar in pixels.",
+                "name": "Bar thickness",
+                "step": 1,
+                "type": "number",
+                "group": "Rows",
+                "default": 10,
+                "fieldClass": "flex"
+            },
+            {
+                "id": "trackColor",
+                "hint": "The empty part of the bar behind the colored one.",
+                "name": "Track color",
+                "type": "color",
+                "group": "Rows",
+                "default": "rgba(0, 0, 0, 0.04)",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "criticalColor",
+                "name": "Critical",
+                "type": "color",
+                "group": "Severity colors",
+                "default": "#E0393E",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "majorColor",
+                "name": "Major",
+                "type": "color",
+                "group": "Severity colors",
+                "default": "#FF7A00",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "minorColor",
+                "name": "Minor",
+                "type": "color",
+                "group": "Severity colors",
+                "default": "#CC9A06",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "warningColor",
+                "name": "Warning",
+                "type": "color",
+                "group": "Severity colors",
+                "default": "#7A9E1F",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "indeterminateColor",
+                "name": "Indeterminate",
+                "type": "color",
+                "group": "Severity colors",
+                "default": "#8A94A6",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "labelFont",
+                "name": "Label font",
+                "type": "font",
+                "group": "Text",
+                "default": {
+                    "size": 14,
+                    "style": "normal",
+                    "family": "Roboto",
+                    "weight": "400",
+                    "sizeUnit": "px",
+                    "lineHeight": "20px"
+                },
+                "fieldClass": "flex"
+            },
+            {
+                "id": "countFont",
+                "name": "Count font",
+                "type": "font",
+                "group": "Text",
+                "default": {
+                    "size": 14,
+                    "style": "normal",
+                    "family": "Roboto",
+                    "weight": "500",
+                    "sizeUnit": "px",
+                    "lineHeight": "20px"
+                },
+                "fieldClass": "flex"
+            },
+            {
+                "id": "textColor",
+                "hint": "Color of the severity names and counts.",
+                "name": "Text color",
+                "type": "color",
+                "group": "Text",
+                "default": "rgba(0, 0, 0, 0.76)",
+                "fieldClass": "flex"
+            },
+            {
+                "id": "showSummary",
+                "hint": "The line under the bars, such as 4 of 5 unacknowledged.",
+                "name": "Show summary",
+                "type": "switch",
+                "group": "Text",
+                "default": true,
+                "fieldClass": "flex"
+            },
+            {
+                "id": "linkText",
+                "hint": "Shown in the header once the View all link action is set on the Actions tab.",
+                "name": "Link text",
+                "type": "text",
+                "group": "Text",
+                "default": "View all",
+                "fieldClass": "flex"
+            }
+        ],
+        "templateHtml": "<div class=\"tb-abs\">\n    <div class=\"tb-abs__header\">\n        <div class=\"tb-abs__title\">\n            <ng-container *ngTemplateOutlet=\"widgetTitlePanel\"></ng-container>\n        </div>\n        <a class=\"tb-abs__link\" *ngIf=\"view?.showLink\" [ngStyle]=\"style?.link\"\n           (click)=\"viewAll($event)\">{{ view?.linkText }}</a>\n    </div>\n\n    <div class=\"tb-abs__rows\" *ngIf=\"!view?.empty\" [ngStyle]=\"style?.rows\">\n        <div class=\"tb-abs__row\" *ngFor=\"let row of view?.rows; trackBy: trackRow\" [ngStyle]=\"style?.row\">\n            <div class=\"tb-abs__label\" [ngStyle]=\"style?.label\">{{ row.label }}</div>\n            <div class=\"tb-abs__track\" [ngStyle]=\"row.trackStyle\">\n                <div class=\"tb-abs__bar\" [ngStyle]=\"row.barStyle\"></div>\n            </div>\n            <div class=\"tb-abs__count\" [ngStyle]=\"style?.count\">{{ row.count }}</div>\n        </div>\n    </div>\n\n    <div class=\"tb-abs__empty\" *ngIf=\"view?.empty\" [ngStyle]=\"style?.summary\">{{ view?.message }}</div>\n\n    <div class=\"tb-abs__summary\" *ngIf=\"view?.showSummary\" [ngStyle]=\"style?.summary\">{{ view?.summary }}</div>\n</div>\n",
+        "defaultConfig": "{\"showTitle\":true,\"title\":\"Active alarms\",\"showTitleIcon\":false,\"titleFont\":{\"size\":16,\"sizeUnit\":\"px\",\"family\":\"Roboto\",\"weight\":\"500\",\"style\":\"normal\",\"lineHeight\":\"24px\"},\"titleColor\":\"rgba(0, 0, 0, 0.87)\",\"dropShadow\":false,\"enableFullscreen\":false,\"enableDataExport\":false,\"backgroundColor\":\"#fff\",\"color\":\"rgba(0, 0, 0, 0.87)\",\"padding\":\"16px 20px\",\"margin\":\"0px\",\"borderRadius\":\"8px\",\"widgetStyle\":{\"border\":\"1px solid #D0D5DD\"},\"widgetCss\":\"\",\"useDashboardTimewindow\":false,\"displayTimewindow\":false,\"timewindow\":{\"realtime\":{\"realtimeType\":0,\"timewindowMs\":2592000000},\"aggregation\":{\"type\":\"NONE\",\"limit\":1000}},\"showLegend\":false,\"actions\":{},\"alarmSource\":{\"type\":\"function\",\"name\":\"Simulated\",\"dataKeys\":[{\"name\":\"createdTime\",\"type\":\"alarm\",\"label\":\"Created time\",\"color\":\"#2196f3\",\"settings\":{}},{\"name\":\"originator\",\"type\":\"alarm\",\"label\":\"Originator\",\"color\":\"#2196f3\",\"settings\":{}},{\"name\":\"type\",\"type\":\"alarm\",\"label\":\"Type\",\"color\":\"#2196f3\",\"settings\":{}},{\"name\":\"severity\",\"type\":\"alarm\",\"label\":\"Severity\",\"color\":\"#2196f3\",\"settings\":{}},{\"name\":\"status\",\"type\":\"alarm\",\"label\":\"Status\",\"color\":\"#2196f3\",\"settings\":{}}]},\"alarmFilterConfig\":{\"statusList\":[\"ACTIVE\"],\"severityList\":[],\"typeList\":[],\"searchPropagatedAlarms\":true,\"assigneeId\":null},\"pageSize\":1024,\"noDataDisplayMessage\":\"\",\"settings\":{\"showEmpty\":false,\"barThickness\":10,\"trackColor\":\"rgba(0, 0, 0, 0.04)\",\"criticalColor\":\"#E0393E\",\"majorColor\":\"#FF7A00\",\"minorColor\":\"#CC9A06\",\"warningColor\":\"#7A9E1F\",\"indeterminateColor\":\"#8A94A6\",\"labelFont\":{\"size\":14,\"sizeUnit\":\"px\",\"family\":\"Roboto\",\"weight\":\"400\",\"style\":\"normal\",\"lineHeight\":\"20px\"},\"countFont\":{\"size\":14,\"sizeUnit\":\"px\",\"family\":\"Roboto\",\"weight\":\"500\",\"style\":\"normal\",\"lineHeight\":\"20px\"},\"textColor\":\"rgba(0, 0, 0, 0.76)\",\"showSummary\":true,\"linkText\":\"View all\"}}",
+        "controllerScript": "var NO_DATA_MESSAGE = 'No active alarms';\nvar MAX_ALARMS = 1000;\nvar ROW_GAP_MIN = 10;\nvar ROWS_INSET = 12;       // between the header and the first row\nvar ROW_SPACING = 16;      // between the label, the bar and the count\nvar MIN_BAR_WIDTH = 48;\nvar MIN_SCALE = 0.4;\nvar SUMMARY_GAP = 12;\nvar SUMMARY_FONT = { size: 12, sizeUnit: 'px', family: 'Roboto', weight: '400', style: 'normal', lineHeight: '16px' };\nvar LINK_FONT = { size: 14, sizeUnit: 'px', family: 'Roboto', weight: '500', style: 'normal', lineHeight: '20px' };\n\nvar SEVERITY_ORDER = ['CRITICAL', 'MAJOR', 'MINOR', 'WARNING', 'INDETERMINATE'];\nvar SEVERITY_LABELS = {\n    CRITICAL: 'Critical', MAJOR: 'Major', MINOR: 'Minor',\n    WARNING: 'Warning', INDETERMINATE: 'Indeterminate'\n};\nvar SEVERITY_SETTING = {\n    CRITICAL: 'criticalColor', MAJOR: 'majorColor', MINOR: 'minorColor',\n    WARNING: 'warningColor', INDETERMINATE: 'indeterminateColor'\n};\n\nvar DEFAULT_TEXT_COLOR = 'rgba(0, 0, 0, 0.76)';\nvar DEFAULT_SUMMARY_COLOR = 'rgba(0, 0, 0, 0.54)';\nvar DEFAULT_TRACK_COLOR = 'rgba(0, 0, 0, 0.04)';\nvar DEFAULT_LINK_COLOR = '#305680';\nvar LABEL_FONT = { size: 14, sizeUnit: 'px', family: 'Roboto', weight: '400', style: 'normal', lineHeight: '20px' };\nvar COUNT_FONT = { size: 14, sizeUnit: 'px', family: 'Roboto', weight: '500', style: 'normal', lineHeight: '20px' };\n\nvar DEFAULTS = {\n    showEmpty: false,\n    barThickness: 10,\n    trackColor: DEFAULT_TRACK_COLOR,\n    criticalColor: '#E0393E',\n    majorColor: '#FF7A00',\n    minorColor: '#CC9A06',\n    warningColor: '#7A9E1F',\n    indeterminateColor: '#8A94A6',\n    labelFont: LABEL_FONT,\n    countFont: COUNT_FONT,\n    textColor: DEFAULT_TEXT_COLOR,\n    showSummary: true,\n    linkText: 'View all'\n};\n\nself.typeParameters = function() {\n    return {\n        embedTitlePanel: true,\n        hideDataSettings: true,\n        previewWidth: '100%',\n        previewHeight: '100%'\n    };\n};\n\nself.actionSources = function() {\n    return {\n        viewAll: { name: 'View all link', multiple: false, hasShowCondition: false }\n    };\n};\n\nself.onInit = function() {\n    var scope = self.ctx.$scope;\n    self.destroyed = false;\n    self.settings = DEFAULTS;\n    try { self.settings = parseSettings(self.ctx.settings); }\n    catch (e) { self.settings = DEFAULTS; }\n\n    scope.view = { empty: true, message: NO_DATA_MESSAGE, rows: [], showLink: false,\n                   linkText: self.settings.linkText, showSummary: false, summary: '' };\n    scope.style = buildStyle(self.settings);\n    scope.trackRow = function(index) { return index; };\n    scope.viewAll = function(event) { fireViewAll(event); };\n\n    requestAlarms();\n    update();\n};\n\nself.onDataUpdated = function() {\n    update();\n};\n\nself.onResize = function() {\n    layout();\n};\n\nself.onDestroy = function() {\n    self.destroyed = true;\n    if (self.layoutTimer) { clearTimeout(self.layoutTimer); self.layoutTimer = null; }\n};\n\n/* ---------- settings ---------- */\n\nfunction isBlank(raw) {\n    return raw === null || raw === undefined || raw === '';\n}\n\nfunction colorOf(raw, fallback) {\n    return typeof raw === 'string' && raw.length ? raw : fallback;\n}\n\nfunction fontOf(raw, fallback) {\n    return raw && typeof raw === 'object' ? raw : fallback;\n}\n\nfunction boolOf(raw, fallback) {\n    return typeof raw === 'boolean' ? raw : fallback;\n}\n\nfunction numberIn(raw, min, max, fallback) {\n    if (isBlank(raw)) { return fallback; }\n    var value = Number(raw);\n    if (!isFinite(value)) { return fallback; }\n    return Math.min(max, Math.max(min, value));\n}\n\nfunction textOf(raw, fallback) {\n    return typeof raw === 'string' ? raw : fallback;\n}\n\nfunction parseSettings(raw) {\n    var s = raw || {};\n    return {\n        showEmpty: boolOf(s.showEmpty, DEFAULTS.showEmpty),\n        barThickness: numberIn(s.barThickness, 2, 32, DEFAULTS.barThickness),\n        trackColor: colorOf(s.trackColor, DEFAULTS.trackColor),\n        criticalColor: colorOf(s.criticalColor, DEFAULTS.criticalColor),\n        majorColor: colorOf(s.majorColor, DEFAULTS.majorColor),\n        minorColor: colorOf(s.minorColor, DEFAULTS.minorColor),\n        warningColor: colorOf(s.warningColor, DEFAULTS.warningColor),\n        indeterminateColor: colorOf(s.indeterminateColor, DEFAULTS.indeterminateColor),\n        labelFont: fontOf(s.labelFont, DEFAULTS.labelFont),\n        countFont: fontOf(s.countFont, DEFAULTS.countFont),\n        textColor: colorOf(s.textColor, DEFAULTS.textColor),\n        showSummary: boolOf(s.showSummary, DEFAULTS.showSummary),\n        linkText: textOf(s.linkText, DEFAULTS.linkText).trim() || DEFAULTS.linkText\n    };\n}\n\nfunction cssFont(font, color, factor) {\n    var f = font || LABEL_FONT;\n    var k = factor || 1;\n    var size = fontSize(f) * k;\n    return {\n        fontFamily: f.family || 'Roboto',\n        fontSize: (Math.round(size * 10) / 10) + 'px',\n        fontWeight: f.weight || '400',\n        fontStyle: f.style || 'normal',\n        lineHeight: (Math.round(lineHeight(f) * k * 10) / 10) + 'px',\n        color: color\n    };\n}\n\nfunction buildStyle(cfg) {\n    return {\n        label: cssFont(cfg.labelFont, cfg.textColor, 1),\n        count: cssFont(cfg.countFont, cfg.textColor, 1),\n        summary: cssFont(SUMMARY_FONT, DEFAULT_SUMMARY_COLOR, 1),\n        link: cssFont(LINK_FONT, DEFAULT_LINK_COLOR, 1),\n        rows: { gap: ROW_GAP_MIN + 'px', paddingTop: ROWS_INSET + 'px' },\n        row: { gap: ROW_SPACING + 'px' }\n    };\n}\n\n/* ---------- alarms ---------- */\n\n// The alarm subscription does not start on its own: until the widget asks with a\n// page link, subscription.alarms stays empty.\nfunction requestAlarms() {\n    var subscription = self.ctx.defaultSubscription;\n    if (!subscription || typeof subscription.subscribeForAlarms !== 'function') { return; }\n    try {\n        subscription.subscribeForAlarms(buildPageLink(), null);\n    } catch (e) {\n        console.warn('[alarms-by-severity] subscribeForAlarms failed', e);\n    }\n}\n\nfunction buildPageLink() {\n    var pageLink = {\n        page: 0,\n        pageSize: MAX_ALARMS,\n        textSearch: null,\n        dynamic: true,\n        sortOrder: { key: { key: 'createdTime', type: 'ALARM_FIELD' }, direction: 'DESC' }\n    };\n    var stw = self.ctx.defaultSubscription ? self.ctx.defaultSubscription.subscriptionTimewindow : null;\n    if (stw) {\n        if (stw.fixedWindow) {\n            pageLink.startTs = stw.fixedWindow.startTimeMs;\n            pageLink.endTs = stw.fixedWindow.endTimeMs;\n        } else if (stw.realtimeWindowMs) {\n            pageLink.timeWindow = stw.realtimeWindowMs;\n        }\n    }\n    var filter = resolveFilter();\n    for (var key in filter) {\n        if (Object.prototype.hasOwnProperty.call(filter, key)) { pageLink[key] = filter[key]; }\n    }\n    return pageLink;\n}\n\n// The filter set on the widget's alarm source (Data tab > Filter) lives in\n// widgetConfig.alarmFilterConfig. It wins as a whole, exactly as in the platform's\n// own alarms table: an empty status list there means \"any status\" and must not be\n// overridden. The legacy alarm*List fields are read only for configs saved before\n// alarmFilterConfig existed.\nfunction resolveFilter() {\n    var filter = {};\n    var config = self.ctx.widgetConfig || {};\n    var alarmSource = self.ctx.defaultSubscription ? self.ctx.defaultSubscription.alarmSource : null;\n    var modern = config.alarmFilterConfig ||\n                 (alarmSource && alarmSource.alarmFilterConfig) || null;\n    var source = modern || {\n        typeList: config.alarmTypeList,\n        statusList: config.alarmStatusList,\n        severityList: config.alarmSeverityList,\n        searchPropagatedAlarms: config.searchPropagatedAlarms\n    };\n    applyFilterValue(filter, 'typeList', source.typeList);\n    applyFilterValue(filter, 'statusList', source.statusList);\n    applyFilterValue(filter, 'severityList', source.severityList);\n    applyFilterValue(filter, 'assigneeId', source.assigneeId);\n    if (source.assignedToCurrentUser === true && self.ctx.currentUser) {\n        filter.assigneeId = { entityType: 'USER', id: self.ctx.currentUser.userId };\n    }\n    if (typeof source.searchPropagatedAlarms === 'boolean') {\n        filter.searchPropagatedAlarms = source.searchPropagatedAlarms;\n    }\n    return filter;\n}\n\nfunction applyFilterValue(target, key, value) {\n    if (isFilterValueSet(value)) { target[key] = value; }\n}\n\nfunction isFilterValueSet(value) {\n    if (value === undefined || value === null) { return false; }\n    if (Array.isArray(value)) { return value.length > 0; }\n    return true;\n}\n\nfunction readAlarms() {\n    var subscription = self.ctx.defaultSubscription;\n    if (!subscription || !subscription.alarms) { return []; }\n    var alarms = subscription.alarms;\n    if (Array.isArray(alarms)) { return alarms; }\n    if (Array.isArray(alarms.data)) { return alarms.data; }\n    return [];\n}\n\nfunction severityOf(alarm) {\n    var severity = String(alarm.severity || 'INDETERMINATE').toUpperCase();\n    return SEVERITY_LABELS[severity] ? severity : 'INDETERMINATE';\n}\n\nfunction isAcknowledged(alarm) {\n    if (typeof alarm.acknowledged === 'boolean') { return alarm.acknowledged; }\n    var status = String(alarm.status || '').toUpperCase();\n    if (status.indexOf('UNACK') >= 0) { return false; }\n    if (status.indexOf('ACK') >= 0) { return true; }\n    return !!alarm.ackTs;\n}\n\n/* ---------- render ---------- */\n\nfunction update() {\n    if (self.destroyed) { return; }\n    var scope = self.ctx.$scope;\n    var cfg = self.settings;\n    var alarms = readAlarms();\n\n    var counts = {};\n    var unacked = 0;\n    for (var i = 0; i < SEVERITY_ORDER.length; i++) { counts[SEVERITY_ORDER[i]] = 0; }\n    for (var j = 0; j < alarms.length; j++) {\n        var alarm = alarms[j];\n        if (!alarm) { continue; }\n        counts[severityOf(alarm)]++;\n        if (!isAcknowledged(alarm)) { unacked++; }\n    }\n    var total = alarms.length;\n\n    var max = 0;\n    for (var k = 0; k < SEVERITY_ORDER.length; k++) { max = Math.max(max, counts[SEVERITY_ORDER[k]]); }\n\n    var rows = scope.view.rows || [];\n    var used = 0;\n    for (var r = 0; r < SEVERITY_ORDER.length; r++) {\n        var severity = SEVERITY_ORDER[r];\n        var count = counts[severity];\n        if (!count && !cfg.showEmpty) { continue; }\n        var row = rows[used] || {};\n        row.severity = severity;\n        row.label = SEVERITY_LABELS[severity];\n        row.count = count;\n        row.share = max > 0 ? count / max : 0;\n        rows[used] = row;\n        used++;\n    }\n    rows.length = used;\n\n    scope.view.rows = rows;\n    scope.view.empty = total === 0;\n    scope.view.message = NO_DATA_MESSAGE;\n    scope.view.linkText = cfg.linkText;\n    scope.view.showLink = hasViewAll();\n    scope.view.showSummary = cfg.showSummary && total > 0;\n    scope.view.summary = unacked === 0\n        ? (total === 1 ? 'Acknowledged' : 'All ' + total + ' acknowledged')\n        : unacked + ' of ' + total + ' unacknowledged';\n\n    layout();\n}\n\n/* ---------- responsive layout ---------- */\n\n// Text, bars and gaps shrink together by one factor when the card is too small\n// for them at the configured sizes. Fonts are resized rather than transformed,\n// so the text stays sharp at any factor.\nfunction layout() {\n    if (self.destroyed) { return; }\n    var scope = self.ctx.$scope;\n    var cfg = self.settings;\n    var rows = scope.view.rows || [];\n    var box = measureBox();\n\n    var labelFont = cfg.labelFont || LABEL_FONT;\n    var countFont = cfg.countFont || COUNT_FONT;\n    var labelSize = fontSize(labelFont);\n    var countSize = fontSize(countFont);\n    var rowHeight = Math.max(lineHeight(labelFont), lineHeight(countFont), cfg.barThickness);\n    var summaryHeight = scope.view.showSummary ? SUMMARY_FONT.size * 1.34 + SUMMARY_GAP : 0;\n\n    var longest = 0;\n    var digits = 1;\n    for (var i = 0; i < rows.length; i++) {\n        longest = Math.max(longest, String(rows[i].label).length);\n        digits = Math.max(digits, String(rows[i].count).length);\n    }\n    if (!rows.length) { longest = NO_DATA_MESSAGE.length * 0.6; }\n    var labelWidth = longest * labelSize * 0.6 + 2;\n    var countWidth = digits * countSize * 0.62;\n\n    var factor = 1;\n    if (box) {\n        var n = Math.max(rows.length, 1);\n        var needHeight = ROWS_INSET + n * rowHeight + (n - 1) * ROW_GAP_MIN + summaryHeight;\n        var needWidth = labelWidth + ROW_SPACING + MIN_BAR_WIDTH + ROW_SPACING + countWidth;\n        var linkWidth = scope.view.showLink ? String(scope.view.linkText).length * LINK_FONT.size * 0.6 : 0;\n        factor = Math.min(1, box.rowsHeight / needHeight, box.width / needWidth);\n        if (linkWidth > 0 && box.width > 0) { factor = Math.min(factor, box.width * 0.45 / linkWidth); }\n        if (!isFinite(factor) || factor <= 0) { factor = 1; }\n        factor = Math.max(MIN_SCALE, Math.round(factor * 1000) / 1000);\n    }\n\n    var thickness = Math.max(2, cfg.barThickness * factor);\n    var radius = (thickness / 2) + 'px';\n    for (var r = 0; r < rows.length; r++) {\n        var row = rows[r];\n        row.trackStyle = { height: thickness + 'px', borderRadius: radius, backgroundColor: cfg.trackColor };\n        row.barStyle = { width: (row.share * 100).toFixed(2) + '%', borderRadius: radius,\n                         backgroundColor: cfg[SEVERITY_SETTING[row.severity]] };\n    }\n\n    // The rows spread over all the height left under the header, so leftover space goes\n    // between them rather than collecting under the last one. With the summary off the\n    // last row sits on the bottom edge; nothing is kept back for a line that is not drawn.\n    var gap = ROW_GAP_MIN * factor;\n\n    var label = cssFont(labelFont, cfg.textColor, factor);\n    label.width = Math.ceil(labelWidth * factor) + 'px';\n    var count = cssFont(countFont, cfg.textColor, factor);\n    count.minWidth = Math.ceil(countWidth * factor) + 'px';\n    var summary = cssFont(withFamily(SUMMARY_FONT, labelFont), DEFAULT_SUMMARY_COLOR, factor);\n    summary.marginTop = Math.round(SUMMARY_GAP * factor) + 'px';\n\n    scope.style = {\n        label: label,\n        count: count,\n        summary: summary,\n        link: cssFont(withFamily(LINK_FONT, labelFont), DEFAULT_LINK_COLOR, factor),\n        rows: { gap: Math.floor(gap) + 'px', paddingTop: Math.round(ROWS_INSET * factor) + 'px',\n                justifyContent: rows.length > 1 ? 'space-between' : 'center' },\n        row: { gap: Math.round(ROW_SPACING * factor) + 'px' }\n    };\n    self.scale = factor;\n    detectChanges();\n\n    if (!box) { scheduleLayout(); }\n}\n\n// The box is not laid out on the first render, so measuring retries a few times.\nfunction scheduleLayout() {\n    if (self.layoutTimer || self.destroyed || (self.layoutTries || 0) > 20) { return; }\n    self.layoutTries = (self.layoutTries || 0) + 1;\n    self.layoutTimer = setTimeout(function() {\n        self.layoutTimer = null;\n        layout();\n    }, 60);\n}\n\nfunction rootElement() {\n    var container = self.ctx.$container;\n    if (!container) { return null; }\n    var el = container[0] || container;\n    return el && el.querySelector ? el.querySelector('.tb-abs') : null;\n}\n\n// Height left for the rows and the summary under the header (the title is the\n// platform's and does not scale), and the width of the card's content box.\nfunction measureBox() {\n    var root = rootElement();\n    if (!root) { return null; }\n    var width = root.clientWidth || 0;\n    var height = root.clientHeight || 0;\n    if (width < 2 || height < 2) { return null; }\n    var header = root.querySelector ? root.querySelector('.tb-abs__header') : null;\n    var headerHeight = header ? header.offsetHeight || 0 : 0;\n    self.layoutTries = 0;\n    return { width: width, rowsHeight: Math.max(1, height - headerHeight) };\n}\n\nfunction fontSize(font) {\n    var size = Number(font && font.size);\n    return isFinite(size) && size > 0 ? size : 14;\n}\n\nfunction lineHeight(font) {\n    var size = fontSize(font);\n    var raw = font ? font.lineHeight : null;\n    if (typeof raw === 'string' && /px$/.test(raw)) {\n        var px = parseFloat(raw);\n        return isFinite(px) && px > 0 ? px : size * 1.4;\n    }\n    var ratio = Number(raw);\n    return isFinite(ratio) && ratio > 0 && !isBlank(raw) ? size * ratio : size * 1.4;\n}\n\nfunction withFamily(font, from) {\n    return { size: font.size, sizeUnit: 'px', family: (from && from.family) || 'Roboto',\n             weight: font.weight, style: 'normal', lineHeight: font.lineHeight };\n}\n\n/* ---------- actions ---------- */\n\nfunction viewAllDescriptor() {\n    var api = self.ctx.actionsApi;\n    if (!api || typeof api.getActionDescriptors !== 'function') { return null; }\n    var descriptors = api.getActionDescriptors('viewAll') || [];\n    return descriptors.length ? descriptors[0] : null;\n}\n\n// A link that is visible before an action is bound to it does nothing when clicked.\nfunction hasViewAll() {\n    return !!viewAllDescriptor();\n}\n\nfunction fireViewAll(event) {\n    if (event && event.stopPropagation) { event.stopPropagation(); }\n    var descriptor = viewAllDescriptor();\n    if (!descriptor || self.ctx.isEdit) { return; }\n    self.ctx.actionsApi.handleWidgetAction(event, descriptor, null, null);\n}\n\nfunction detectChanges() {\n    self.ctx.detectChanges();\n}\n",
+        "settingsDirective": "",
+        "basicModeDirective": "",
+        "dataKeySettingsForm": [
+        ],
+        "dataKeySettingsDirective": "",
+        "latestDataKeySettingsForm": [
+        ],
+        "latestDataKeySettingsDirective": ""
+    },
+    "description": "How bad is it right now? One glance answers: every severity gets a row with its count and a bar in the platform's own colors, scaled against the largest group, so a single critical stands out next to a pile of minors. A line underneath says how many are still waiting for someone, such as 4 of 5 unacknowledged, and a View all link in the header opens your alarm page or table. Severities with no alarms drop out, keeping the card calm."
+}

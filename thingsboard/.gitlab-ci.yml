@@ -1,0 +1,34 @@
+# VIVA ThingsBoard CI/CD. Runs on the GitLab Runner installed on the server
+# 172.21.83.28 (shell executor, PowerShell, tag viva-server).
+#
+#   merge request / any push to development or main -> check (JSON + compose, changes nothing)
+#   main -> deploy to production (C:\Users\User1\thingsboard), manual button
+#
+# There is no test environment yet. The work is in ci/ci-deploy.ps1.
+# Dashboards and other config/ files are still imported by hand.
+
+stages: [check, deploy]
+
+default:
+  tags: [viva-server]
+
+check:
+  stage: check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "development" || $CI_COMMIT_BRANCH == "main"
+  script:
+    - '& .\ci\ci-deploy.ps1 -Step check'
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+  allow_failure: false
+  resource_group: thingsboard-production
+  environment:
+    name: production
+    url: http://172.21.83.28:8086
+  script:
+    - '& .\ci\ci-deploy.ps1 -Step deploy'

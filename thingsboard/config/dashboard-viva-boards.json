@@ -1,0 +1,1820 @@
+{
+    "title": "VIVA 板子管理 · Board management",
+    "configuration": {
+        "states": {
+            "board": {
+                "name": "${entityName} · 板子详情 · Board detail",
+                "root": false,
+                "layouts": {
+                    "main": {
+                        "widgets": {
+                            "21103b44-3b7c-59ff-9003-e859648bfa6f": {
+                                "col": 0,
+                                "row": 12,
+                                "sizeX": 12,
+                                "sizeY": 9,
+                                "mobileOrder": 2,
+                                "mobileHeight": 9
+                            },
+                            "270b5438-8a17-5ea2-9e8d-17073a8551e4": {
+                                "col": 0,
+                                "row": 3,
+                                "sizeX": 24,
+                                "sizeY": 9,
+                                "resizable": false,
+                                "mobileOrder": 1,
+                                "mobileHeight": 13,
+                                "preserveAspectRatio": true
+                            },
+                            "5c1f0a3e-8d2b-4f6a-9e7c-1b2d3e4f5a60": {
+                                "col": 0,
+                                "row": 21,
+                                "sizeX": 24,
+                                "sizeY": 6,
+                                "mobileOrder": 4,
+                                "mobileHeight": 6
+                            },
+                            "66d6a73c-cc6d-5274-a41d-4f09d392d6b0": {
+                                "col": 12,
+                                "row": 12,
+                                "sizeX": 12,
+                                "sizeY": 9,
+                                "mobileOrder": 3,
+                                "mobileHeight": 9
+                            },
+                            "6a3a4c9d-093f-5f9b-831b-64d08e620a5d": {
+                                "col": 0,
+                                "row": 0,
+                                "sizeX": 20,
+                                "sizeY": 2,
+                                "mobileOrder": 0,
+                                "mobileHeight": 1
+                            },
+                            "b7e0c1a2-5d3f-4c1e-9a7b-2f6d8e4c0b11": {
+                                "col": 20,
+                                "row": 0,
+                                "sizeX": 4,
+                                "sizeY": 2
+                            },
+                            "c3d9e2f1-7a4b-4e6c-8d2a-5b1f0e9c7a22": {
+                                "col": 0,
+                                "row": 2,
+                                "sizeX": 24,
+                                "sizeY": 1
+                            }
+                        },
+                        "gridSettings": {
+                            "color": "#172D40",
+                            "margin": 8,
+                            "columns": 24,
+                            "rowHeight": 40,
+                            "layoutType": "default",
+                            "minColumns": 24,
+                            "viewFormat": "grid",
+                            "outerMargin": true,
+                            "autoFillHeight": false,
+                            "backgroundColor": "#F1F4F7",
+                            "mobileRowHeight": 45,
+                            "backgroundSizeMode": "100%",
+                            "mobileAutoFillHeight": false
+                        }
+                    }
+                }
+            },
+            "alarms": {
+                "name": "告警 · Alarms",
+                "root": false,
+                "layouts": {
+                    "main": {
+                        "widgets": {
+                            "0d1c6e9e-a1cc-5424-bb35-c93d27e1e101": {
+                                "col": 0,
+                                "row": 1,
+                                "sizeX": 8,
+                                "sizeY": 8,
+                                "mobileOrder": 1,
+                                "mobileHeight": 8
+                            },
+                            "3b8b05de-e794-5ce1-b2d2-a92b5fdd3119": {
+                                "col": 0,
+                                "row": 0,
+                                "sizeX": 24,
+                                "sizeY": 1,
+                                "mobileOrder": 0,
+                                "mobileHeight": 1
+                            },
+                            "ea289dd5-f028-5f1d-9b35-e2b8ca906012": {
+                                "col": 8,
+                                "row": 1,
+                                "sizeX": 16,
+                                "sizeY": 8,
+                                "mobileOrder": 1,
+                                "mobileHeight": 8
+                            }
+                        },
+                        "gridSettings": {
+                            "color": "#172D40",
+                            "margin": 8,
+                            "columns": 24,
+                            "rowHeight": 40,
+                            "layoutType": "default",
+                            "minColumns": 24,
+                            "viewFormat": "grid",
+                            "outerMargin": true,
+                            "autoFillHeight": false,
+                            "backgroundColor": "#F1F4F7",
+                            "mobileRowHeight": 45,
+                            "backgroundSizeMode": "100%",
+                            "mobileAutoFillHeight": false
+                        }
+                    }
+                }
+            },
+            "boards": {
+                "name": "板子列表 · Boards",
+                "root": false,
+                "layouts": {
+                    "main": {
+                        "widgets": {
+                            "b5a21c0e-47f6-5a25-8918-d74a976c1470": {
+                                "col": 0,
+                                "row": 1,
+                                "sizeX": 24,
+                                "sizeY": 12,
+                                "mobileOrder": 1,
+                                "mobileHeight": 12
+                            },
+                            "be1d0fe2-07ff-545b-bc21-9e02a06f615a": {
+                                "col": 0,
+                                "row": 0,
+                                "sizeX": 24,
+                                "sizeY": 1,
+                                "mobileOrder": 0,
+                                "mobileHeight": 1
+                            }
+                        },
+                        "gridSettings": {
+                            "color": "#172D40",
+                            "margin": 8,
+                            "columns": 24,
+                            "rowHeight": 40,
+                            "layoutType": "default",
+                            "minColumns": 24,
+                            "viewFormat": "grid",
+                            "outerMargin": true,
+                            "autoFillHeight": false,
+                            "backgroundColor": "#F1F4F7",
+                            "mobileRowHeight": 45,
+                            "backgroundSizeMode": "100%",
+                            "mobileAutoFillHeight": false
+                        }
+                    }
+                }
+            },
+            "default": {
+                "name": "位置图 · Floor map",
+                "root": true,
+                "layouts": {
+                    "main": {
+                        "widgets": {
+                            "77d5b472-9d1c-5c5c-8adb-c414d734c554": {
+                                "col": 0,
+                                "row": 1,
+                                "sizeX": 24,
+                                "sizeY": 14,
+                                "mobileOrder": 1,
+                                "mobileHeight": 14
+                            },
+                            "a136468e-38f8-5271-aba9-0282e7dcb1a6": {
+                                "col": 0,
+                                "row": 0,
+                                "sizeX": 24,
+                                "sizeY": 1,
+                                "mobileOrder": 0,
+                                "mobileHeight": 1
+                            }
+                        },
+                        "gridSettings": {
+                            "color": "#172D40",
+                            "margin": 8,
+                            "columns": 24,
+                            "rowHeight": 40,
+                            "layoutType": "default",
+                            "minColumns": 24,
+                            "viewFormat": "grid",
+                            "outerMargin": true,
+                            "autoFillHeight": false,
+                            "backgroundColor": "#F1F4F7",
+                            "mobileRowHeight": 45,
+                            "backgroundSizeMode": "100%",
+                            "mobileAutoFillHeight": false
+                        }
+                    }
+                }
+            }
+        },
+        "filters": {
+        },
+        "widgets": {
+            "0d1c6e9e-a1cc-5424-bb35-c93d27e1e101": {
+                "id": "0d1c6e9e-a1cc-5424-bb35-c93d27e1e101",
+                "col": 0,
+                "row": 1,
+                "type": "alarm",
+                "sizeX": 8,
+                "sizeY": 8,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "当前告警分布 · Alarms by severity",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "16px 20px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "linkText": "查看全部告警 · View all alarms",
+                        "countFont": {
+                            "size": 14,
+                            "style": "normal",
+                            "family": "Roboto",
+                            "weight": "500",
+                            "sizeUnit": "px",
+                            "lineHeight": "20px"
+                        },
+                        "labelFont": {
+                            "size": 14,
+                            "style": "normal",
+                            "family": "Roboto",
+                            "weight": "400",
+                            "sizeUnit": "px",
+                            "lineHeight": "20px"
+                        },
+                        "showEmpty": false,
+                        "textColor": "rgba(0, 0, 0, 0.76)",
+                        "majorColor": "#FF7A00",
+                        "minorColor": "#CC9A06",
+                        "trackColor": "rgba(0, 0, 0, 0.04)",
+                        "showSummary": true,
+                        "barThickness": 10,
+                        "warningColor": "#7A9E1F",
+                        "criticalColor": "#E0393E",
+                        "indeterminateColor": "#8A94A6"
+                    },
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": 16,
+                        "style": "normal",
+                        "family": "Roboto",
+                        "weight": "500",
+                        "sizeUnit": "px",
+                        "lineHeight": "24px"
+                    },
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "timewindow": {
+                        "realtime": {
+                            "realtimeType": 0,
+                            "timewindowMs": 2592000000
+                        },
+                        "aggregation": {
+                            "type": "NONE",
+                            "limit": 1000
+                        }
+                    },
+                    "titleColor": "#172D40",
+                    "alarmSource": {
+                        "type": "entity",
+                        "dataKeys": [
+                            {
+                                "name": "createdTime",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "时间 · Time",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "originatorLabel",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "机台 · Machine",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "type",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "告警类型 · Alarm type",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "severity",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "级别 · Severity",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "status",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "状态 · Status",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            }
+                        ],
+                        "entityAliasId": "5895bf7d-beef-5059-9e8e-28241179e823"
+                    },
+                    "datasources": [
+                    ],
+                    "widgetStyle": {
+                        "border": "1px solid #D0D5DD"
+                    },
+                    "borderRadius": "8px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#FFFFFF",
+                    "enableDataExport": false,
+                    "enableFullscreen": false,
+                    "alarmFilterConfig": {
+                        "typeList": [
+                        ],
+                        "assigneeId": null,
+                        "statusList": [
+                            "ACTIVE"
+                        ],
+                        "severityList": [
+                        ],
+                        "searchPropagatedAlarms": true
+                    },
+                    "displayTimewindow": false,
+                    "noDataDisplayMessage": "尚无上报数据 · No data yet",
+                    "useDashboardTimewindow": false
+                },
+                "typeFullFqn": "tenant.pinkevych.d_alarms_by_severity"
+            },
+            "21103b44-3b7c-59ff-9003-e859648bfa6f": {
+                "id": "21103b44-3b7c-59ff-9003-e859648bfa6f",
+                "col": 0,
+                "row": 9,
+                "type": "latest",
+                "sizeX": 12,
+                "sizeY": 9,
+                "config": {
+                    "title": "维修与处理记录 · Maintenance log",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "iconSize": "18px",
+                    "pageSize": 1024,
+                    "settings": {
+                    },
+                    "iconColor": "rgba(0, 0, 0, 0.87)",
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": 16,
+                        "style": "normal",
+                        "family": "Roboto",
+                        "weight": "500",
+                        "sizeUnit": "px",
+                        "lineHeight": "24px"
+                    },
+                    "titleIcon": "",
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "titleColor": "#172D40",
+                    "titleStyle": {
+                        "fontSize": "16px",
+                        "fontWeight": 400
+                    },
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                            ],
+                            "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                        }
+                    ],
+                    "widgetStyle": {
+                        "border": "1px solid #D0D5DD"
+                    },
+                    "borderRadius": "8px",
+                    "titleTooltip": "",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#FFFFFF",
+                    "enableDataExport": false,
+                    "enableFullscreen": false,
+                    "displayTimewindow": false,
+                    "noDataDisplayMessage": "",
+                    "useDashboardTimewindow": true
+                },
+                "typeFullFqn": "tenant.viva.maintenance_log_v1"
+            },
+            "270b5438-8a17-5ea2-9e8d-17073a8551e4": {
+                "id": "270b5438-8a17-5ea2-9e8d-17073a8551e4",
+                "col": 0,
+                "row": 1,
+                "type": "latest",
+                "sizeX": 24,
+                "sizeY": 8,
+                "config": {
+                    "color": "rgb(0, 0, 0)",
+                    "title": "板子状态与诊断 · Board status",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "iconSize": "24px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "weakRssi": -78,
+                        "lateMinutes": 15,
+                        "liveMinutes": 2,
+                        "heartbeatKey": "status",
+                        "readAgeSeconds": 120,
+                        "readFailThreshold": 3
+                    },
+                    "iconColor": "rgba(0, 0, 0, 0.87)",
+                    "showTitle": false,
+                    "titleFont": {
+                        "size": null,
+                        "style": null,
+                        "family": null,
+                        "weight": null,
+                        "sizeUnit": "px",
+                        "lineHeight": null
+                    },
+                    "titleIcon": null,
+                    "widgetCss": "",
+                    "configMode": "basic",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "titleColor": "#172D40",
+                    "titleStyle": null,
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                                {
+                                    "name": "status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "machine",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "machine",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "ip",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "rssi",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "rssi",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "C307",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "C307",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "legacy_mqtt_connected",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "legacy_mqtt_connected",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_protocol",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_protocol",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_last_error",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_last_error",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "last_read_age_s",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "last_read_age_s",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_fail_streak",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_fail_streak",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "board_type",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "board_type",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "fw_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "fw_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "mac",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "mac",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "bssid",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "bssid",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "uptime",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "uptime",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "free_heap",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "free_heap",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "reset_reason",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "reset_reason",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "table",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "table",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "config_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "config_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registered_ip",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registered_ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registration_status",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registration_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "acquisition_installation",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "acquisition_installation",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "A73",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "A73",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "C305",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "C305",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "C2",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "C2",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "C314",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "C314",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "T300",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "T300",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "index",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "index",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "qty",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "qty",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "cavity",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "cavity",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "modbus_exception_code",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "modbus_exception_code",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "config_error",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "config_error",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "status_text",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "status_text",
+                                    "settings": {
+                                    }
+                                }
+                            ],
+                            "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                        }
+                    ],
+                    "widgetStyle": null,
+                    "borderRadius": "8px",
+                    "titleTooltip": "",
+                    "showTitleIcon": false,
+                    "backgroundColor": "rgb(255, 255, 255)",
+                    "enableDataExport": false,
+                    "enableFullscreen": true,
+                    "noDataDisplayMessage": "尚无上报数据 · No data yet"
+                },
+                "typeFullFqn": "tenant.viva.board_detail_compact_v1"
+            },
+            "3b8b05de-e794-5ce1-b2d2-a92b5fdd3119": {
+                "id": "3b8b05de-e794-5ce1-b2d2-a92b5fdd3119",
+                "col": 0,
+                "row": 0,
+                "type": "static",
+                "sizeX": 24,
+                "sizeY": 1,
+                "config": {
+                    "title": "看板页面",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "settings": {
+                        "page": "alarms"
+                    },
+                    "showTitle": false,
+                    "dropShadow": false,
+                    "datasources": [
+                    ],
+                    "borderRadius": "6px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#ffffff",
+                    "enableDataExport": false,
+                    "enableFullscreen": false
+                },
+                "typeFullFqn": "tenant.viva.board_dashboard_navigation_v1"
+            },
+            "5c1f0a3e-8d2b-4f6a-9e7c-1b2d3e4f5a60": {
+                "id": "5c1f0a3e-8d2b-4f6a-9e7c-1b2d3e4f5a60",
+                "col": 0,
+                "row": 21,
+                "type": "timeseries",
+                "sizeX": 24,
+                "sizeY": 6,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "掉线记录（最近 30 天） · Disconnects (last 30 days)",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "8px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "dateFormat": {
+                            "format": "yyyy-MM-dd HH:mm"
+                        },
+                        "enableSearch": false,
+                        "showTimestamp": true,
+                        "hideEmptyLines": true,
+                        "defaultPageSize": 10,
+                        "defaultSortOrder": "-0",
+                        "displayPagination": true,
+                        "enableStickyAction": false,
+                        "enableStickyHeader": true,
+                        "showCellActionsMenu": false,
+                        "enableSelectColumnDisplay": false
+                    },
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": 16,
+                        "style": "normal",
+                        "family": "Roboto",
+                        "weight": "500",
+                        "sizeUnit": "px",
+                        "lineHeight": "24px"
+                    },
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "timewindow": {
+                        "realtime": {
+                            "interval": 1000,
+                            "realtimeType": 0,
+                            "timewindowMs": 2592000000
+                        },
+                        "aggregation": {
+                            "type": "NONE",
+                            "limit": 500
+                        },
+                        "selectedTab": 0
+                    },
+                    "titleColor": "#172D40",
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                                {
+                                    "name": "offline_event",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "掉线 / 重启原因 · Drop / reboot reason",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nfunction drop(v){ if(!en) return v; var rules=[[/^重启：/,'Reboot: '],[/^离线 (\\d+) 分钟：/,'Offline $1 min: '],[/断电（触摸屏关机）/,'power lost (touch screen off)'],[/网络断开后自己连回来了，没重启（WiFi 断线，或服务器重启）/,'network dropped and came back by itself, no reboot (Wi-Fi drop or server restart)'],[/程序异常重启（原因 (\\d+)）/,'crash restart (reason $1)'],[/软件重启（WiFi\\/MQTT 断开 (\\d+) 分钟自动重启、OTA 或改配置）/,'software restart (auto-restart after Wi-Fi/MQTT down $1 min, OTA or config change)'],[/重启（原因 (\\d+)）/,'restart (reason $1)'],[/断电/,'power lost']]; var s=String(v); rules.forEach(function(r){ s=s.replace(r[0],r[1]); }); return s; }\nif (value === null || value === undefined || value === '') return '—';\nreturn drop(value);",
+                                        "useCellContentFunction": true
+                                    }
+                                }
+                            ],
+                            "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                        }
+                    ],
+                    "widgetStyle": {
+                        "border": "1px solid #D0D5DD"
+                    },
+                    "borderRadius": "8px",
+                    "backgroundColor": "#FFFFFF",
+                    "enableDataExport": false,
+                    "enableFullscreen": true,
+                    "displayTimewindow": true,
+                    "noDataDisplayMessage": "最近 30 天没有掉线或重启 · No drops or reboots in the last 30 days",
+                    "useDashboardTimewindow": false
+                },
+                "typeFullFqn": "system.cards.timeseries_table"
+            },
+            "66d6a73c-cc6d-5274-a41d-4f09d392d6b0": {
+                "id": "66d6a73c-cc6d-5274-a41d-4f09d392d6b0",
+                "col": 12,
+                "row": 9,
+                "type": "alarm",
+                "sizeX": 12,
+                "sizeY": 9,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "本板子待处理告警 · Open alarms (this board)",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "16px 20px",
+                    "pageSize": 500,
+                    "settings": {
+                        "pulse": false,
+                        "sortBy": "time",
+                        "allowAck": true,
+                        "rowColor": "rgba(0, 0, 0, 0.03)",
+                        "showChips": true,
+                        "textColor": "rgba(0, 0, 0, 0.87)",
+                        "allowClear": true,
+                        "majorColor": "#FF7A00",
+                        "minorColor": "#CC9A06",
+                        "timeFormat": "relative",
+                        "warningColor": "#7A9E1F",
+                        "criticalColor": "#E0393E",
+                        "indeterminateColor": "#8A94A6"
+                    },
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": 16,
+                        "style": "normal",
+                        "family": "Roboto",
+                        "weight": "500",
+                        "sizeUnit": "px",
+                        "lineHeight": "24px"
+                    },
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "timewindow": {
+                        "realtime": {
+                            "realtimeType": 0,
+                            "timewindowMs": 2592000000
+                        },
+                        "aggregation": {
+                            "type": "NONE",
+                            "limit": 500
+                        }
+                    },
+                    "titleColor": "#172D40",
+                    "alarmSource": {
+                        "type": "entity",
+                        "dataKeys": [
+                            {
+                                "name": "createdTime",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "时间 · Time",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "originatorLabel",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "机台 · Machine",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "type",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "告警类型 · Alarm type",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "severity",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "级别 · Severity",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "status",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "状态 · Status",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            }
+                        ],
+                        "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                    },
+                    "datasources": [
+                    ],
+                    "widgetStyle": {
+                        "border": "1px solid #D0D5DD"
+                    },
+                    "borderRadius": "8px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#FFFFFF",
+                    "enableDataExport": false,
+                    "enableFullscreen": false,
+                    "alarmFilterConfig": {
+                        "typeList": [
+                        ],
+                        "assigneeId": null,
+                        "statusList": [
+                            "ACTIVE"
+                        ],
+                        "severityList": [
+                        ],
+                        "searchPropagatedAlarms": true
+                    },
+                    "displayTimewindow": false,
+                    "noDataDisplayMessage": "尚无上报数据 · No data yet",
+                    "useDashboardTimewindow": false
+                },
+                "typeFullFqn": "tenant.pinkevych.d_alarm_feed"
+            },
+            "6a3a4c9d-093f-5f9b-831b-64d08e620a5d": {
+                "id": "6a3a4c9d-093f-5f9b-831b-64d08e620a5d",
+                "col": 0,
+                "row": 0,
+                "type": "static",
+                "sizeX": 24,
+                "sizeY": 1,
+                "config": {
+                    "title": "看板页面",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "settings": {
+                        "page": "board"
+                    },
+                    "showTitle": false,
+                    "dropShadow": false,
+                    "datasources": [
+                    ],
+                    "borderRadius": "6px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#ffffff",
+                    "enableDataExport": false,
+                    "enableFullscreen": false
+                },
+                "typeFullFqn": "tenant.viva.board_dashboard_navigation_v1"
+            },
+            "77d5b472-9d1c-5c5c-8adb-c414d734c554": {
+                "id": "77d5b472-9d1c-5c5c-8adb-c414d734c554",
+                "col": 0,
+                "row": 1,
+                "type": "latest",
+                "sizeX": 24,
+                "sizeY": 14,
+                "config": {
+                    "title": "板子状态 · Board status",
+                    "margin": "0px",
+                    "actions": {
+                        "machineClick": [
+                            {
+                                "id": "c6e9d965-e994-5f16-b4c8-776da11f199f",
+                                "icon": "chevron_right",
+                                "name": "查看板子详情",
+                                "type": "custom",
+                                "customFunction": "if (entityId && (entityId.entityType === 'DEVICE' || entityId.entityType === 'ASSET')) { widgetContext.stateController.openState('board', { entityId: entityId, entityName: entityName }, false); }"
+                            }
+                        ]
+                    },
+                    "padding": "0px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "title": "板子状态 · Board status",
+                        "weakRssi": -78,
+                        "lateMinutes": 15,
+                        "liveMinutes": 2,
+                        "heartbeatKey": "status",
+                        "clickBehavior": "auto",
+                        "readAgeSeconds": 120,
+                        "readFailThreshold": 3
+                    },
+                    "showTitle": false,
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                                {
+                                    "name": "registered_machine",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registered_machine",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registered_ip",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registered_ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registration_status",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registration_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "rssi",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "rssi",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "ip",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "bssid",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "bssid",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "fw_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "fw_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "last_read_age_s",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "last_read_age_s",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_fail_streak",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_fail_streak",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "table",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "table",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "config_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "config_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "uptime",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "uptime",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "legacy_mqtt_connected",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "legacy_mqtt_connected",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_protocol",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_protocol",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_last_error",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_last_error",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "acquisition_installation",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "acquisition_installation",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "machine",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "机台 · Machine",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "machine",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "绑定机台（设置）",
+                                    "settings": {
+                                    }
+                                }
+                            ],
+                            "entityAliasId": "5895bf7d-beef-5059-9e8e-28241179e823"
+                        }
+                    ],
+                    "widgetStyle": {
+                    },
+                    "borderRadius": "8px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#f4f6f8",
+                    "enableDataExport": false,
+                    "enableFullscreen": true,
+                    "noDataDisplayMessage": "尚未接入实时状态 · No live status yet"
+                },
+                "typeFullFqn": "tenant.viva.factory_board_floor_v1"
+            },
+            "a136468e-38f8-5271-aba9-0282e7dcb1a6": {
+                "id": "a136468e-38f8-5271-aba9-0282e7dcb1a6",
+                "col": 0,
+                "row": 0,
+                "type": "static",
+                "sizeX": 24,
+                "sizeY": 1,
+                "config": {
+                    "title": "看板页面",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "settings": {
+                        "page": "default"
+                    },
+                    "showTitle": false,
+                    "dropShadow": false,
+                    "datasources": [
+                    ],
+                    "borderRadius": "6px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#ffffff",
+                    "enableDataExport": false,
+                    "enableFullscreen": false
+                },
+                "typeFullFqn": "tenant.viva.board_dashboard_navigation_v1"
+            },
+            "b5a21c0e-47f6-5a25-8918-d74a976c1470": {
+                "id": "b5a21c0e-47f6-5a25-8918-d74a976c1470",
+                "col": 0,
+                "row": 1,
+                "type": "latest",
+                "sizeX": 24,
+                "sizeY": 12,
+                "config": {
+                    "color": "rgb(0, 0, 0)",
+                    "title": "板子列表 · Boards",
+                    "actions": {
+                        "rowClick": [
+                            {
+                                "id": "c6e9d965-e994-5f16-b4c8-776da11f199f",
+                                "icon": "chevron_right",
+                                "name": "查看板子详情",
+                                "type": "custom",
+                                "customFunction": "if (entityId && entityId.entityType === 'DEVICE') { widgetContext.stateController.openState('board', { entityId: entityId, entityName: entityName }, false); }"
+                            }
+                        ],
+                        "actionCellButton": [
+                            {
+                                "id": "c6e9d965-e994-5f16-b4c8-776da11f199f",
+                                "icon": "chevron_right",
+                                "name": "查看板子详情",
+                                "type": "custom",
+                                "customFunction": "if (entityId && entityId.entityType === 'DEVICE') { widgetContext.stateController.openState('board', { entityId: entityId, entityName: entityName }, false); }"
+                            }
+                        ]
+                    },
+                    "padding": "0px",
+                    "iconSize": "24px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "enableSearch": true,
+                        "entitiesTitle": "板子列表 · Boards",
+                        "defaultPageSize": 10,
+                        "defaultSortOrder": "entityName",
+                        "displayEntityName": true,
+                        "displayEntityType": false,
+                        "displayPagination": true,
+                        "entityNameColumnTitle": "板子 · Board",
+                        "enableSelectColumnDisplay": true
+                    },
+                    "iconColor": "rgba(0, 0, 0, 0.87)",
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": null,
+                        "style": null,
+                        "family": null,
+                        "weight": null,
+                        "sizeUnit": "px",
+                        "lineHeight": null
+                    },
+                    "titleIcon": null,
+                    "widgetCss": "",
+                    "configMode": "basic",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "titleColor": "#172D40",
+                    "titleStyle": null,
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                                {
+                                    "name": "machine",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "绑定机台 · Machine",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'Unbound' : '未绑定';\nreturn value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "status_text",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "状态 · Status",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellStyleFunction": "var c = {'正常':'#2e7d32','等待读数':'#5b6b79','未绑定':'#5b6b79','读不到机器':'#c62828','网络或上传异常':'#b26a00'}[value]; return c ? {color:c, fontWeight:600} : {};",
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar m={'正常':'Normal','读不到机器':'Cannot read machine','网络或上传异常':'Network / upload problem','板子离线':'Board offline','读数异常':'Bad readings','注塑机关机':'Machine off','信号弱':'Weak signal'};\nreturn en && m[value] ? m[value] : value;",
+                                        "useCellStyleFunction": true,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "ip",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "板子 IP · IP",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nreturn value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "offline_event",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "最近掉线 · Last drop",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nfunction drop(v){ if(!en) return v; var rules=[[/^重启：/,'Reboot: '],[/^离线 (\\d+) 分钟：/,'Offline $1 min: '],[/断电（触摸屏关机）/,'power lost (touch screen off)'],[/网络断开后自己连回来了，没重启（WiFi 断线，或服务器重启）/,'network dropped and came back by itself, no reboot (Wi-Fi drop or server restart)'],[/程序异常重启（原因 (\\d+)）/,'crash restart (reason $1)'],[/软件重启（WiFi\\/MQTT 断开 (\\d+) 分钟自动重启、OTA 或改配置）/,'software restart (auto-restart after Wi-Fi/MQTT down $1 min, OTA or config change)'],[/重启（原因 (\\d+)）/,'restart (reason $1)'],[/断电/,'power lost']]; var s=String(v); rules.forEach(function(r){ s=s.replace(r[0],r[1]); }); return s; }\nif (value === null || value === undefined || value === '') return '—';\nreturn drop(value);",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "rssi",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "Wi-Fi / dBm",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar n = Number(value); return Number.isFinite(n) ? n.toLocaleString(en ? 'en-US' : 'zh-CN') : value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "C307",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "累计计数 C307 · Shots",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar n = Number(value); return Number.isFinite(n) ? n.toLocaleString(en ? 'en-US' : 'zh-CN') : value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "read_last_error",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "最近读屏错误 · Read error",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar m = en ? {none:'No error',no_reply:'No reply',rs232_bcc:'RS232 checksum failed',modbus_crc:'Modbus CRC failed',bad_frame:'Bad frame',missing_c307:'C307 missing',modbus_exception:'Modbus exception (wrong table)'} : {none:'无错误',no_reply:'无响应',rs232_bcc:'RS232 校验失败',modbus_crc:'Modbus CRC 校验失败',bad_frame:'报文异常',missing_c307:'C307 缺失',modbus_exception:'Modbus 异常（table 不对）'};\nreturn m[value] || value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "fw_version",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "固件版本 · Firmware",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nreturn value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "uptime",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "本次运行时长 · Uptime",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar n=Number(value); if(!Number.isFinite(n) || n<0) return value;\nvar d=Math.floor(n/86400), h=Math.floor(n%86400/3600), mi=Math.floor(n%3600/60);\nreturn en ? d+'d '+h+'h '+mi+'m' : d+'天 '+h+'时 '+mi+'分';",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "lastActivityTime",
+                                    "type": "attribute",
+                                    "color": "#246B9C",
+                                    "label": "最后上报 · Last report",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nvar n=Number(value); if(!Number.isFinite(n) || n<=0) return en ? 'Never' : '从未上报';\nreturn new Date(n).toLocaleString(en ? 'en-US' : 'zh-CN');",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                },
+                                {
+                                    "name": "bssid",
+                                    "type": "timeseries",
+                                    "color": "#246B9C",
+                                    "label": "连接 AP · AP",
+                                    "units": "",
+                                    "decimals": 0,
+                                    "settings": {
+                                        "cellContentFunction": "var en=(function(){var t=(typeof ctx!=='undefined'&&ctx)?ctx.translate:null;var cur=(t&&t.currentLang)||document.documentElement.lang||'';var a=/^en/i.test(cur)?'en':'zh';var s=null;try{s=JSON.parse(window.localStorage.getItem('viva.lang')||'null');}catch(e){}return (s&&(s.lang==='en'||s.lang==='zh')&&s.base===a?s.lang:a)==='en';})();\nif (value === null || value === undefined || value === '') return en ? 'N/A' : '未提供';\nreturn value;",
+                                        "useCellStyleFunction": false,
+                                        "useCellContentFunction": true
+                                    }
+                                }
+                            ],
+                            "entityAliasId": "5895bf7d-beef-5059-9e8e-28241179e823"
+                        }
+                    ],
+                    "widgetStyle": null,
+                    "borderRadius": "8px",
+                    "titleTooltip": "",
+                    "showTitleIcon": false,
+                    "backgroundColor": "rgb(255, 255, 255)",
+                    "enableDataExport": true,
+                    "enableFullscreen": true,
+                    "noDataDisplayMessage": "尚无上报数据 · No data yet"
+                },
+                "typeFullFqn": "system.cards.entities_table"
+            },
+            "b7e0c1a2-5d3f-4c1e-9a7b-2f6d8e4c0b11": {
+                "id": "b7e0c1a2-5d3f-4c1e-9a7b-2f6d8e4c0b11",
+                "col": 0,
+                "row": 0,
+                "type": "rpc",
+                "sizeX": 4,
+                "sizeY": 1,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "重启板子 · Reboot",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "settings": {
+                        "buttonText": "重启板子 · Reboot",
+                        "methodName": "reboot",
+                        "styleButton": {
+                            "bgColor": "#d32f2f",
+                            "isRaised": true,
+                            "isPrimary": false,
+                            "textColor": "#ffffff"
+                        },
+                        "methodParams": "{}",
+                        "requestTimeout": 5000,
+                        "oneWayElseTwoWay": false
+                    },
+                    "showTitle": false,
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "titleStyle": {
+                        "fontSize": "16px",
+                        "fontWeight": 400
+                    },
+                    "datasources": [
+                    ],
+                    "widgetStyle": {
+                    },
+                    "targetDevice": {
+                        "type": "entity",
+                        "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                    },
+                    "backgroundColor": "rgba(255,255,255,0)",
+                    "enableFullscreen": false,
+                    "targetDeviceAliases": [
+                        "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                    ]
+                },
+                "typeFullFqn": "system.control_widgets.rpcbutton"
+            },
+            "be1d0fe2-07ff-545b-bc21-9e02a06f615a": {
+                "id": "be1d0fe2-07ff-545b-bc21-9e02a06f615a",
+                "col": 0,
+                "row": 0,
+                "type": "static",
+                "sizeX": 24,
+                "sizeY": 1,
+                "config": {
+                    "title": "看板页面",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "settings": {
+                        "page": "boards"
+                    },
+                    "showTitle": false,
+                    "dropShadow": false,
+                    "datasources": [
+                    ],
+                    "borderRadius": "6px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#ffffff",
+                    "enableDataExport": false,
+                    "enableFullscreen": false
+                },
+                "typeFullFqn": "tenant.viva.board_dashboard_navigation_v1"
+            },
+            "c3d9e2f1-7a4b-4e6c-8d2a-5b1f0e9c7a22": {
+                "id": "c3d9e2f1-7a4b-4e6c-8d2a-5b1f0e9c7a22",
+                "col": 0,
+                "row": 0,
+                "type": "latest",
+                "sizeX": 24,
+                "sizeY": 4,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "板子绑定",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "pageSize": 1024,
+                    "settings": {
+                    },
+                    "showTitle": false,
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "titleStyle": {
+                        "fontSize": "16px",
+                        "fontWeight": 400
+                    },
+                    "datasources": [
+                        {
+                            "name": "",
+                            "type": "entity",
+                            "dataKeys": [
+                            ],
+                            "filterId": null,
+                            "entityAliasId": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed"
+                        }
+                    ],
+                    "widgetStyle": {
+                    },
+                    "backgroundColor": "#fff",
+                    "enableFullscreen": false,
+                    "noDataDisplayMessage": ""
+                },
+                "typeFullFqn": "tenant.viva.board_binding_v1"
+            },
+            "ea289dd5-f028-5f1d-9b35-e2b8ca906012": {
+                "id": "ea289dd5-f028-5f1d-9b35-e2b8ca906012",
+                "col": 8,
+                "row": 1,
+                "type": "alarm",
+                "sizeX": 16,
+                "sizeY": 8,
+                "config": {
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "title": "待处理告警 · Open alarms",
+                    "margin": "0px",
+                    "actions": {
+                        "rowClick": [
+                            {
+                                "id": "c6e9d965-e994-5f16-b4c8-776da11f199f",
+                                "icon": "chevron_right",
+                                "name": "查看板子详情",
+                                "type": "custom",
+                                "customFunction": "if (entityId && entityId.entityType === 'DEVICE') { widgetContext.stateController.openState('board', { entityId: entityId, entityName: entityName }, false); }"
+                            }
+                        ]
+                    },
+                    "padding": "16px 20px",
+                    "pageSize": 500,
+                    "settings": {
+                        "pulse": false,
+                        "sortBy": "severity",
+                        "allowAck": true,
+                        "rowColor": "rgba(0, 0, 0, 0.03)",
+                        "showChips": true,
+                        "textColor": "rgba(0, 0, 0, 0.87)",
+                        "allowClear": true,
+                        "majorColor": "#FF7A00",
+                        "minorColor": "#CC9A06",
+                        "timeFormat": "relative",
+                        "warningColor": "#7A9E1F",
+                        "criticalColor": "#E0393E",
+                        "indeterminateColor": "#8A94A6"
+                    },
+                    "showTitle": true,
+                    "titleFont": {
+                        "size": 16,
+                        "style": "normal",
+                        "family": "Roboto",
+                        "weight": "500",
+                        "sizeUnit": "px",
+                        "lineHeight": "24px"
+                    },
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "showLegend": false,
+                    "timewindow": {
+                        "realtime": {
+                            "realtimeType": 0,
+                            "timewindowMs": 2592000000
+                        },
+                        "aggregation": {
+                            "type": "NONE",
+                            "limit": 500
+                        }
+                    },
+                    "titleColor": "#172D40",
+                    "alarmSource": {
+                        "type": "entity",
+                        "dataKeys": [
+                            {
+                                "name": "createdTime",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "时间 · Time",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "originatorLabel",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "机台 · Machine",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "type",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "告警类型 · Alarm type",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "severity",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "级别 · Severity",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            },
+                            {
+                                "name": "status",
+                                "type": "alarm",
+                                "color": "#246B9C",
+                                "label": "状态 · Status",
+                                "units": "",
+                                "decimals": 0,
+                                "settings": {
+                                }
+                            }
+                        ],
+                        "entityAliasId": "5895bf7d-beef-5059-9e8e-28241179e823"
+                    },
+                    "datasources": [
+                    ],
+                    "widgetStyle": {
+                        "border": "1px solid #D0D5DD"
+                    },
+                    "borderRadius": "8px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#FFFFFF",
+                    "enableDataExport": false,
+                    "enableFullscreen": false,
+                    "alarmFilterConfig": {
+                        "typeList": [
+                        ],
+                        "assigneeId": null,
+                        "statusList": [
+                            "ACTIVE"
+                        ],
+                        "severityList": [
+                        ],
+                        "searchPropagatedAlarms": true
+                    },
+                    "displayTimewindow": false,
+                    "noDataDisplayMessage": "尚无上报数据 · No data yet",
+                    "useDashboardTimewindow": false
+                },
+                "typeFullFqn": "tenant.pinkevych.d_alarm_feed"
+            }
+        },
+        "settings": {
+            "showTitle": false,
+            "titleColor": "#172D40",
+            "hideToolbar": true,
+            "showFilters": false,
+            "stateControllerId": "entity",
+            "toolbarAlwaysOpen": false,
+            "showEntitiesSelect": false,
+            "showDashboardExport": false,
+            "showDashboardsSelect": false,
+            "showDashboardTimewindow": false,
+            "showUpdateDashboardImage": false
+        },
+        "timewindow": {
+            "realtime": {
+                "realtimeType": 0,
+                "timewindowMs": 86400000
+            },
+            "aggregation": {
+                "type": "NONE",
+                "limit": 2000
+            },
+            "selectedTab": 0
+        },
+        "description": "基于官方 IoT Hub 五个现成组件组装。适配 ThingsBoard CE 4.3.1.8。默认筛选设备类型 VIVA采集测试；导入后绑定设备和真实遥测。看板不包含数据转发器或告警规则。",
+        "entityAliases": {
+            "5895bf7d-beef-5059-9e8e-28241179e823": {
+                "id": "5895bf7d-beef-5059-9e8e-28241179e823",
+                "alias": "VIVA测试板子",
+                "filter": {
+                    "type": "deviceType",
+                    "deviceTypes": [
+                        "VIVA板子"
+                    ],
+                    "resolveMultiple": true,
+                    "deviceNameFilter": ""
+                }
+            },
+            "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed": {
+                "id": "a1692a71-2dde-5b72-8dbc-e7db7a73b3ed",
+                "alias": "当前板子",
+                "filter": {
+                    "type": "stateEntity",
+                    "resolveMultiple": false,
+                    "defaultStateEntity": null,
+                    "stateEntityParamName": null
+                }
+            }
+        }
+    }
+}

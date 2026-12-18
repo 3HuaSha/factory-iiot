@@ -1,0 +1,449 @@
+{
+    "metadata": {
+        "nodes": [
+            {
+                "name": "板子消息",
+                "type": "org.thingsboard.rule.engine.filter.TbJsSwitchNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "if (msgType === 'POST_TELEMETRY_REQUEST' && metadata.deviceType === 'VIVA板子' && msg.bound === true && msg.ip && msg.machine) { return ['telemetry']; } if (msgType === 'ENTITY_CREATED' && msg.type === 'VIVA板子') { return ['created']; } return ['ignore'];",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 250,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "读共享属性",
+                "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+                "queueName": null,
+                "configuration": {
+                    "fetchTo": "METADATA",
+                    "latestTsKeyNames": [
+                    ],
+                    "tellFailureIfAbsent": false,
+                    "clientAttributeNames": [
+                    ],
+                    "getLatestValueWithTs": false,
+                    "serverAttributeNames": [
+                    ],
+                    "sharedAttributeNames": [
+                        "machine",
+                        "claim_source"
+                    ]
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 450,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 1
+            },
+            {
+                "name": "从未绑定过?",
+                "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return metadata.shared_machine === undefined && metadata.shared_claim_source === undefined;",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 650,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "按 IP 找机台",
+                "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "var byIp = {\"172.21.83.80\":\"C1\",\"172.21.83.89\":\"C10\",\"172.21.83.90\":\"C11\",\"172.21.83.91\":\"C12\",\"172.21.83.92\":\"C13\",\"172.21.83.93\":\"C14\",\"172.21.83.94\":\"C15\",\"172.21.83.95\":\"C16\",\"172.21.83.96\":\"C17\",\"172.21.83.97\":\"C19\",\"172.21.83.81\":\"C2\",\"172.21.83.98\":\"C20\",\"172.21.83.99\":\"C21\",\"172.21.83.100\":\"C22\",\"172.21.83.101\":\"C23\",\"172.21.83.102\":\"C24\",\"172.21.83.103\":\"C25\",\"172.21.83.104\":\"C26\",\"172.21.83.105\":\"C27\",\"172.21.83.106\":\"C28\",\"172.21.83.107\":\"C29\",\"172.21.83.82\":\"C3\",\"172.21.83.108\":\"C30\",\"172.21.83.109\":\"C31\",\"172.21.83.110\":\"C32\",\"172.21.83.83\":\"C4\",\"172.21.83.84\":\"C5\",\"172.21.83.85\":\"C6\",\"172.21.83.86\":\"C7\",\"172.21.83.87\":\"C8\",\"172.21.83.88\":\"C9\",\"172.21.83.120\":\"CM1\",\"172.21.83.133\":\"CM10A\",\"172.21.83.134\":\"CM10B\",\"172.21.83.135\":\"CM10C\",\"172.21.83.136\":\"CM10D\",\"172.21.83.137\":\"CM11A\",\"172.21.83.138\":\"CM11B\",\"172.21.83.139\":\"CM12A\",\"172.21.83.140\":\"CM12B\",\"172.21.83.141\":\"CM13A\",\"172.21.83.142\":\"CM13B\",\"172.21.83.143\":\"CM14A\",\"172.21.83.144\":\"CM14B\",\"172.21.83.145\":\"CM15\",\"172.21.83.146\":\"CM16\",\"172.21.83.147\":\"CM19\",\"172.21.83.121\":\"CM2\",\"172.21.83.148\":\"CM21\",\"172.21.83.149\":\"CM22A\",\"172.21.83.150\":\"CM22B\",\"172.21.83.40\":\"CM23A\",\"172.21.83.152\":\"CM23B\",\"172.21.83.153\":\"CM24A\",\"172.21.83.154\":\"CM24B\",\"172.21.83.155\":\"CM25\",\"172.21.83.156\":\"CM26\",\"172.21.83.157\":\"CM27\",\"172.21.83.158\":\"CM28\",\"172.21.83.159\":\"CM29\",\"172.21.83.160\":\"CM30\",\"172.21.83.122\":\"CM3A\",\"172.21.83.123\":\"CM3B\",\"172.21.83.124\":\"CM3C\",\"172.21.83.125\":\"CM4\",\"172.21.83.126\":\"CM5\",\"172.21.83.127\":\"CM6A\",\"172.21.83.128\":\"CM6B\",\"172.21.83.129\":\"CM6C\",\"172.21.83.130\":\"CM7\",\"172.21.83.131\":\"CM8\",\"172.21.83.132\":\"CM9\",\"172.21.83.182\":\"Disc Top Cap\",\"172.21.83.170\":\"FM1\",\"172.21.83.171\":\"FM2\",\"172.21.83.172\":\"FM3\",\"172.21.83.173\":\"FM4\",\"172.21.83.111\":\"M22\",\"172.21.83.112\":\"M23\",\"172.21.83.161\":\"SH1\",\"172.21.83.162\":\"SH2\",\"172.21.83.163\":\"SH3\",\"172.21.83.164\":\"SH4\",\"172.21.83.165\":\"SH5\",\"172.21.83.166\":\"SH6\",\"172.21.83.167\":\"SH7\",\"172.21.83.168\":\"SH8\",\"172.21.83.50\":\"T1\",\"172.21.83.59\":\"T10\",\"172.21.83.60\":\"T11\",\"172.21.83.62\":\"T13\",\"172.21.83.63\":\"T14\",\"172.21.83.64\":\"T15\",\"172.21.83.65\":\"T16\",\"172.21.83.66\":\"T17\",\"172.21.83.67\":\"T18\",\"172.21.83.68\":\"T19\",\"172.21.83.51\":\"T2\",\"172.21.83.69\":\"T20\",\"172.21.83.70\":\"T21\",\"172.21.83.71\":\"T22\",\"172.21.83.72\":\"T23\",\"172.21.83.73\":\"T24\",\"172.21.83.74\":\"T25\",\"172.21.83.75\":\"T26\",\"172.21.83.76\":\"T27\",\"172.21.83.77\":\"T28\",\"172.21.83.78\":\"T29\",\"172.21.83.52\":\"T3\",\"172.21.83.79\":\"T30\",\"172.21.83.53\":\"T4\",\"172.21.83.54\":\"T5\",\"172.21.83.55\":\"T6\",\"172.21.83.56\":\"T7\",\"172.21.83.57\":\"T8\",\"172.21.83.58\":\"T9\",\"172.21.83.180\":\"U4\",\"172.21.83.181\":\"Valve Cap\",\"172.21.83.61\":\"t12\"}; var asset = byIp[msg.ip]; metadata.claimAsset = asset ? asset : ''; metadata.claimName = String(msg.machine); metadata.claimIp = String(msg.ip).split('.').pop(); metadata.claimReason = !asset ? 'IP 没有登记机台' : asset.toUpperCase() !== String(msg.machine).toUpperCase() ? '板子上报的机台名和登记的不一致' : ''; return {msg: msg, metadata: metadata, msgType: msgType};",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 850,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "名称一致?",
+                "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return metadata.claimReason === '';",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1050,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "转到机台资产",
+                "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+                "queueName": null,
+                "configuration": {
+                    "entityType": "ASSET",
+                    "relationsQuery": {
+                        "filters": [
+                        ],
+                        "maxLevel": 1,
+                        "direction": "FROM",
+                        "fetchLastLevelOnly": false
+                    },
+                    "originatorSource": "ENTITY",
+                    "entityNamePattern": "${claimAsset}"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1250,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "机台已有板子?",
+                "type": "org.thingsboard.rule.engine.filter.TbCheckRelationNode",
+                "queueName": null,
+                "configuration": {
+                    "entityId": "",
+                    "direction": "FROM",
+                    "entityType": "DEVICE",
+                    "relationType": "Contains",
+                    "checkForSingleEntity": false
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1450,
+                    "layoutY": 150,
+                    "description": ""
+                },
+                "configurationVersion": 1
+            },
+            {
+                "name": "转回板子",
+                "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+                "queueName": null,
+                "configuration": {
+                    "entityType": "DEVICE",
+                    "relationsQuery": {
+                        "filters": [
+                        ],
+                        "maxLevel": 1,
+                        "direction": "FROM",
+                        "fetchLastLevelOnly": false
+                    },
+                    "originatorSource": "ENTITY",
+                    "entityNamePattern": "${deviceName}"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1650,
+                    "layoutY": 100,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "建立 机台-板子 关系",
+                "type": "org.thingsboard.rule.engine.action.TbCreateRelationNode",
+                "queueName": null,
+                "configuration": {
+                    "direction": "TO",
+                    "entityType": "ASSET",
+                    "relationType": "Contains",
+                    "entityNamePattern": "${claimAsset}",
+                    "entityTypePattern": "机台",
+                    "removeCurrentRelations": false,
+                    "createEntityIfNotExists": false,
+                    "changeOriginatorToRelatedEntity": false
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1850,
+                    "layoutY": 100,
+                    "description": ""
+                },
+                "configurationVersion": 1
+            },
+            {
+                "name": "准备共享属性",
+                "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return {msg: {machine: metadata.claimName, ip: metadata.claimIp, claim_source: 'auto'}, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 2050,
+                    "layoutY": 100,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "写共享属性",
+                "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+                "queueName": null,
+                "configuration": {
+                    "scope": "SHARED_SCOPE",
+                    "notifyDevice": true,
+                    "processingSettings": {
+                        "type": "ON_EVERY_MESSAGE"
+                    },
+                    "sendAttributesUpdatedNotification": false,
+                    "updateAttributesOnlyOnValueChange": true
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 2250,
+                    "layoutY": 100,
+                    "description": ""
+                },
+                "configurationVersion": 3
+            },
+            {
+                "name": "重复板子",
+                "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "metadata.claimReason = '这台机台已经绑定了另一块板子'; return {msg: msg, metadata: metadata, msgType: msgType};",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1650,
+                    "layoutY": 250,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "转回板子(重复)",
+                "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+                "queueName": null,
+                "configuration": {
+                    "entityType": "DEVICE",
+                    "relationsQuery": {
+                        "filters": [
+                        ],
+                        "maxLevel": 1,
+                        "direction": "FROM",
+                        "fetchLastLevelOnly": false
+                    },
+                    "originatorSource": "ENTITY",
+                    "entityNamePattern": "${deviceName}"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 1850,
+                    "layoutY": 250,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "告警: 认领待确认",
+                "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+                "queueName": null,
+                "configuration": {
+                    "severity": "WARNING",
+                    "alarmType": "板子认领待确认",
+                    "propagate": false,
+                    "scriptLang": "JS",
+                    "relationTypes": [
+                    ],
+                    "dynamicSeverity": false,
+                    "propagateToOwner": false,
+                    "propagateToTenant": false,
+                    "alarmDetailsBuildJs": "return {原因: metadata.claimReason, 板子IP: msg.ip, 板子上报机台: msg.machine, 登记机台: metadata.claimAsset};",
+                    "useMessageAlarmData": false,
+                    "alarmDetailsBuildTbel": "return {};",
+                    "overwriteAlarmDetails": true
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 2050,
+                    "layoutY": 350,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "清除待确认告警",
+                "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+                "queueName": null,
+                "configuration": {
+                    "alarmType": "板子认领待确认",
+                    "scriptLang": "JS",
+                    "alarmDetailsBuildJs": "return metadata.prevAlarmDetails ? JSON.parse(metadata.prevAlarmDetails) : {};",
+                    "alarmDetailsBuildTbel": "return {};"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 850,
+                    "layoutY": 350,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "离线判定 15 分钟",
+                "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+                "queueName": null,
+                "configuration": {
+                    "jsScript": "return {msg: {inactivityTimeout: 900000}, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};",
+                    "scriptLang": "JS",
+                    "tbelScript": "return msg;"
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 450,
+                    "layoutY": 350,
+                    "description": ""
+                },
+                "configurationVersion": 0
+            },
+            {
+                "name": "写服务器属性",
+                "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+                "queueName": null,
+                "configuration": {
+                    "scope": "SERVER_SCOPE",
+                    "notifyDevice": false,
+                    "processingSettings": {
+                        "type": "ON_EVERY_MESSAGE"
+                    },
+                    "sendAttributesUpdatedNotification": false,
+                    "updateAttributesOnlyOnValueChange": true
+                },
+                "singletonMode": false,
+                "additionalInfo": {
+                    "layoutX": 650,
+                    "layoutY": 350,
+                    "description": ""
+                },
+                "configurationVersion": 3
+            }
+        ],
+        "connections": [
+            {
+                "type": "telemetry",
+                "toIndex": 1,
+                "fromIndex": 0
+            },
+            {
+                "type": "created",
+                "toIndex": 15,
+                "fromIndex": 0
+            },
+            {
+                "type": "Success",
+                "toIndex": 2,
+                "fromIndex": 1
+            },
+            {
+                "type": "True",
+                "toIndex": 3,
+                "fromIndex": 2
+            },
+            {
+                "type": "False",
+                "toIndex": 14,
+                "fromIndex": 2
+            },
+            {
+                "type": "Success",
+                "toIndex": 4,
+                "fromIndex": 3
+            },
+            {
+                "type": "True",
+                "toIndex": 5,
+                "fromIndex": 4
+            },
+            {
+                "type": "False",
+                "toIndex": 13,
+                "fromIndex": 4
+            },
+            {
+                "type": "Success",
+                "toIndex": 6,
+                "fromIndex": 5
+            },
+            {
+                "type": "False",
+                "toIndex": 7,
+                "fromIndex": 6
+            },
+            {
+                "type": "True",
+                "toIndex": 11,
+                "fromIndex": 6
+            },
+            {
+                "type": "Success",
+                "toIndex": 8,
+                "fromIndex": 7
+            },
+            {
+                "type": "Success",
+                "toIndex": 9,
+                "fromIndex": 8
+            },
+            {
+                "type": "Success",
+                "toIndex": 10,
+                "fromIndex": 9
+            },
+            {
+                "type": "Success",
+                "toIndex": 12,
+                "fromIndex": 11
+            },
+            {
+                "type": "Success",
+                "toIndex": 13,
+                "fromIndex": 12
+            },
+            {
+                "type": "Success",
+                "toIndex": 16,
+                "fromIndex": 15
+            }
+        ],
+        "firstNodeIndex": 0,
+        "ruleChainConnections": null
+    },
+    "ruleChain": {
+        "name": "VIVA 板子自动认领",
+        "root": false,
+        "type": "CORE",
+        "debugMode": false,
+        "configuration": null,
+        "additionalInfo": null
+    }
+}

@@ -1,0 +1,259 @@
+{
+    "title": "VIVA 工厂板子状态位置图 · Factory floor map",
+    "configuration": {
+        "states": {
+            "default": {
+                "name": "工厂板子状态 · Factory board status",
+                "root": true,
+                "layouts": {
+                    "main": {
+                        "widgets": {
+                            "fade2a29-b7f9-5f71-a239-6beb540694d2": {
+                                "col": 0,
+                                "row": 0,
+                                "sizeX": 24,
+                                "sizeY": 16,
+                                "mobileOrder": 0,
+                                "mobileHeight": 16
+                            }
+                        },
+                        "gridSettings": {
+                            "color": "#23364a",
+                            "margin": 6,
+                            "columns": 24,
+                            "rowHeight": 30,
+                            "layoutType": "default",
+                            "minColumns": 24,
+                            "viewFormat": "grid",
+                            "outerMargin": true,
+                            "autoFillHeight": false,
+                            "backgroundColor": "#f4f6f8",
+                            "mobileRowHeight": 40,
+                            "mobileAutoFillHeight": false
+                        }
+                    }
+                }
+            }
+        },
+        "filters": {
+        },
+        "widgets": {
+            "fade2a29-b7f9-5f71-a239-6beb540694d2": {
+                "id": "fade2a29-b7f9-5f71-a239-6beb540694d2",
+                "col": 0,
+                "row": 0,
+                "type": "latest",
+                "sizeX": 24,
+                "sizeY": 16,
+                "config": {
+                    "title": "VIVA 工厂板子状态 · Factory board status",
+                    "margin": "0px",
+                    "actions": {
+                    },
+                    "padding": "0px",
+                    "pageSize": 1024,
+                    "settings": {
+                        "title": "工厂板子状态 · Factory board status",
+                        "weakRssi": -78,
+                        "lateMinutes": 15,
+                        "liveMinutes": 2,
+                        "heartbeatKey": "status",
+                        "readAgeSeconds": 120,
+                        "readFailThreshold": 3
+                    },
+                    "showTitle": false,
+                    "widgetCss": "",
+                    "dropShadow": false,
+                    "timewindow": {
+                        "realtime": {
+                            "timewindowMs": 60000
+                        }
+                    },
+                    "datasources": [
+                        {
+                            "type": "entity",
+                            "dataKeys": [
+                                {
+                                    "name": "registered_machine",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registered_machine",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registered_ip",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registered_ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "registration_status",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "registration_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "rssi",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "rssi",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "ip",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "ip",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "bssid",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "bssid",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "fw_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "fw_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_status",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_status",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "last_read_age_s",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "last_read_age_s",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "read_fail_streak",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "read_fail_streak",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "table",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "table",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "config_version",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "config_version",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "uptime",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "uptime",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "machine",
+                                    "type": "timeseries",
+                                    "color": "#267454",
+                                    "label": "机台 · Machine",
+                                    "settings": {
+                                    }
+                                },
+                                {
+                                    "name": "machine",
+                                    "type": "attribute",
+                                    "color": "#267454",
+                                    "label": "绑定机台（设置）",
+                                    "settings": {
+                                    }
+                                }
+                            ],
+                            "entityAliasId": "21ace0fe-41e2-51d5-9e5e-82543dc9983b"
+                        }
+                    ],
+                    "widgetStyle": {
+                    },
+                    "borderRadius": "8px",
+                    "showTitleIcon": false,
+                    "backgroundColor": "#f4f6f8",
+                    "enableDataExport": false,
+                    "enableFullscreen": true,
+                    "noDataDisplayMessage": "尚未接入实时状态 · No live status yet"
+                },
+                "typeFullFqn": "tenant.viva.factory_board_floor_v1"
+            }
+        },
+        "settings": {
+            "showTitle": false,
+            "showFilters": false,
+            "stateControllerId": "entity",
+            "toolbarAlwaysOpen": false,
+            "showEntitiesSelect": false,
+            "showDashboardExport": true,
+            "showDashboardsSelect": false,
+            "showDashboardTimewindow": false
+        },
+        "timewindow": {
+            "realtime": {
+                "interval": 60000,
+                "realtimeType": 0,
+                "timewindowMs": 86400000
+            },
+            "timezone": null,
+            "aggregation": {
+                "type": "NONE",
+                "limit": 1000
+            },
+            "selectedTab": 0
+        },
+        "description": "已确认的分区拼接布局",
+        "entityAliases": {
+            "21ace0fe-41e2-51d5-9e5e-82543dc9983b": {
+                "id": "21ace0fe-41e2-51d5-9e5e-82543dc9983b",
+                "alias": "全部VIVA登记点",
+                "filter": {
+                    "type": "deviceType",
+                    "deviceTypes": [
+                        "VIVA板子"
+                    ],
+                    "resolveMultiple": true,
+                    "deviceNameFilter": ""
+                }
+            }
+        }
+    }
+}

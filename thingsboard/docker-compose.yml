@@ -1,0 +1,108 @@
+# ThingsBoard CE（官方镜像）+ PostgreSQL，单机部署。
+# 用法见 README 的「Docker 部署」。设置在 .env（从 .env.example 复制）。
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_USER: thingsboard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?在 .env 里设置 POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # 首次启动（数据卷为空）时，如果 restore/thingsboard.dump 存在，就用它恢复数据库。
+      - ./docker/restore-dump.sh:/docker-entrypoint-initdb.d/10-restore-dump.sh:ro
+      - ./restore:/restore:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thingsboard -d thingsboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  thingsboard:
+    image: thingsboard/tb-node:${TB_VERSION:-4.3.1.8}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${TB_HTTP_PORT:-8086}:8080"   # 管理页面
+      - "${TB_MQTT_PORT:-1886}:1883"   # 设备 MQTT（固件里是 1886）
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_USERNAME: thingsboard
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      TB_QUEUE_TYPE: in-memory
+      JAVA_OPTS: ${TB_JAVA_OPTS:--Xms512M -Xmx1024M}
+      COAP_ENABLED: "false"
+      LWM2M_ENABLED: "false"
+      LWM2M_ENABLED_BS: "false"
+      SNMP_ENABLED: "false"
+      EDGES_ENABLED: "false"
+      UPDATES_ENABLED: "false"
+      USAGE_STATS_REPORT_ENABLED: "false"
+      # 历史遥测保留秒数，超过的每天自动删除（最新值不受影响）。0 = 永久保留。
+      SQL_TTL_TS_TS_KEY_VALUE_TTL: ${TB_TELEMETRY_TTL_SECONDS:-604800}
+    volumes:
+      - tb-data:/data
+      - tb-logs:/var/log/thingsboard
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "5"
+
+  # 每 5 分钟把原始遥测汇总进长期保存的 viva.* 表（每班产量、每小时产量、状态变化、换单）。
+  # 只用 PostgreSQL 镜像里的 psql，不需要另外装东西。见 summary/schema.sql。
+  summary:
+    image: postgres:17
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGDATABASE: thingsboard
+      PGUSER: thingsboard
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      SUMMARY_INTERVAL_SECONDS: ${SUMMARY_INTERVAL_SECONDS:-300}
+    volumes:
+      - ./summary:/summary:ro
+    entrypoint: ["bash", "/summary/run.sh"]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  # viva-api：旧 MachineMeter API 的机台数据接口（同样的路径和字段），数据来自 viva.* 汇总表，只读。
+  # 看板和 Carbon 把 meter 地址换成 http://<服务器 IP>:8088 即可。见 viva-api/。
+  viva-api:
+    build: ./viva-api
+    image: viva-api:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGDATABASE: thingsboard
+      PGUSER: thingsboard
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PORT: "8080"
+    ports:
+      - "${VIVA_API_PORT:-8088}:8080"
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+
+
+volumes:
+  postgres-data:
+  tb-data:
+  tb-logs:

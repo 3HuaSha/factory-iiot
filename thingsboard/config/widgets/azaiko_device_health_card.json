@@ -1,0 +1,301 @@
+{
+    "fqn": "azaiko_device_health_card",
+    "name": "Device health card",
+    "tags": [
+        "battery",
+        "signal",
+        "rssi",
+        "snr",
+        "dbm",
+        "health",
+        "status",
+        "offline",
+        "last seen",
+        "connectivity",
+        "lorawan",
+        "device",
+        "monitoring",
+        "card"
+    ],
+    "image": "tb-image;/api/images/tenant/device-health-card-preview.svg",
+    "scada": false,
+    "deprecated": false,
+    "descriptor": {
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "resources": [
+        ],
+        "templateCss": ".dhc {\n    --dhc-accent: var(--tb-primary-500, #305680);\n    --dhc-meta: #78849a;\n    --dhc-scale: 1;\n    --dhc-gap: 1;\n    width: 100%;\n    height: 100%;\n    box-sizing: border-box;\n    padding: calc(12px * var(--dhc-gap)) 15px;\n    border-left: 4px solid var(--dhc-accent);\n    border-radius: 12px;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    /* Second declaration, not a replacement: a browser that does not know `safe` drops this\n        line and keeps the centring above, which is what v1.2.0 did. Where it is understood,\n        content that stops fitting falls back to flex-start instead of overflowing in both\n        directions - so what gets clipped is the footer and not the device name. */\n    justify-content: safe center;\n    gap: calc(10px * var(--dhc-gap));\n    font-family: inherit;\n    font-variant-numeric: tabular-nums;\n}\n\n.dhc * {\n    box-sizing: border-box;\n}\n\n.dhc--stale {\n    /* Dimmed, deliberately not disabled. At .55 a reviewer read this card as a\n        broken widget rather than a quiet one. At .78 it still says \"this is not\n        fresh\" while every reading stays legible, and the chip carries the reason\n        in words instead of leaving the opacity to imply it. */\n    opacity: .78;\n}\n\n/* The two steps the controller can reach. Everything sized below is written as a\n    multiple of this one number, so a size class cannot change the proportions of the\n    card - only how big all of it is. */\n.dhc--sm {\n    --dhc-scale: .9;\n}\n\n.dhc--lg {\n    --dhc-scale: 1.25;\n}\n\n/* The rhythm steps. Type cannot reach the 71px of this card that is spacing rather than\n    glyphs, and on a 110px tile that 71px is the whole difference between fitting and\n    painting over the widget below. Decided from height alone - see applySize(). */\n.dhc--compact {\n    --dhc-gap: .6;\n}\n\n.dhc--dense {\n    --dhc-gap: .35;\n}\n\n.dhc__head {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-width: 0;\n}\n\n.dhc__title {\n    font-family: var(--dhc-title-family, inherit);\n    font-size: var(--dhc-title-size, calc(12.5px * var(--dhc-scale)));\n    font-weight: var(--dhc-title-weight, 600);\n    font-style: var(--dhc-title-style, normal);\n    line-height: var(--dhc-title-line-height, normal);\n    letter-spacing: .01em;\n    min-width: 0;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    opacity: .72;\n}\n\n/* Same pill as the battery voltage card so the two read as one family. */\n.dhc__chip {\n    margin-left: auto;\n    flex: none;\n    font-size: calc(10px * var(--dhc-scale));\n    font-weight: 700;\n    letter-spacing: .05em;\n    text-transform: uppercase;\n    padding: 2px 7px;\n    border-radius: 9px;\n    color: #fff;\n    background: var(--dhc-accent);\n}\n\n.dhc__rows {\n    display: flex;\n    flex-direction: column;\n    gap: calc(10px * var(--dhc-gap));\n}\n\n.dhc__row {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    min-width: 0;\n}\n\n.dhc__icon {\n    width: 28px;\n    flex: none;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.dhc__battery {\n    position: relative;\n    width: 28px;\n    height: 14px;\n    border: 1.6px solid currentColor;\n    border-radius: 2.5px;\n    opacity: .95;\n}\n\n.dhc__battery::after {\n    content: '';\n    position: absolute;\n    right: -3px;\n    top: 2.1px;\n    width: 2.5px;\n    height: 6.5px;\n    background: currentColor;\n    border-radius: 0 1px 1px 0;\n}\n\n.dhc__battery-fill {\n    position: absolute;\n    left: 1.6px;\n    top: 1.6px;\n    bottom: 1.6px;\n    border-radius: 1px;\n    background: currentColor;\n    transition: width .3s;\n}\n\n.dhc__bars {\n    display: flex;\n    align-items: flex-end;\n    gap: 2.5px;\n    width: 28px;\n    height: 16px;\n}\n\n.dhc__bars i {\n    flex: 1;\n    border-radius: 1px;\n    background: rgba(128, 128, 128, .24);\n    background: color-mix(in srgb, currentColor 20%, transparent);\n}\n\n.dhc__bars i:nth-child(1) { height: 35%; }\n.dhc__bars i:nth-child(2) { height: 56%; }\n.dhc__bars i:nth-child(3) { height: 78%; }\n.dhc__bars i:nth-child(4) { height: 100%; }\n\n.dhc__bars i.dhc__bar--on {\n    background: currentColor;\n}\n\n.dhc__clock {\n    font-size: 18px;\n    width: 18px;\n    height: 18px;\n}\n\n.dhc__value {\n    flex: none;\n    font-family: var(--dhc-value-family, inherit);\n    font-size: var(--dhc-value-size, calc(18px * var(--dhc-scale)));\n    font-weight: var(--dhc-value-weight, 700);\n    font-style: var(--dhc-value-style, normal);\n    line-height: var(--dhc-value-line-height, normal);\n    letter-spacing: -.2px;\n    white-space: nowrap;\n    color: inherit;\n}\n\n.dhc__badge {\n    flex: none;\n    font-size: 14px;\n    width: 14px;\n    height: 14px;\n    margin-left: -4px;\n}\n\n.dhc__label {\n    flex: 1 1 auto;\n    min-width: 0;\n    font-family: var(--dhc-label-family, inherit);\n    font-size: var(--dhc-label-size, calc(10px * var(--dhc-scale)));\n    font-weight: var(--dhc-label-weight, 700);\n    font-style: var(--dhc-label-style, normal);\n    line-height: var(--dhc-label-line-height, normal);\n    letter-spacing: .06em;\n    text-transform: uppercase;\n    opacity: .42;\n    text-align: right;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n/* The label is never removed at any width - it only ellipsises. Responsive is\n    typography only, no feature enters or leaves the card as it is resized. */\n\n.dhc__foot {\n    padding-top: calc(7px * var(--dhc-gap));\n    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    font-size: calc(10px * var(--dhc-scale));\n    font-weight: 400;\n    color: var(--dhc-meta);\n    white-space: nowrap;\n    overflow: hidden;\n}\n\n.dhc__dot {\n    opacity: .45;\n}\n\n.dhc__empty,\n.dhc__state {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    opacity: .6;\n    font-size: calc(13px * var(--dhc-scale));\n}\n\n.dhc__state--error {\n    flex-direction: column;\n    gap: 6px;\n    opacity: .8;\n    text-align: center;\n}\n\n.dhc__state-text {\n    font-size: calc(12px * var(--dhc-scale));\n    line-height: 1.35;\n}\n\n.dhc__retry {\n    border: 1px solid currentColor;\n    border-radius: 4px;\n    background: transparent;\n    color: inherit;\n    font: inherit;\n    font-size: calc(12px * var(--dhc-scale));\n    padding: 2px 10px;\n    cursor: pointer;\n}\n\n.tb-dark .dhc,\n:host-context(.tb-dark) .dhc {\n    --dhc-meta: #93a0b4;\n}",
+        "settingsForm": [
+            {
+                "id": "staleMinutes",
+                "max": 10080,
+                "min": 0,
+                "name": "Dim the card after no data for (minutes, 0 = never)",
+                "type": "number",
+                "group": "General",
+                "default": 1440,
+                "required": false
+            },
+            {
+                "id": "showStatusChip",
+                "name": "Show status chip",
+                "type": "switch",
+                "group": "General",
+                "default": true,
+                "required": false
+            },
+            {
+                "id": "showBattery",
+                "name": "Show battery row",
+                "type": "switch",
+                "group": "Battery",
+                "default": true,
+                "required": false
+            },
+            {
+                "id": "batteryKey",
+                "name": "Battery level key",
+                "type": "text",
+                "group": "Battery",
+                "default": "batteryLevel",
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "chargingKey",
+                "name": "Charging key (optional)",
+                "type": "text",
+                "group": "Battery",
+                "default": "charging",
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "warnThreshold",
+                "max": 100,
+                "min": 0,
+                "name": "Low below %",
+                "type": "number",
+                "group": "Battery",
+                "default": 50,
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "critThreshold",
+                "max": 100,
+                "min": 0,
+                "name": "Critical below %",
+                "type": "number",
+                "group": "Battery",
+                "default": 20,
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "okColor",
+                "name": "Healthy color",
+                "type": "color",
+                "group": "Battery",
+                "default": "#4caf50",
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "warnColor",
+                "name": "Low color",
+                "type": "color",
+                "group": "Battery",
+                "default": "#ff9800",
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "critColor",
+                "name": "Critical color",
+                "type": "color",
+                "group": "Battery",
+                "default": "#f44336",
+                "required": false,
+                "condition": "return model.showBattery !== false;"
+            },
+            {
+                "id": "showSignal",
+                "name": "Show signal row",
+                "type": "switch",
+                "group": "Signal",
+                "default": true,
+                "required": false
+            },
+            {
+                "id": "signalKey",
+                "name": "Signal key (RSSI or %)",
+                "type": "text",
+                "group": "Signal",
+                "default": "rssi",
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "showSnr",
+                "name": "Show SNR",
+                "type": "switch",
+                "group": "Signal",
+                "default": true,
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "snrKey",
+                "name": "SNR key (optional)",
+                "type": "text",
+                "group": "Signal",
+                "default": "snr",
+                "required": false,
+                "condition": "return model.showSignal !== false && model.showSnr !== false;"
+            },
+            {
+                "id": "preset",
+                "name": "Radio preset (dBm thresholds)",
+                "type": "select",
+                "group": "Signal",
+                "items": [
+                    {
+                        "label": "LoRaWAN",
+                        "value": "lorawan"
+                    },
+                    {
+                        "label": "Cellular",
+                        "value": "cellular"
+                    },
+                    {
+                        "label": "Wi-Fi",
+                        "value": "wifi"
+                    }
+                ],
+                "default": "lorawan",
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "sigMode",
+                "name": "Signal mode",
+                "type": "select",
+                "group": "Signal",
+                "items": [
+                    {
+                        "label": "Auto detect",
+                        "value": "auto"
+                    },
+                    {
+                        "label": "dBm",
+                        "value": "dbm"
+                    },
+                    {
+                        "label": "Percent",
+                        "value": "percent"
+                    }
+                ],
+                "default": "auto",
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "sigUnit",
+                "name": "Signal unit override",
+                "type": "text",
+                "group": "Signal",
+                "default": "",
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "excellentAt",
+                "max": 100,
+                "min": -150,
+                "name": "Excellent at (blank = preset)",
+                "type": "number",
+                "group": "Signal",
+                "default": null,
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "goodAt",
+                "max": 100,
+                "min": -150,
+                "name": "Good at (blank = preset)",
+                "type": "number",
+                "group": "Signal",
+                "default": null,
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "fairAt",
+                "max": 100,
+                "min": -150,
+                "name": "Fair at (blank = preset)",
+                "type": "number",
+                "group": "Signal",
+                "default": null,
+                "required": false,
+                "condition": "return model.showSignal !== false;"
+            },
+            {
+                "id": "showLastSeen",
+                "name": "Show last seen row",
+                "type": "switch",
+                "group": "Last seen",
+                "default": true,
+                "required": false
+            },
+            {
+                "id": "lastSeenKey",
+                "name": "Last-activity timestamp key (optional)",
+                "type": "text",
+                "group": "Last seen",
+                "default": "",
+                "required": false,
+                "condition": "return model.showLastSeen !== false;"
+            },
+            {
+                "id": "autoScale",
+                "name": "Auto-scale text and spacing to card size",
+                "type": "switch",
+                "group": "Style",
+                "default": true,
+                "required": false
+            },
+            {
+                "id": "fontTitle",
+                "name": "Device name text",
+                "type": "font",
+                "group": "Style",
+                "required": false
+            },
+            {
+                "id": "fontValue",
+                "name": "Value text",
+                "type": "font",
+                "group": "Style",
+                "required": false
+            },
+            {
+                "id": "fontLabel",
+                "name": "Row label text",
+                "type": "font",
+                "group": "Style",
+                "required": false
+            }
+        ],
+        "templateHtml": "<div class=\"dhc\" [ngClass]=\"{'dhc--stale': stale, 'dhc--sm': sizeClass === 'sm', 'dhc--lg': sizeClass === 'lg'}\"\n    [class.dhc--compact]=\"density === 'compact'\"\n    [class.dhc--dense]=\"density === 'dense'\">\n\n    <div class=\"dhc__state\" *ngIf=\"loadState === 'loading'\">\n        <mat-spinner diameter=\"24\"></mat-spinner>\n    </div>\n\n    <div class=\"dhc__state dhc__state--error\" *ngIf=\"loadState === 'error'\">\n        <mat-icon class=\"dhc__state-icon\">error_outline</mat-icon>\n        <div class=\"dhc__state-text\">{{ errorText }}</div>\n        <button class=\"dhc__retry\" (click)=\"retry()\">Retry</button>\n    </div>\n\n    <ng-container *ngIf=\"loadState === 'ready'\">\n\n        <div class=\"dhc__head\" *ngIf=\"deviceName || chip\">\n            <div class=\"dhc__title\" *ngIf=\"deviceName\" [matTooltip]=\"deviceName\">{{ deviceName }}</div>\n            <span class=\"dhc__chip\" *ngIf=\"chip\" [style.background]=\"chip.color\" [matTooltip]=\"chip.tooltip\">{{ chip.text }}</span>\n        </div>\n\n        <div class=\"dhc__rows\" *ngIf=\"rows.length\">\n            <div class=\"dhc__row\" *ngFor=\"let row of rows\" [matTooltip]=\"row.tooltip\">\n\n                <span class=\"dhc__icon\" [style.color]=\"row.color\" [ngSwitch]=\"row.kind\">\n\n                    <span class=\"dhc__battery\" *ngSwitchCase=\"'battery'\">\n                        <span class=\"dhc__battery-fill\" [style.width]=\"row.fill\"></span>\n                    </span>\n\n                    <span class=\"dhc__bars\" *ngSwitchCase=\"'signal'\">\n                        <i *ngFor=\"let slot of barSlots\" [class.dhc__bar--on]=\"slot <= row.bars\"></i>\n                    </span>\n\n                    <mat-icon *ngSwitchDefault class=\"dhc__clock\">schedule</mat-icon>\n                </span>\n\n                <span class=\"dhc__value\">{{ row.value }}</span>\n\n                <mat-icon class=\"dhc__badge\" *ngIf=\"row.badge\" [style.color]=\"row.color\">{{ row.badge }}</mat-icon>\n\n                <span class=\"dhc__label\">{{ row.label }}</span>\n            </div>\n        </div>\n\n        <div class=\"dhc__foot\" *ngIf=\"footParts.length\">\n            <ng-container *ngFor=\"let part of footParts; let i = index\">\n                <span class=\"dhc__dot\" *ngIf=\"i > 0\">&#183;</span>\n                <span>{{ part }}</span>\n            </ng-container>\n        </div>\n\n        <div class=\"dhc__empty\" *ngIf=\"!rows.length\">{{ emptyText }}</div>\n    </ng-container>\n\n</div>",
+        "defaultConfig": "{\"datasources\":[{\"type\":\"function\",\"name\":\"Device\",\"dataKeys\":[{\"name\":\"batteryLevel\",\"type\":\"function\",\"label\":\"batteryLevel\",\"color\":\"#22c55e\",\"settings\":{},\"funcBody\":\"return 68;\"},{\"name\":\"rssi\",\"type\":\"function\",\"label\":\"rssi\",\"color\":\"#0ea5e9\",\"settings\":{},\"funcBody\":\"return -95;\"},{\"name\":\"snr\",\"type\":\"function\",\"label\":\"snr\",\"color\":\"#7c3aed\",\"settings\":{},\"funcBody\":\"return 8.5;\"},{\"name\":\"charging\",\"type\":\"function\",\"label\":\"charging\",\"color\":\"#f59e0b\",\"settings\":{},\"funcBody\":\"return false;\"}]}],\"showTitle\":false,\"backgroundColor\":\"rgb(255, 255, 255)\",\"color\":\"rgba(0, 0, 0, 0.87)\",\"padding\":\"0\",\"settings\":{\"staleMinutes\":60,\"showStatusChip\":true,\"showBattery\":true,\"batteryKey\":\"batteryLevel\",\"chargingKey\":\"charging\",\"warnThreshold\":50,\"critThreshold\":20,\"okColor\":\"#4caf50\",\"warnColor\":\"#ff9800\",\"critColor\":\"#f44336\",\"showSignal\":true,\"signalKey\":\"rssi\",\"snrKey\":\"snr\",\"showSnr\":true,\"preset\":\"lorawan\",\"sigMode\":\"auto\",\"sigUnit\":\"\",\"showLastSeen\":true,\"lastSeenKey\":\"\"},\"enableFullscreen\":false,\"enableDataExport\":false,\"dropShadow\":false,\"borderRadius\":\"12px\",\"widgetStyle\":{\"border\":\"1px solid #D0D5DD\"}}",
+        "controllerScript": "var SIGNAL_PRESETS = {\n    wifi: [-55, -67, -80],\n    cellular: [-75, -90, -105],\n    lorawan: [-85, -105, -118]\n};\n\nvar SIGNAL_COLORS = {\n    Excellent: '#4caf50',\n    Good: '#8bc34a',\n    Fair: '#ff9800',\n    Poor: '#f44336'\n};\n\nvar PERCENT_THRESHOLDS = [80, 60, 40];\nvar BAR_SLOTS = [1, 2, 3, 4];\nvar SEEN_COLOR = '#90a4ae';\nvar FIRST_DATA_GRACE_MS = 5000;\n\nvar settings = {};\nvar utilsService = null;\nvar destroyed = false;\nvar dataArrived = false;\nvar lastSeenTs = null;\nvar seenTimer = null;\nvar graceTimer = null;\nvar sizeObserver = null;\n\nself.typeParameters = function () {\n    return {\n        maxDatasources: 1,\n        maxDataKeys: 5,\n        singleEntity: true,\n        previewWidth: '320px',\n        previewHeight: '188px'\n    };\n};\n\nself.onInit = function () {\n    var $injector = self.ctx.$scope.$injector;\n    utilsService = $injector.get(self.ctx.servicesMap.get('utils'));\n    settings = utilsService.deepClone(self.ctx.settings) || {};\n\n    var scope = self.ctx.$scope;\n    scope.loadState = 'loading';\n    scope.errorText = '';\n    scope.deviceName = '';\n    scope.rows = [];\n    scope.barSlots = BAR_SLOTS;\n    scope.stale = false;\n    scope.chip = null;\n    scope.footParts = [];\n    scope.emptyText = 'No data';\n    scope.sizeClass = 'md';\n    scope.density = 'normal';\n    scope.retry = function () {\n        scope.loadState = 'loading';\n        scope.errorText = '';\n        self.ctx.detectChanges();\n        render();\n    };\n\n    applyStyleVars();\n    self.applySize();\n    observeSize();\n\n    // Nothing guarantees onDataUpdated fires for an entity that has never reported,\n    // so the loading state gets a deadline rather than waiting forever.\n    graceTimer = setTimeout(function () {\n        graceTimer = null;\n        if (!destroyed && !dataArrived) {\n            dataArrived = true;\n            render();\n        }\n    }, FIRST_DATA_GRACE_MS);\n\n    render();\n};\n\nself.onDataUpdated = function () {\n    dataArrived = true;\n    render();\n};\n\n// The platform calls this on a dashboard layout change; the observer covers the\n// resizes it does not know about, such as the browser window itself.\nself.onResize = function () {\n    self.applySize();\n};\n\nself.onDestroy = function () {\n    destroyed = true;\n    stopSeenTimer();\n    if (sizeObserver) {\n        sizeObserver.disconnect();\n        sizeObserver = null;\n    }\n    if (graceTimer) {\n        clearTimeout(graceTimer);\n        graceTimer = null;\n    }\n};\n\nfunction now() {\n    return Date.now ? Date.now() : new Date().getTime();\n}\n\nfunction num(v) {\n    if (v === null || v === undefined || v === '') {\n        return NaN;\n    }\n    return parseFloat(v);\n}\n\nfunction pick(v, d) {\n    return (v !== null && v !== undefined && v !== '') ? +v : d;\n}\n\nfunction truthy(v) {\n    if (typeof v === 'boolean') {\n        return v;\n    }\n    if (typeof v === 'number') {\n        return v !== 0;\n    }\n    if (typeof v === 'string') {\n        var t = v.trim().toLowerCase();\n        return t === 'true' || t === 'on' || t === '1' || t === 'yes' || t === 'charging';\n    }\n    return false;\n}\n\nfunction relative(ms) {\n    var s = Math.max(0, Math.floor((now() - ms) / 1000));\n    if (s < 60) {\n        return s + 's ago';\n    }\n    var m = Math.floor(s / 60);\n    if (m < 60) {\n        return m + 'm ago';\n    }\n    var h = Math.floor(m / 60);\n    if (h < 24) {\n        return h + 'h ago';\n    }\n    return Math.floor(h / 24) + 'd ago';\n}\n\nfunction setVar(name, value) {\n    var host = self.ctx.$container[0];\n    if (host && value) {\n        host.style.setProperty(name, value);\n    }\n}\n\nfunction setFontVars(prefix, font) {\n    if (!font || typeof font !== 'object') {\n        return;\n    }\n    var base = '--dhc-' + prefix + '-';\n    if (font.size !== null && font.size !== undefined && font.size !== '') {\n        setVar(base + 'size', String(font.size) + (font.sizeUnit || 'px'));\n    }\n    setVar(base + 'family', font.family);\n    setVar(base + 'weight', font.weight != null ? String(font.weight) : null);\n    setVar(base + 'style', font.style);\n    setVar(base + 'line-height', font.lineHeight != null ? String(font.lineHeight) : null);\n}\n\nfunction applyStyleVars() {\n    setFontVars('title', settings.fontTitle);\n    setFontVars('value', settings.fontValue);\n    setFontVars('label', settings.fontLabel);\n}\n\n// One multiplier, three type levels, nothing else. The glyphs keep the geometry they were\n// given in v1.2.0 - the battery terminal is offset 2.1px into a 10.8px padding box and the\n// fill subtracts a 3.2px border, numbers that were measured once and do not survive being\n// scaled - so what moves here is type and only type. No feature enters or leaves the card at\n// any width, which is the whole reason this is a scale and not a set of breakpoints.\n//\n// Height is in the test as well as width. A 6x2 cell is wide and short, and growing the type\n// to fill the width would push the third row out of a card that clips.\nself.applySize = function () {\n    var host = self.ctx.$container && self.ctx.$container[0];\n    var root = host ? host.querySelector('.dhc') : null;\n    if (!root) {\n        return;\n    }\n    var next = 'md';\n    var nextDensity = 'normal';\n    // Off is the v1.2.0 behaviour kept as an opt-out: one fixed scale at every size, for\n    // dashboards that set their own font sizes and want them obeyed literally.\n    if (settings.autoScale !== false) {\n        var w = root.clientWidth || 0;\n        var h = root.clientHeight || 0;\n        // Zero means the card has not been laid out yet. Deciding from it would pin every\n        // card to the smallest step and then never revisit it, so wait for the observer.\n        if (w > 0 && h > 0) {\n            if (w < 200 || h < 150) {\n                next = 'sm';\n            } else if (w >= 300 && h >= 200) {\n                next = 'lg';\n            }\n            // Height alone, because the rhythm answers a different question from the type\n            // size: a 180x340 tile is narrow but not short, and tightening its padding would\n            // cramp a card that has 187px of room to spare. The two steps are the measured\n            // ones - this card is 82px of content plus 71px of spacing, so g=.6 fits a 140px\n            // tile and g=.35 fits a 110px one.\n            if (h < 125) {\n                nextDensity = 'dense';\n            } else if (h < 150) {\n                nextDensity = 'compact';\n            }\n        }\n    }\n    var changed = false;\n    if (next !== self.ctx.$scope.sizeClass) {\n        self.ctx.$scope.sizeClass = next;\n        changed = true;\n    }\n    if (nextDensity !== self.ctx.$scope.density) {\n        self.ctx.$scope.density = nextDensity;\n        changed = true;\n    }\n    if (changed) {\n        self.ctx.detectChanges();\n    }\n};\n\nfunction observeSize() {\n    if (sizeObserver || typeof ResizeObserver === 'undefined') {\n        return;\n    }\n    var host = self.ctx.$container && self.ctx.$container[0];\n    var root = host ? host.querySelector('.dhc') : null;\n    if (!root) {\n        return;\n    }\n    sizeObserver = new ResizeObserver(function () {\n        self.applySize();\n    });\n    sizeObserver.observe(root);\n}\n\nfunction startSeenTimer() {\n    if (seenTimer || destroyed) {\n        return;\n    }\n    seenTimer = setInterval(refreshSeen, 1000);\n}\n\nfunction stopSeenTimer() {\n    if (seenTimer) {\n        clearInterval(seenTimer);\n        seenTimer = null;\n    }\n}\n\n// Only the relative time and the stale flag move between data updates, so the tick\n// patches those two and never re-runs the whole render or reads layout.\nfunction refreshSeen() {\n    if (destroyed || lastSeenTs === null) {\n        return;\n    }\n    var scope = self.ctx.$scope;\n    var changed = false;\n    var text = relative(lastSeenTs);\n    for (var i = 0; i < scope.rows.length; i++) {\n        if (scope.rows[i].kind === 'seen' && scope.rows[i].value !== text) {\n            scope.rows[i].value = text;\n            scope.rows[i].tooltip = 'Last seen ' + text;\n            changed = true;\n        }\n    }\n    var staleMinutes = pick(settings.staleMinutes, 1440);\n    var stale = staleMinutes > 0 && (now() - lastSeenTs) > staleMinutes * 60000;\n    if (stale !== scope.stale) {\n        scope.stale = stale;\n        scope.chip = statusChip(scope.rows, stale, lastSeenTs);\n        changed = true;\n    }\n    if (changed) {\n        self.ctx.detectChanges();\n    }\n}\n\nfunction gather() {\n    var data = self.ctx.data || [];\n    var by = {};\n    var ts = null;\n    for (var i = 0; i < data.length; i++) {\n        var series = data[i].data;\n        if (!series || !series.length) {\n            continue;\n        }\n        var point = series[series.length - 1];\n        var value = point[1];\n        // A subscribed key the device has never reported arrives as a placeholder\n        // point: empty value, zero timestamp. The empty VALUE is what marks it, and\n        // that test has to come first. Testing the stamp first threw the reading away\n        // with it, so a real value delivered on a zero, absent or NaN timestamp - which\n        // is what a gateway that forwards without one produces - vanished from a card\n        // that then claimed the device had sent nothing.\n        if (value === null || value === undefined || value === '') {\n            continue;\n        }\n        var key = data[i].dataKey || {};\n        var name = key.name || key.label;\n        if (!name) {\n            continue;\n        }\n        // An unusable stamp costs the reading its date, not its existence. Only a real\n        // stamp may drive \"last seen\": a zero one printed \"20667d ago\".\n        var pointTs = +point[0];\n        var dated = isFinite(pointTs) && pointTs > 0;\n        by[name] = { v: value, ts: dated ? pointTs : null };\n        if (dated && (ts === null || pointTs > ts)) {\n            ts = pointTs;\n        }\n    }\n    return { by: by, ts: ts, bound: data.length, reported: Object.keys(by).length };\n}\n\nfunction batteryRow(by) {\n    if (settings.showBattery === false) {\n        return null;\n    }\n    var entry = by[settings.batteryKey || 'batteryLevel'];\n    var raw = entry ? num(entry.v) : NaN;\n    if (isNaN(raw)) {\n        return null;\n    }\n    var level = Math.max(0, Math.min(100, raw));\n    var warn = pick(settings.warnThreshold, 50);\n    var crit = pick(settings.critThreshold, 20);\n    var color = level <= crit ? (settings.critColor || '#f44336')\n        : level <= warn ? (settings.warnColor || '#ff9800')\n        : (settings.okColor || '#4caf50');\n    var chargingEntry = by[settings.chargingKey || 'charging'];\n    var charging = !!chargingEntry && truthy(chargingEntry.v);\n    var text = Math.round(level) + '%';\n    return {\n        kind: 'battery',\n        value: text,\n        label: 'Battery',\n        color: color,\n        // The glyph shrank with the type, so the arithmetic moves with it: the padding\n        // box is 24.8px and the fill is inset 1.6px on each side, leaving a 21.6px\n        // track. A raw percentage width here would over-read a full bar by 3.2px.\n        fill: 'calc((100% - 3.2px) * ' + (level / 100) + ')',\n        bars: 0,\n        badge: charging ? 'bolt' : null,\n        state: level <= crit ? 'Crit' : (level <= warn ? 'Low' : 'OK'),\n        tooltip: 'Battery ' + text + (charging ? ', charging' : '')\n    };\n}\n\nfunction signalRow(by) {\n    if (settings.showSignal === false) {\n        return null;\n    }\n    var entry = by[settings.signalKey || 'rssi'];\n    var raw = entry ? num(entry.v) : NaN;\n    if (isNaN(raw)) {\n        return null;\n    }\n    var mode = settings.sigMode || 'auto';\n    var percent = (mode === 'percent') || (mode === 'auto' && raw >= 0);\n    var scale = percent ? PERCENT_THRESHOLDS\n        : (SIGNAL_PRESETS[settings.preset || 'lorawan'] || SIGNAL_PRESETS.lorawan);\n    var unit = settings.sigUnit || (percent ? '%' : 'dBm');\n    var excellentAt = pick(settings.excellentAt, scale[0]);\n    var goodAt = pick(settings.goodAt, scale[1]);\n    var fairAt = pick(settings.fairAt, scale[2]);\n    var tier = raw >= excellentAt ? 'Excellent'\n        : raw >= goodAt ? 'Good'\n        : raw >= fairAt ? 'Fair' : 'Poor';\n    var bars = tier === 'Excellent' ? 4 : tier === 'Good' ? 3 : tier === 'Fair' ? 2 : 1;\n    var text = Math.round(raw) + ' ' + unit;\n    var snrText = '';\n    var snrEntry = by[settings.snrKey || 'snr'];\n    if (settings.showSnr !== false && snrEntry) {\n        var snrValue = num(snrEntry.v);\n        if (!isNaN(snrValue)) {\n            snrText = 'SNR ' + (Math.round(snrValue * 10) / 10) + ' dB';\n        }\n    }\n    // The label stays two syllables at every width. The SNR tail and the tier word\n    // move to the footer, which is what lets the labels survive to ~205px measured\n    // (Battery 186, Signal 192, Last seen 205) instead of being dropped wholesale at\n    // 260px the way the old narrow breakpoint did. The 4x3 reference cell is 207px.\n    return {\n        kind: 'signal',\n        value: text,\n        label: 'Signal',\n        color: SIGNAL_COLORS[tier],\n        fill: null,\n        bars: bars,\n        badge: null,\n        tier: tier,\n        snr: snrText,\n        tooltip: 'Signal ' + text + ', ' + tier + (snrText ? ' / ' + snrText : '')\n    };\n}\n\nfunction seenRow(by, ts) {\n    if (settings.showLastSeen === false) {\n        return null;\n    }\n    var key = settings.lastSeenKey || '';\n    var stamp = null;\n    if (key && by[key]) {\n        var explicit = num(by[key].v);\n        stamp = isNaN(explicit) ? null : explicit;\n    } else if (ts !== null) {\n        stamp = ts;\n    }\n    if (stamp === null || !(stamp > 0)) {\n        return null;\n    }\n    lastSeenTs = stamp;\n    var text = relative(stamp);\n    return {\n        kind: 'seen',\n        value: text,\n        label: 'Last seen',\n        color: SEEN_COLOR,\n        fill: null,\n        bars: 0,\n        badge: null,\n        tooltip: 'Last seen ' + text\n    };\n}\n\nfunction findRow(rows, kind) {\n    for (var i = 0; i < rows.length; i++) {\n        if (rows[i].kind === kind) {\n            return rows[i];\n        }\n    }\n    return null;\n}\n\n// One word for the whole device, in the corner a reader checks first. It reuses the\n// colour the battery glyph already computed, so the chip can never disagree with the\n// row underneath it.\nfunction statusChip(rows, stale, seenTs) {\n    if (settings.showStatusChip === false) {\n        return null;\n    }\n    if (stale) {\n        // The chip says how long the silence has lasted, not merely that there is one.\n        // A card that only dims and says 'Stale' was read in review as a disabled\n        // widget; a card that says NO DATA 3H is reporting a state.\n        var quiet = (typeof seenTs === 'number' && isFinite(seenTs))\n            ? relative(seenTs).replace(' ago', '')\n            : null;\n        return {\n            text: quiet ? 'No data ' + quiet : 'No data',\n            color: SEEN_COLOR,\n            tooltip: 'Nothing reported for over ' + pick(settings.staleMinutes, 1440)\n                + ' min, so the card is dimmed. It is not disabled - change the window '\n                + 'with \"Dim the card after no data for\" in Settings.'\n        };\n    }\n    var battery = findRow(rows, 'battery');\n    if (!battery || !battery.state) {\n        return null;\n    }\n    return { text: battery.state, color: battery.color, tooltip: battery.tooltip };\n}\n\n// Secondary signal detail lives here rather than in a row label, so no label ever\n// grows long enough to need truncating.\nfunction footParts(rows) {\n    var signal = findRow(rows, 'signal');\n    var parts = [];\n    if (signal) {\n        if (signal.snr) {\n            parts.push(signal.snr);\n        }\n        if (signal.tier) {\n            parts.push(signal.tier);\n        }\n    }\n    return parts;\n}\n\n// Every section can be switched off, and then the card is empty because it was asked to\n// be. One switch per line: a single condition testing all three would read, to the\n// settings linter and to a person, as three options that only work together.\nfunction allSectionsOff() {\n    if (settings.showBattery !== false) {\n        return false;\n    }\n    if (settings.showSignal !== false) {\n        return false;\n    }\n    if (settings.showLastSeen !== false) {\n        return false;\n    }\n    return true;\n}\n\n// Four states, four sentences. No key bound, bound but never reported, reported\n// something unreadable, and every section switched off are four different problems with\n// four different fixes - and the card printed one word, \"No data\", for all of them. A\n// reviewer looking at an empty Data tab saw exactly what a silent device shows.\nfunction emptyMessage(g) {\n    if (allSectionsOff()) {\n        return 'Every section is switched off. Turn Battery, Signal or Last seen back on '\n            + 'in the widget settings.';\n    }\n    if (!g.bound) {\n        return 'No keys bound. Add battery, signal or last-activity keys on the Data tab.';\n    }\n    if (!g.reported) {\n        return 'Waiting for the first reading. The keys are bound, but this device has '\n            + 'not reported them yet.';\n    }\n    return 'No readable value. The bound keys reported, but none of them holds a number '\n        + 'this card can draw.';\n}\n\nfunction render() {\n    if (destroyed) {\n        return;\n    }\n    var scope = self.ctx.$scope;\n    var datasource = self.ctx.datasources && self.ctx.datasources[0];\n    if (!datasource) {\n        scope.loadState = 'error';\n        scope.errorText = 'No data source configured. Add a device and its battery, '\n            + 'signal or last-activity keys on the Data tab.';\n        stopSeenTimer();\n        self.ctx.detectChanges();\n        return;\n    }\n\n    var g = gather();\n    lastSeenTs = null;\n    var candidates = [batteryRow(g.by), signalRow(g.by), seenRow(g.by, g.ts)];\n    var rows = [];\n    for (var i = 0; i < candidates.length; i++) {\n        if (candidates[i]) {\n            rows.push(candidates[i]);\n        }\n    }\n\n    if (!rows.length) {\n        // A spinner is a promise that something is coming. It is only honest while keys\n        // are bound and still silent, and only until the grace timer gives up on them.\n        if (!dataArrived && g.bound) {\n            scope.loadState = 'loading';\n            self.ctx.detectChanges();\n            return;\n        }\n        scope.emptyText = emptyMessage(g);\n    }\n\n    var staleMinutes = pick(settings.staleMinutes, 1440);\n    scope.deviceName = datasource.entityName || datasource.entityLabel || datasource.name || '';\n    scope.rows = rows;\n    scope.stale = staleMinutes > 0 && lastSeenTs !== null\n        && (now() - lastSeenTs) > staleMinutes * 60000;\n    scope.chip = statusChip(rows, scope.stale, lastSeenTs);\n    scope.footParts = footParts(rows);\n    scope.loadState = 'ready';\n    self.ctx.detectChanges();\n\n    if (lastSeenTs !== null) {\n        startSeenTimer();\n    } else {\n        stopSeenTimer();\n    }\n}",
+        "dataKeySettingsForm": [
+        ]
+    },
+    "description": "Device status on one card: battery level, signal strength from RSSI or dBm, and last-seen time, with low, critical and stale indicators when a device stops reporting."
+}

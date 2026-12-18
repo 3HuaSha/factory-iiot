@@ -1,0 +1,75 @@
+{
+	auto_https disable_redirects
+	skip_install_trust
+	default_sni 172.21.83.28
+	admin 127.0.0.1:2019
+	servers {
+		trusted_proxies static private_ranges
+	}
+	pki {
+		ca local {
+			name "Carbon Factory LAN CA"
+		}
+	}
+}
+(common) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+(certificate_downloads) {
+	@mobileprofile path /lan-https/carbon-lan.mobileconfig
+	header @mobileprofile Content-Type application/x-apple-aspen-config
+	@rootcertificate path /lan-https/carbon-root.cer
+	header @rootcertificate Content-Type application/x-x509-ca-cert
+	handle_path /lan-https/* {
+		root * /srv/lan-https
+		file_server
+	}
+}
+:3000 {
+	import common
+	import certificate_downloads
+	handle {
+		reverse_proxy erp:3000
+	}
+}
+:3001 {
+	import common
+	import certificate_downloads
+	        handle_path /supabase/* {
+                reverse_proxy kong:8000
+        }
+        handle {
+		reverse_proxy mes:3000
+	}
+}
+:54321 {
+	import common
+	reverse_proxy kong:8000
+}
+https://172.21.83.28 {
+	tls internal
+	import common
+	import certificate_downloads
+	handle_path /supabase/* {
+		reverse_proxy kong:8000
+	}
+	handle {
+		reverse_proxy mes:3000
+	}
+}
+https://172.21.83.28:8443 {
+	tls internal
+	import common
+	import certificate_downloads
+	handle_path /supabase/* {
+		reverse_proxy kong:8000
+	}
+	handle {
+		reverse_proxy erp:3000
+	}
+}

@@ -1,0 +1,59 @@
+{
+    "rule": {
+        "name": "New alarm",
+        "enabled": true,
+        "triggerType": "ALARM",
+        "triggerConfig": {
+            "notifyOn": [
+                "CREATED"
+            ],
+            "clearRule": {
+                "alarmStatuses": [
+                    "CLEARED"
+                ]
+            },
+            "alarmTypes": [
+                "板子离线",
+                "读不到机器",
+                "网络或上传异常"
+            ],
+            "triggerType": "ALARM",
+            "alarmSeverities": null
+        },
+        "additionalConfig": {
+            "description": "只在 读不到机器 / 板子离线 / 网络或上传异常 出现时提醒"
+        },
+        "recipientsConfig": {
+            "triggerType": "ALARM",
+            "escalationTable": {
+                "0": [
+                    "0a00c670-e757-11f1-a861-43833864982a"
+                ]
+            }
+        }
+    },
+    "template": {
+        "name": "New alarm notification",
+        "configuration": {
+            "deliveryMethodsTemplates": {
+                "WEB": {
+                    "body": "机台 ${alarmOriginatorLabel}，级别 ${alarmSeverity}，板子 ${alarmOriginatorName}",
+                    "method": "WEB",
+                    "enabled": true,
+                    "subject": "${alarmOriginatorLabel}：${alarmType}",
+                    "additionalConfig": {
+                        "icon": {
+                            "icon": "notifications",
+                            "color": "#757575",
+                            "enabled": true
+                        },
+                        "actionButtonConfig": {
+                            "enabled": false
+                        }
+                    }
+                }
+            }
+        },
+        "notificationType": "ALARM"
+    }
+}

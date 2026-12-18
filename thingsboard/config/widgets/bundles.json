@@ -1,0 +1,34 @@
+[
+    {
+        "alias": "viva_board_iot_hub",
+        "title": "VIVA 板子管理 · IoT Hub 现成组件",
+        "widgets": [
+            "pinkevych.d_device_heartbeat_grid",
+            "azaiko_device_health_card",
+            "pinkevych.d_alarm_feed",
+            "pinkevych.d_alarms_by_severity",
+            "pinkevych.d_maintenance_logbook"
+        ],
+        "description": "复用官方 IoT Hub 发布的五个 MIT 组件。作者、版本和来源见 sources.json；组件实现保持原样。"
+    },
+    {
+        "alias": "viva_board_iot_hub2",
+        "title": "VIVA 板子管理 · IoT Hub 现成组件",
+        "widgets": [
+            "pinkevych.d_device_heartbeat_grid",
+            "azaiko_device_health_card",
+            "pinkevych.d_alarm_feed",
+            "pinkevych.d_alarms_by_severity",
+            "pinkevych.d_maintenance_logbook"
+        ],
+        "description": "复用官方 IoT Hub 发布的五个 MIT 组件。作者、版本和来源见 sources.json；组件实现保持原样。"
+    },
+    {
+        "alias": "viva_factory_board_floor",
+        "title": "VIVA 工厂板子管理 · 位置组件",
+        "widgets": [
+            "viva.factory_board_floor_v1"
+        ],
+        "description": "固定位置的工厂板子状态图。使用已确认的分区拼接及180度旋转布局，CE 4.3.1.8；无外部依赖，无设备控制写入。"
+    }
+]

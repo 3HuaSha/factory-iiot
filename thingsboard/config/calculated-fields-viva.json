@@ -1,0 +1,1003 @@
+[
+    {
+        "name": "信号弱",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "rssi": {
+                    "defaultValue": "0",
+                    "refEntityKey": {
+                        "key": "rssi",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "DURATION",
+                    "unit": "MINUTES",
+                    "value": {
+                        "staticValue": 10,
+                        "dynamicValueArgument": null
+                    },
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "rssi",
+                                "operation": "AND",
+                                "valueType": "NUMERIC",
+                                "predicates": [
+                                    {
+                                        "type": "NUMERIC",
+                                        "value": {
+                                            "staticValue": -75.0,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "GREATER_OR_EQUAL"
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "AND"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "MINOR": {
+                    "condition": {
+                        "type": "DURATION",
+                        "unit": "MINUTES",
+                        "value": {
+                            "staticValue": 30,
+                            "dynamicValueArgument": null
+                        },
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "rssi",
+                                    "operation": "AND",
+                                    "valueType": "NUMERIC",
+                                    "predicates": [
+                                        {
+                                            "type": "NUMERIC",
+                                            "value": {
+                                                "staticValue": -80.0,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "LESS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": "信号 ${rssi} dBm"
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "板子离线",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "bound": {
+                    "defaultValue": "false",
+                    "refEntityKey": {
+                        "key": "bound",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "watch": {
+                    "defaultValue": "true",
+                    "refEntityKey": {
+                        "key": "offline_watch",
+                        "type": "ATTRIBUTE",
+                        "scope": "SERVER_SCOPE"
+                    }
+                },
+                "active": {
+                    "defaultValue": "true",
+                    "refEntityKey": {
+                        "key": "online",
+                        "type": "ATTRIBUTE",
+                        "scope": "SERVER_SCOPE"
+                    }
+                },
+                "machine": {
+                    "defaultValue": "",
+                    "refEntityKey": {
+                        "key": "machine",
+                        "type": "ATTRIBUTE",
+                        "scope": "SHARED_SCOPE"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "SIMPLE",
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "active",
+                                "operation": "AND",
+                                "valueType": "BOOLEAN",
+                                "predicates": [
+                                    {
+                                        "type": "BOOLEAN",
+                                        "value": {
+                                            "staticValue": true,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "machine",
+                                "operation": "AND",
+                                "valueType": "STRING",
+                                "predicates": [
+                                    {
+                                        "type": "STRING",
+                                        "value": {
+                                            "staticValue": "",
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL",
+                                        "ignoreCase": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "OR"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "CRITICAL": {
+                    "condition": {
+                        "type": "SIMPLE",
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "active",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": false,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "bound",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": true,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "watch",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": true,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "machine",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "NOT_EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": null
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "注塑机关机",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "err": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_last_error",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "proto": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_protocol",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "status": {
+                    "defaultValue": "1",
+                    "refEntityKey": {
+                        "key": "status",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "DURATION",
+                    "unit": "MINUTES",
+                    "value": {
+                        "staticValue": 3,
+                        "dynamicValueArgument": null
+                    },
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "status",
+                                "operation": "AND",
+                                "valueType": "NUMERIC",
+                                "predicates": [
+                                    {
+                                        "type": "NUMERIC",
+                                        "value": {
+                                            "staticValue": 2.0,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "NOT_EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "err",
+                                "operation": "AND",
+                                "valueType": "STRING",
+                                "predicates": [
+                                    {
+                                        "type": "STRING",
+                                        "value": {
+                                            "staticValue": "no_reply",
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "NOT_EQUAL",
+                                        "ignoreCase": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "OR"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "INDETERMINATE": {
+                    "condition": {
+                        "type": "DURATION",
+                        "unit": "MINUTES",
+                        "value": {
+                            "staticValue": 10,
+                            "dynamicValueArgument": null
+                        },
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "status",
+                                    "operation": "AND",
+                                    "valueType": "NUMERIC",
+                                    "predicates": [
+                                        {
+                                            "type": "NUMERIC",
+                                            "value": {
+                                                "staticValue": 2.0,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "proto",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "rs232",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "err",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "no_reply",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": null
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "网络或上传异常",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "bound": {
+                    "defaultValue": "false",
+                    "refEntityKey": {
+                        "key": "bound",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "active": {
+                    "defaultValue": "true",
+                    "refEntityKey": {
+                        "key": "active",
+                        "type": "ATTRIBUTE",
+                        "scope": "SERVER_SCOPE"
+                    }
+                },
+                "legacy": {
+                    "defaultValue": "true",
+                    "refEntityKey": {
+                        "key": "legacy_mqtt_connected",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "machine": {
+                    "defaultValue": "",
+                    "refEntityKey": {
+                        "key": "machine",
+                        "type": "ATTRIBUTE",
+                        "scope": "SHARED_SCOPE"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "DURATION",
+                    "unit": "MINUTES",
+                    "value": {
+                        "staticValue": 2,
+                        "dynamicValueArgument": null
+                    },
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "legacy",
+                                "operation": "AND",
+                                "valueType": "BOOLEAN",
+                                "predicates": [
+                                    {
+                                        "type": "BOOLEAN",
+                                        "value": {
+                                            "staticValue": true,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "bound",
+                                "operation": "AND",
+                                "valueType": "BOOLEAN",
+                                "predicates": [
+                                    {
+                                        "type": "BOOLEAN",
+                                        "value": {
+                                            "staticValue": false,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "active",
+                                "operation": "AND",
+                                "valueType": "BOOLEAN",
+                                "predicates": [
+                                    {
+                                        "type": "BOOLEAN",
+                                        "value": {
+                                            "staticValue": false,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "machine",
+                                "operation": "AND",
+                                "valueType": "STRING",
+                                "predicates": [
+                                    {
+                                        "type": "STRING",
+                                        "value": {
+                                            "staticValue": "",
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL",
+                                        "ignoreCase": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "OR"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "WARNING": {
+                    "condition": {
+                        "type": "DURATION",
+                        "unit": "MINUTES",
+                        "value": {
+                            "staticValue": 15,
+                            "dynamicValueArgument": null
+                        },
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "legacy",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": false,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "bound",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": true,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "active",
+                                    "operation": "AND",
+                                    "valueType": "BOOLEAN",
+                                    "predicates": [
+                                        {
+                                            "type": "BOOLEAN",
+                                            "value": {
+                                                "staticValue": true,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "machine",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "NOT_EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": null
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "读不到机器",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "proto": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_protocol",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "status": {
+                    "defaultValue": "1",
+                    "refEntityKey": {
+                        "key": "status",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "DURATION",
+                    "unit": "MINUTES",
+                    "value": {
+                        "staticValue": 3,
+                        "dynamicValueArgument": null
+                    },
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "status",
+                                "operation": "AND",
+                                "valueType": "NUMERIC",
+                                "predicates": [
+                                    {
+                                        "type": "NUMERIC",
+                                        "value": {
+                                            "staticValue": 2.0,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "NOT_EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "proto",
+                                "operation": "AND",
+                                "valueType": "STRING",
+                                "predicates": [
+                                    {
+                                        "type": "STRING",
+                                        "value": {
+                                            "staticValue": "rs232",
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL",
+                                        "ignoreCase": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "OR"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "MAJOR": {
+                    "condition": {
+                        "type": "DURATION",
+                        "unit": "MINUTES",
+                        "value": {
+                            "staticValue": 10,
+                            "dynamicValueArgument": null
+                        },
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "status",
+                                    "operation": "AND",
+                                    "valueType": "NUMERIC",
+                                    "predicates": [
+                                        {
+                                            "type": "NUMERIC",
+                                            "value": {
+                                                "staticValue": 2.0,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "proto",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "rs232",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "NOT_EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": null
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "读数异常",
+        "type": "ALARM",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "ALARM",
+            "output": null,
+            "arguments": {
+                "err": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_last_error",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "proto": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_protocol",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "status": {
+                    "defaultValue": "1",
+                    "refEntityKey": {
+                        "key": "status",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "clearRule": {
+                "condition": {
+                    "type": "DURATION",
+                    "unit": "MINUTES",
+                    "value": {
+                        "staticValue": 3,
+                        "dynamicValueArgument": null
+                    },
+                    "schedule": null,
+                    "expression": {
+                        "type": "SIMPLE",
+                        "filters": [
+                            {
+                                "argument": "status",
+                                "operation": "AND",
+                                "valueType": "NUMERIC",
+                                "predicates": [
+                                    {
+                                        "type": "NUMERIC",
+                                        "value": {
+                                            "staticValue": 2.0,
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "NOT_EQUAL"
+                                    }
+                                ]
+                            },
+                            {
+                                "argument": "err",
+                                "operation": "AND",
+                                "valueType": "STRING",
+                                "predicates": [
+                                    {
+                                        "type": "STRING",
+                                        "value": {
+                                            "staticValue": "no_reply",
+                                            "dynamicValueArgument": null
+                                        },
+                                        "operation": "EQUAL",
+                                        "ignoreCase": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "operation": "OR"
+                    }
+                },
+                "dashboardId": null,
+                "alarmDetails": null
+            },
+            "propagate": false,
+            "createRules": {
+                "WARNING": {
+                    "condition": {
+                        "type": "DURATION",
+                        "unit": "MINUTES",
+                        "value": {
+                            "staticValue": 10,
+                            "dynamicValueArgument": null
+                        },
+                        "schedule": null,
+                        "expression": {
+                            "type": "SIMPLE",
+                            "filters": [
+                                {
+                                    "argument": "status",
+                                    "operation": "AND",
+                                    "valueType": "NUMERIC",
+                                    "predicates": [
+                                        {
+                                            "type": "NUMERIC",
+                                            "value": {
+                                                "staticValue": 2.0,
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "proto",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "rs232",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                },
+                                {
+                                    "argument": "err",
+                                    "operation": "AND",
+                                    "valueType": "STRING",
+                                    "predicates": [
+                                        {
+                                            "type": "STRING",
+                                            "value": {
+                                                "staticValue": "no_reply",
+                                                "dynamicValueArgument": null
+                                            },
+                                            "operation": "NOT_EQUAL",
+                                            "ignoreCase": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "operation": "AND"
+                        }
+                    },
+                    "dashboardId": null,
+                    "alarmDetails": "最近错误 ${err}"
+                }
+            },
+            "propagateToOwner": false,
+            "propagateToTenant": false,
+            "propagateRelationTypes": null
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "掉线原因",
+        "type": "SCRIPT",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "SCRIPT",
+            "output": {
+                "type": "TIME_SERIES",
+                "strategy": {
+                    "type": "RULE_CHAIN"
+                }
+            },
+            "arguments": {
+                "rr": {
+                    "defaultValue": "0",
+                    "refEntityKey": {
+                        "key": "reset_reason",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "up": {
+                    "limit": 2,
+                    "timeWindow": 604800000,
+                    "refEntityKey": {
+                        "key": "uptime",
+                        "type": "TS_ROLLING"
+                    }
+                },
+                "proto": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_protocol",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "expression": "// 板子重新上报时，看上一条和这一条之间有没有断开或重启，判断掉线原因。\n// 板子每分钟上报一次；间隔超过 3 分钟算离线，uptime 变小算重启过。\nif (up.values.size < 2) { return {}; }\nvar prev = up.values[up.values.size - 2];\nvar cur = up.values[up.values.size - 1];\nif (cur.ts < ctx.latestTs) { return {}; }  // 这次不是板子的常规上报触发的\nvar gapS = (cur.ts - prev.ts) / 1000;\nvar rebooted = cur.value < prev.value;\nif (gapS < 180 && !rebooted) { return {}; }\nvar r = \"\" + rr;\nvar reason;\nvar code;\nif (!rebooted) {\n  code = \"network\"; reason = \"网络断开后自己连回来了，没重启（WiFi 断线，或服务器重启）\";\n} else if (r == \"1\") {\n  code = \"power\";\n  reason = ((\"\" + proto) == \"modbus\") ? \"断电（触摸屏关机）\" : \"断电\";\n} else if (r == \"3\") {\n  code = \"restart\"; reason = \"软件重启（WiFi/MQTT 断开 10 分钟自动重启、OTA 或改配置）\";\n} else if (r == \"4\" || r == \"5\" || r == \"6\" || r == \"7\") {\n  code = \"crash\"; reason = \"程序异常重启（原因 \" + r + \"）\";\n} else if (r == \"9\") {\n  code = \"brownout\"; reason = \"电压不稳重启\";\n} else {\n  code = \"other\"; reason = \"重启（原因 \" + r + \"）\";\n}\nvar mins = Math.round(gapS / 60);\nvar text = (gapS >= 180 ? \"离线 \" + mins + \" 分钟：\" : \"重启：\") + reason;\nreturn {ts: cur.ts, values: {offline_event: text, offline_reason: code, offline_minutes: mins}};"
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    },
+    {
+        "name": "断开前在生产",
+        "type": "SCRIPT",
+        "entityType": "DEVICE_PROFILE",
+        "configuration": {
+            "type": "SCRIPT",
+            "output": {
+                "type": "ATTRIBUTES",
+                "scope": "SERVER_SCOPE",
+                "strategy": {
+                    "type": "RULE_CHAIN"
+                }
+            },
+            "arguments": {
+                "a73": {
+                    "defaultValue": "0",
+                    "refEntityKey": {
+                        "key": "A73",
+                        "type": "TS_LATEST"
+                    }
+                },
+                "cnt": {
+                    "limit": 20,
+                    "timeWindow": 600000,
+                    "refEntityKey": {
+                        "key": "C307",
+                        "type": "TS_ROLLING"
+                    }
+                },
+                "proto": {
+                    "defaultValue": "none",
+                    "refEntityKey": {
+                        "key": "read_protocol",
+                        "type": "TS_LATEST"
+                    }
+                }
+            },
+            "expression": "var p = (\"\" + proto).toLowerCase();\nvar running = (\"\" + a73) == \"1\";\nvar moving = false;\nvar n = cnt.values.size;\nfor (var i = 1; i < n; i++) {\n  if ((\"\" + cnt.values[i].value) != (\"\" + cnt.values[0].value)) { moving = true; }\n}\nreturn {offline_watch: p != \"modbus\" || running || moving};"
+        },
+        "additionalInfo": null,
+        "configurationVersion": 0
+    }
+]

@@ -1,0 +1,125 @@
+name,type,label,machine,machine_type,machine_group,registered_machine,registration_status,registered_ip,registered_technical_issues,registered_support_notes
+C1,机台,C1,C1,C,C,C1,recorded,172.21.83.80,,
+C10,机台,C10,C10,C,C,C10,recorded,172.21.83.89,,
+C11,机台,C11,C11,C,C,C11,recorded,172.21.83.90,,
+C12,机台,C12,C12,C,C,C12,recorded,172.21.83.91,,
+C13,机台,C13,C13,C,C,C13,recorded,172.21.83.92,,
+C14,机台,C14,C14,C,C,C14,recorded,172.21.83.93,,
+C15,机台,C15,C15,C,C,C15,recorded,172.21.83.94,,
+C16,机台,C16,C16,C,C,C16,recorded,172.21.83.95,,
+C17,机台,C17,C17,C,C,C17,recorded,172.21.83.96,,
+C19,机台,C19,C19,C,C,C19,recorded,172.21.83.97,,
+C2,机台,C2,C2,C,C,C2,recorded,172.21.83.81,,
+C20,机台,C20,C20,C,C,C20,recorded,172.21.83.98,,
+C21,机台,C21,C21,C,C,C21,recorded,172.21.83.99,,
+C22,机台,C22,C22,C,C,C22,recorded,172.21.83.100,,
+C23,机台,C23,C23,C,C,C23,recorded,172.21.83.101,Modbus Required,換mon 冇flash modbus(?)
+C24,机台,C24,C24,C,C,C24,recorded,172.21.83.102,,
+C25,机台,C25,C25,C,C,C25,recorded,172.21.83.103,,
+C26,机台,C26,C26,C,C,C26,recorded,172.21.83.104,,
+C27,机台,C27,C27,C,C,C27,recorded,172.21.83.105,,
+C28,机台,C28,C28,C,C,C28,recorded,172.21.83.106,,
+C29,机台,C29,C29,C,C,C29,recorded,172.21.83.107,,
+C3,机台,C3,C3,C,C,C3,recorded,172.21.83.82,,
+C30,机台,C30,C30,C,C,C30,recorded,172.21.83.108,,
+C31,机台,C31,C31,C,C,C31,recorded,172.21.83.109,,v21.3
+C32,机台,C32,C32,C,C,C32,recorded,172.21.83.110,,v21.3
+C33,机台,C33,C33,C,C,C33,not_installed,,Not Installed,没装
+C34,机台,C34,C34,C,C,C34,not_installed,,Not Installed,没装
+C35,机台,C35,C35,C,C,C35,not_installed,,Not Installed,没装
+C36,机台,C36,C36,C,C,C36,not_installed,,Not Installed,没装
+C4,机台,C4,C4,C,C,C4,recorded,172.21.83.83,,
+C5,机台,C5,C5,C,C,C5,recorded,172.21.83.84,,
+C6,机台,C6,C6,C,C,C6,recorded,172.21.83.85,,
+C7,机台,C7,C7,C,C,C7,recorded,172.21.83.86,,
+C8,机台,C8,C8,C,C,C8,recorded,172.21.83.87,Modbus Required,显示屏不传数据
+C9,机台,C9,C9,C,C,C9,recorded,172.21.83.88,Modbus Required,長出亂碼
+CM1,机台,CM1,CM1,CM,CM/FM,CM1,recorded,172.21.83.120,,
+CM10A,机台,CM10A,CM10A,CM,CM/FM,CM10A,recorded,172.21.83.133,,
+CM10B,机台,CM10B,CM10B,CM,CM/FM,CM10B,recorded,172.21.83.134,,
+CM10C,机台,CM10C,CM10C,CM,CM/FM,CM10C,recorded,172.21.83.135,,
+CM10D,机台,CM10D,CM10D,CM,CM/FM,CM10D,recorded,172.21.83.136,Modbus Required,Mon唔同，显示屏是weinview
+CM11A,机台,CM11A,CM11A,CM,CM/FM,CM11A,recorded,172.21.83.137,Scanner Disconnected,
+CM11B,机台,CM11B,CM11B,CM,CM/FM,CM11B,recorded,172.21.83.138,,
+CM12A,机台,CM12A,CM12A,CM,CM/FM,CM12A,not_installed,172.21.83.139,Not Installed,没安装
+CM12B,机台,CM12B,CM12B,CM,CM/FM,CM12B,recorded,172.21.83.140,Scanner Disconnected,
+CM13A,机台,CM13A,CM13A,CM,CM/FM,CM13A,recorded,172.21.83.141,,
+CM13B,机台,CM13B,CM13B,CM,CM/FM,CM13B,recorded,172.21.83.142,,
+CM14A,机台,CM14A,CM14A,CM,CM/FM,CM14A,recorded,172.21.83.143,,
+CM14B,机台,CM14B,CM14B,CM,CM/FM,CM14B,recorded,172.21.83.144,,
+CM15,机台,CM15,CM15,CM,CM/FM,CM15,recorded,172.21.83.145,,
+CM16,机台,CM16,CM16,CM,CM/FM,CM16,no_machine_recorded,172.21.83.146,,
+CM19,机台,CM19,CM19,CM,CM/FM,CM19,recorded,172.21.83.147,,
+CM2,机台,CM2,CM2,CM,CM/FM,CM2,recorded,172.21.83.121,,
+CM21,机台,CM21,CM21,CM,CM/FM,CM21,recorded,172.21.83.148,Scanner Disconnected,mon
+CM22A,机台,CM22A,CM22A,CM,CM/FM,CM22A,recorded,172.21.83.149,"Board Short Circuit, No power, Scanner Disconnected",短路了，板子连上发热
+CM22B,机台,CM22B,CM22B,CM,CM/FM,CM22B,recorded,172.21.83.150,,
+CM23A,机台,CM23A,CM23A,CM,CM/FM,CM23A,recorded,172.21.83.40,Scanner Disconnected,
+CM23B,机台,CM23B,CM23B,CM,CM/FM,CM23B,recorded,172.21.83.152,"Cannot Update, Scanner Disconnected",
+CM24A,机台,CM24A,CM24A,CM,CM/FM,CM24A,recorded,172.21.83.153,,
+CM24B,机台,CM24B,CM24B,CM,CM/FM,CM24B,recorded,172.21.83.154,"Scanner Disconnected, Modbus Required",板子连上没有反应，没有端口
+CM25,机台,CM25,CM25,CM,CM/FM,CM25,recorded,172.21.83.155,Modbus Required,
+CM26,机台,CM26,CM26,CM,CM/FM,CM26,recorded,172.21.83.156,,
+CM27,机台,CM27,CM27,CM,CM/FM,CM27,recorded,172.21.83.157,,
+CM28,机台,CM28,CM28,CM,CM/FM,CM28,recorded,172.21.83.158,,mon
+CM29,机台,CM29,CM29,CM,CM/FM,CM29,recorded,172.21.83.159,,
+CM30,机台,CM30,CM30,CM,CM/FM,CM30,recorded,172.21.83.160,,
+CM3A,机台,CM3A,CM3A,CM,CM/FM,CM3A,recorded,172.21.83.122,,
+CM3B,机台,CM3B,CM3B,CM,CM/FM,CM3B,recorded,172.21.83.123,,
+CM3C,机台,CM3C,CM3C,CM,CM/FM,CM3C,recorded,172.21.83.124,,
+CM4,机台,CM4,CM4,CM,CM/FM,CM4,recorded,172.21.83.125,Modbus Required,读不到，没有返回
+CM5,机台,CM5,CM5,CM,CM/FM,CM5,recorded,172.21.83.126,,
+CM6A,机台,CM6A,CM6A,CM,CM/FM,CM6A,recorded,172.21.83.127,Scanner Disconnected,
+CM6B,机台,CM6B,CM6B,CM,CM/FM,CM6B,recorded,172.21.83.128,,mon
+CM6C,机台,CM6C,CM6C,CM,CM/FM,CM6C,recorded,172.21.83.129,,
+CM7,机台,CM7,CM7,CM,CM/FM,CM7,recorded,172.21.83.130,,
+CM8,机台,CM8,CM8,CM,CM/FM,CM8,recorded,172.21.83.131,,
+CM9,机台,CM9,CM9,CM,CM/FM,CM9,recorded,172.21.83.132,,
+Disc Top Cap,机台,Disc Top Cap,Disc Top Cap,OTHER,OTHER,Disc Top Cap,recorded,172.21.83.182,,
+FM1,机台,FM1,FM1,FM,CM/FM,FM1,recorded,172.21.83.170,,
+FM2,机台,FM2,FM2,FM,CM/FM,FM2,recorded,172.21.83.171,Poor Wi-FI Signal,
+FM3,机台,FM3,FM3,FM,CM/FM,FM3,recorded,172.21.83.172,Poor Wi-FI Signal,
+FM4,机台,FM4,FM4,FM,CM/FM,FM4,recorded,172.21.83.173,,
+FM5,机台,FM5,FM5,FM,CM/FM,FM5,not_installed,,Not Installed,
+M22,机台,M22,M22,M,M,M22,recorded,172.21.83.111,No power,没连电源
+M23,机台,M23,M23,M,M,M23,recorded,172.21.83.112,,
+SH1,机台,SH1,SH1,SH,SH,SH1,recorded,172.21.83.161,,
+SH2,机台,SH2,SH2,SH,SH,SH2,not_installed,172.21.83.162,Not Installed,没有这个机器
+SH3,机台,SH3,SH3,SH,SH,SH3,recorded,172.21.83.163,,
+SH4,机台,SH4,SH4,SH,SH,SH4,recorded,172.21.83.164,,
+SH5,机台,SH5,SH5,SH,SH,SH5,recorded,172.21.83.165,Poor Wi-FI Signal,
+SH6,机台,SH6,SH6,SH,SH,SH6,recorded,172.21.83.166,,
+SH7,机台,SH7,SH7,SH,SH,SH7,recorded,172.21.83.167,Modbus Required,新显示屏
+SH8,机台,SH8,SH8,SH,SH,SH8,recorded,172.21.83.168,,
+T1,机台,T1,T1,T,T,T1,recorded,172.21.83.50,,
+T10,机台,T10,T10,T,T,T10,recorded,172.21.83.59,,
+T11,机台,T11,T11,T,T,T11,recorded,172.21.83.60,,
+T13,机台,T13,T13,T,T,T13,recorded,172.21.83.62,,
+T14,机台,T14,T14,T,T,T14,recorded,172.21.83.63,,v21.3
+T15,机台,T15,T15,T,T,T15,recorded,172.21.83.64,,v21.3
+T16,机台,T16,T16,T,T,T16,recorded,172.21.83.65,,
+T17,机台,T17,T17,T,T,T17,recorded,172.21.83.66,,
+T18,机台,T18,T18,T,T,T18,recorded,172.21.83.67,,
+T19,机台,T19,T19,T,T,T19,recorded,172.21.83.68,,
+T2,机台,T2,T2,T,T,T2,recorded,172.21.83.51,,
+T20,机台,T20,T20,T,T,T20,recorded,172.21.83.69,,v21.3
+T21,机台,T21,T21,T,T,T21,recorded,172.21.83.70,,
+T22,机台,T22,T22,T,T,T22,recorded,172.21.83.71,,
+T23,机台,T23,T23,T,T,T23,recorded,172.21.83.72,,v21.3
+T24,机台,T24,T24,T,T,T24,recorded,172.21.83.73,"Poor Wi-FI Signal, No power",v21.3没接电
+T25,机台,T25,T25,T,T,T25,recorded,172.21.83.74,"Poor Wi-FI Signal, No power",没接电
+T26,机台,T26,T26,T,T,T26,recorded,172.21.83.75,"Poor Wi-FI Signal, No power",没接电
+T27,机台,T27,T27,T,T,T27,recorded,172.21.83.76,,
+T28,机台,T28,T28,T,T,T28,recorded,172.21.83.77,,
+T29,机台,T29,T29,T,T,T29,recorded,172.21.83.78,Scanner Disconnected,冇盒
+T3,机台,T3,T3,T,T,T3,recorded,172.21.83.52,,
+T30,机台,T30,T30,T,T,T30,recorded,172.21.83.79,"Poor Wi-FI Signal, No power",没接电
+T4,机台,T4,T4,T,T,T4,recorded,172.21.83.53,,
+T5,机台,T5,T5,T,T,T5,recorded,172.21.83.54,,
+T6,机台,T6,T6,T,T,T6,recorded,172.21.83.55,,
+T7,机台,T7,T7,T,T,T7,recorded,172.21.83.56,,
+T8,机台,T8,T8,T,T,T8,recorded,172.21.83.57,,
+T9,机台,T9,T9,T,T,T9,recorded,172.21.83.58,,
+U4,机台,U4,U4,U,U,U4,recorded,172.21.83.180,,
+Valve Cap,机台,Valve Cap,Valve Cap,OTHER,OTHER,Valve Cap,recorded,172.21.83.181,,
+t12,机台,T12,t12,T,T,T12,recorded,172.21.83.61,,

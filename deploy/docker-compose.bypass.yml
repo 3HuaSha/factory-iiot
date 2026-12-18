@@ -1,0 +1,9 @@
+services:
+  erp:
+    environment:
+      ALLOW_DEV_BYPASS: "1"
+      DEV_BYPASS_EMAIL: test@carbon.ms
+  mes:
+    environment:
+      ALLOW_DEV_BYPASS: "1"
+      DEV_BYPASS_EMAIL: test@carbon.ms

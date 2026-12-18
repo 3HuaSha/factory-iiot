@@ -1,0 +1,32 @@
+{
+    "name": "VIVA板子",
+    "type": "DEFAULT",
+    "default": false,
+    "description": "VIVA 采集板，设备名 VB-MAC（12 位）；machine 共享属性决定绑定的机台。",
+    "profileData": {
+        "alarms": null,
+        "configuration": {
+            "type": "DEFAULT"
+        },
+        "provisionConfiguration": {
+            "type": "ALLOW_CREATE_NEW_DEVICES",
+            "provisionDeviceSecret": "CHANGE_ME_PROVISION_SECRET"
+        },
+        "transportConfiguration": {
+            "type": "MQTT",
+            "sparkplug": false,
+            "deviceTelemetryTopic": "v1/devices/me/telemetry",
+            "deviceAttributesTopic": "v1/devices/me/attributes",
+            "sendAckOnValidationException": false,
+            "deviceAttributesSubscribeTopic": "v1/devices/me/attributes",
+            "sparkplugAttributesMetricNames": null,
+            "transportPayloadTypeConfiguration": {
+                "transportPayloadType": "JSON"
+            }
+        }
+    },
+    "provisionType": "ALLOW_CREATE_NEW_DEVICES",
+    "transportType": "MQTT",
+    "defaultQueueName": null,
+    "provisionDeviceKey": "CHANGE_ME_PROVISION_KEY"
+}
