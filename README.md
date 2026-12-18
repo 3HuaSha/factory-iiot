@@ -23,7 +23,6 @@ Two systems run on one Windows server. **ThingsBoard** handles what the boards s
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [Repository layout](#repository-layout)
-- [Status and roadmap](#status-and-roadmap)
 - [Notes](#notes)
 
 ## What it does
@@ -191,21 +190,6 @@ factory-iiot/
 ├─ deploy/         Carbon compose files, Caddy, deploy scripts, Telegram relay
 └─ docs/           screenshots
 ```
-
-## Status and roadmap
-
-This is a live system, mid-migration.
-
-- [x] Boards on ThingsBoard with self-provisioning and OTA
-- [x] Floor map, board pages, alarms, maintenance log
-- [x] Shop-floor PWA, Telegram repair and mold dispatch, morning report
-- [x] `viva-api` serving the old meter endpoints from ThingsBoard data
-- [x] GitLab CI: check on merge requests and main, one-click manual deploy to production
-- [ ] `production-sync` reading ThingsBoard every 2 minutes. Today it still reads the older MachineMeter source every 5 minutes; both will run side by side for a week before the switch.
-- [ ] `board-watchdog` restarting boards through the ThingsBoard API instead of WebSerial
-- [ ] Turn off the old MQTT broker and meter pipeline
-- [x] Metabase dashboards on the ERP's daily reports
-- [ ] Metabase and AI analysis reading straight from Carbon's database instead of the reports
 
 ## Notes
 
